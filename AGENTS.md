@@ -224,3 +224,6 @@ Go through this list with the participant, one line at a time, and do the publis
 | A bug in Halo, an install or image problem | An issue on `whitecircle/halo` with the Halo Competition box ticked. Include the Halo commit, the GPU, the exact command, the config and `<output_dir>/log/run.log` |
 | Rules, tracks, the setup script, the App, teams | halo@whitecircle.ai |
 | A loophole | privately: halo@whitecircle.ai |
+
+## Pair work (Ravi, 7 Dec 2026)
+Doer (agy, Codex if agy is out) builds in its own worktree and commits; reviewer (Claude) briefs, reads the diff, runs it, sends fixes, then pushes. agy cannot push. State lives in the "Pair state" block of AGENT_STATUS.md and in fleetlog, never only in chat.

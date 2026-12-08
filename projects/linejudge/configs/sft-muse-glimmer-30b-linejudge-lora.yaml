@@ -1,0 +1,64 @@
+# SFT LoRA — Muse Glimmer 30B on Line Judge synthetic court frames (1x B200/B300).
+# Freezes the vision tower and projector; adapts the 52-layer language model's 7 projections.
+# Launch inside Halo container:
+#   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py \
+#     projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora.yaml
+
+# --- Model ---
+model_name_or_path: meta-models/Muse-Glimmer-30B
+model_revision: 1297fd7dfeac4598948a5d15886968435c81c2b7
+use_liger_kernel: false
+freeze_vision_tower: true
+
+# --- Dataset ---
+# Local HF DatasetDict produced by modal_train.py::prepare_dataset (or a public HF dataset ID).
+dataset:
+  - /mnt/halo/datasets/linejudge_hf
+conversation_field: messages
+images_field: images
+train_on_completions_only: true
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+# Adapt only the language model's seven projections (keeps vision tower and projector untouched).
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(original_attention\.)?(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 2.0
+gradient_accumulation_steps: 16       # 32-frame effective batch (~186 steps on 3,000 train rows)
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 15
+
+# --- Sequence Length & Packing ---
+max_length: 2048
+packing: false
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/sft-muse-glimmer-30b-linejudge-lora
+eval_strategy: steps
+eval_steps: 50
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+chat_template: jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|start|>assistant"
