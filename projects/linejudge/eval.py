@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -78,6 +79,7 @@ def _load_hf_model(model_id: str, revision: str | None, adapter: str | None):
 
     processor = AutoProcessor.from_pretrained(model_id, revision=revision)
     template_path = _THIS_DIR.parents[1] / "jinja-templates" / "muse-glimmer" / "muse-glimmer-reasoning-effort.jinja"
+    debug_samples.append({"template_path": str(template_path), "exists": template_path.exists()})
     if template_path.exists() and "muse-glimmer" in model_id.lower():
         processor.chat_template = template_path.read_text(encoding="utf-8")
 
@@ -95,6 +97,17 @@ def _load_hf_model(model_id: str, revision: str | None, adapter: str | None):
     return processor, model
 
 
+debug_samples: list[dict[str, Any]] = []
+
+
+def _final_message(raw: str) -> str:
+    """Return the text of the final (to-user) message, dropping the to=self reasoning channel."""
+    text = "<|start|>assistant" + raw
+    finals = list(re.finditer(r"<\|start\|>assistant(?: to=user)?<\|message\|>", text))
+    body = text[finals[-1].end():] if finals else text
+    return re.sub(r"<\|[a-z_]+\|>", " ", body).strip()
+
+
 def run_hf(
     records: list[dict[str, Any]],
     data_dir: Path,
@@ -104,6 +117,7 @@ def run_hf(
     seed: int,
     max_new_tokens: int = 128,
     temperature: float = 0.0,
+    reasoning_effort: str = "low",
 ) -> list[str]:
     import torch
     from PIL import Image
@@ -134,19 +148,27 @@ def run_hf(
                 ],
             },
         ]
-        prompt_text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        prompt_text = processor.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, reasoning_effort=reasoning_effort
+        )
         inputs = processor(text=[prompt_text], images=[img], return_tensors="pt").to(model.device)
         with torch.inference_mode():
             out_ids = model.generate(**inputs, **gen_kwargs)
         prompt_len = inputs["input_ids"].shape[1]
-        text = processor.decode(out_ids[0][prompt_len:], skip_special_tokens=True).strip()
-        preds.append(text)
+        raw = processor.decode(out_ids[0][prompt_len:], skip_special_tokens=False)
+        if len(debug_samples) < 2:
+            debug_samples.append({"prompt": prompt_text[-1200:], "raw": raw[-3000:], "gen_tokens": int(out_ids.shape[1] - prompt_len)})
+        preds.append(_final_message(raw))
     return preds
 
 
 def _aggregate_seeds(seed_reports: list[dict[str, Any]]) -> dict[str, Any]:
     keys = [
         "mean_reward",
+        "balanced_accuracy",
+        "recall_IN",
+        "recall_OUT",
+        "recall_REVIEW",
         "valid_json_rate",
         "clear_accuracy",
         "escalation_precision",
@@ -179,6 +201,7 @@ def evaluate(
     max_samples: int | None = None,
     max_new_tokens: int = 128,
     temperature: float = 0.0,
+    reasoning_effort: str = "low",
 ) -> dict[str, Any]:
     hf_bundle = None
     if backend == "hf":
@@ -215,17 +238,24 @@ def evaluate(
                     seed=seed,
                     max_new_tokens=max_new_tokens,
                     temperature=temperature,
+                    reasoning_effort=reasoning_effort,
                 )
             else:
                 raise ValueError(f"Unknown backend: {backend}")
 
             scored = score_predictions(records, preds)
             scored["seed"] = seed
+            scored["debug"] = debug_samples
+            scored["sample_outputs"] = [str(p)[:400] for p in preds[:8]]
+            scored["frame_outputs"] = [
+                {"id": rec["id"], "answer": pred} for rec, pred in zip(records, preds)
+            ]
             seed_reports.append(scored)
 
         report["splits"][split] = {
             "summary": _aggregate_seeds(seed_reports),
             "last_seed_detail": seed_reports[-1],
+            "seed_reports": seed_reports,
         }
 
     return report
@@ -240,6 +270,8 @@ def format_report(report: dict[str, Any]) -> str:
         detail = data["last_seed_detail"]
         lines.append(
             f"  [{split}] reward={s['mean_reward']['mean']:+.4f} (±{s['mean_reward']['std']:.4f}) | "
+            f"bal_acc={s['balanced_accuracy']['mean']:.4f} "
+            f"(R: IN={s['recall_IN']['mean']:.3f} OUT={s['recall_OUT']['mean']:.3f} REV={s['recall_REVIEW']['mean']:.3f}) | "
             f"clear_acc={s['clear_accuracy']['mean']:.3f} | "
             f"esc_P/R={s['escalation_precision']['mean']:.3f}/{s['escalation_recall']['mean']:.3f} | "
             f"margin_MAE={s['margin_mae_cm']['mean']} cm | valid_json={s['valid_json_rate']['mean']:.3f}"
@@ -260,7 +292,7 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=Path("projects/linejudge/data"), help="Dataset directory")
     parser.add_argument(
         "--split",
-        choices=["eval", "shift_eval", "both"],
+        choices=["eval", "shift_eval", "real_eval", "real_holdout", "real_holdout_v2", "both"],
         default="both",
         help="Dataset split(s) to evaluate",
     )
@@ -275,6 +307,9 @@ def main() -> None:
     parser.add_argument("--adapter", type=str, default=None, help="LoRA adapter path or HF repo ID")
     parser.add_argument("--seeds", type=str, default="42,43,44", help="Comma-separated random seeds")
     parser.add_argument("--max-samples", type=int, default=None, help="Optional cap per split")
+    parser.add_argument(
+        "--reasoning-effort", type=str, default="low", help="Muse Glimmer reasoning level (none|low|medium|high)"
+    )
     parser.add_argument("--max-new-tokens", type=int, default=128, help="Max new tokens for HF generation")
     parser.add_argument("--temperature", type=float, default=0.0, help="Sampling temperature (0 = greedy)")
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON output path")
@@ -294,6 +329,7 @@ def main() -> None:
         max_samples=args.max_samples,
         max_new_tokens=args.max_new_tokens,
         temperature=args.temperature,
+        reasoning_effort=args.reasoning_effort,
     )
     print(format_report(report))
 

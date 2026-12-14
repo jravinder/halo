@@ -1,0 +1,1284 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": null,
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": -0.145,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.7,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.3,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.4286,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 7.478,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 40,
+          "valid_json_rate": 1.0,
+          "mean_reward": -0.145,
+          "clear_count": 30,
+          "clear_accuracy": 0.7,
+          "clear_wrong_rate": 0.2667,
+          "clear_review_rate": 0.0333,
+          "review_count": 10,
+          "escalation_precision": 0.75,
+          "escalation_recall": 0.3,
+          "escalation_f1": 0.4286,
+          "margin_mae_cm": 7.478
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": -0.4462,
+            "clear_count": 10,
+            "clear_accuracy": 0.6,
+            "clear_wrong_rate": 0.3,
+            "clear_review_rate": 0.1,
+            "review_count": 3,
+            "escalation_precision": 0.0,
+            "escalation_recall": 0.0,
+            "escalation_f1": 0.0,
+            "margin_mae_cm": 5.3372
+          },
+          "pickleball": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.5385,
+            "clear_count": 9,
+            "clear_accuracy": 0.8889,
+            "clear_wrong_rate": 0.1111,
+            "clear_review_rate": 0.0,
+            "review_count": 4,
+            "escalation_precision": 1.0,
+            "escalation_recall": 0.75,
+            "escalation_f1": 0.8571,
+            "margin_mae_cm": 6.6218
+          },
+          "tennis": {
+            "count": 14,
+            "valid_json_rate": 1.0,
+            "mean_reward": -0.5,
+            "clear_count": 11,
+            "clear_accuracy": 0.6364,
+            "clear_wrong_rate": 0.3636,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 0.0,
+            "escalation_recall": 0.0,
+            "escalation_f1": 0.0,
+            "margin_mae_cm": 10.261
+          }
+        },
+        "per_camera": {
+          "oblique_baseline": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": -0.5,
+            "clear_count": 7,
+            "clear_accuracy": 0.7143,
+            "clear_wrong_rate": 0.2857,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 0.0,
+            "escalation_recall": 0.0,
+            "escalation_f1": 0.0,
+            "margin_mae_cm": 11.6034
+          },
+          "oblique_corner": {
+            "count": 9,
+            "valid_json_rate": 1.0,
+            "mean_reward": -0.3333,
+            "clear_count": 6,
+            "clear_accuracy": 0.6667,
+            "clear_wrong_rate": 0.3333,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 1.0,
+            "escalation_recall": 0.3333,
+            "escalation_f1": 0.5,
+            "margin_mae_cm": 7.9316
+          },
+          "oblique_sideline": {
+            "count": 9,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.0,
+            "clear_count": 6,
+            "clear_accuracy": 0.6667,
+            "clear_wrong_rate": 0.3333,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 1.0,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.8,
+            "margin_mae_cm": 2.7257
+          },
+          "top_down": {
+            "count": 12,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.1833,
+            "clear_count": 11,
+            "clear_accuracy": 0.7273,
+            "clear_wrong_rate": 0.1818,
+            "clear_review_rate": 0.0909,
+            "review_count": 1,
+            "escalation_precision": 0.0,
+            "escalation_recall": 0.0,
+            "escalation_f1": 0.0,
+            "margin_mae_cm": 7.2643
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 16,
+            "OUT": 0,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 8,
+            "OUT": 5,
+            "REVIEW": 1,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 4,
+            "OUT": 3,
+            "REVIEW": 3,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on white line? The ball is sitting on the line? Appears ball is on the line, maybe slightly over? The line is white, ball is yellow. Ball appears to be mostly on the green side? The line is diagonal. Ball is straddling? Looks like ball is on the line, maybe touching. The perpendicular interior court line extends only into the IN-bounds side. Need determine which side is in. The line is a boundary. The ball is on the line, maybe slightly over the line towards the lower part? Hard to tell. The ball is mostly above the line? The line is white, ball is sitting on it. Might be IN because touching line. Margin maybe ~0 cm. Could be REVIEW due to resolution.\n\nProbably call IN, margin ~0 cm. Reason: ball appears to be touching the line.\n\nReturn JSON.\n\n<|eom|><|start|>assistant to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}<|eot|>",
+            "gen_tokens": 277
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"The pickleball is resting on the gray out-of-bounds surface with its bottom edge just above the white boundary line, placing it clearly outside the blue in-bounds court.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is sitting on or essentially touching the yellow boundary line, and a line touch is in.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 1.5, \"reason\": \"The tennis ball is on the blue court side and appears to be in contact with or just inside the white boundary line, so it is in.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 35, \"reason\": \"The ball rests well on the dark gray court surface away from the white boundary line with a clear gap between the ball and the line.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock\u2019s skirt is clearly to the right of the yellow center/service line on the in-bounds side with a small but visible interior clearance.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The ball is essentially sitting on the white boundary line with its lowest point touching or just over the line, which counts as in.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball appears to be sitting on or essentially touching the white boundary line, which is considered in bounds.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "eval_00000",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}"
+          },
+          {
+            "id": "eval_00001",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"The pickleball is resting on the gray out-of-bounds surface with its bottom edge just above the white boundary line, placing it clearly outside the blue in-bounds court.\"}"
+          },
+          {
+            "id": "eval_00002",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is sitting on or essentially touching the yellow boundary line, and a line touch is in.\"}"
+          },
+          {
+            "id": "eval_00003",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 1.5, \"reason\": \"The tennis ball is on the blue court side and appears to be in contact with or just inside the white boundary line, so it is in.\"}"
+          },
+          {
+            "id": "eval_00004",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 35, \"reason\": \"The ball rests well on the dark gray court surface away from the white boundary line with a clear gap between the ball and the line.\"}"
+          },
+          {
+            "id": "eval_00005",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock\u2019s skirt is clearly to the right of the yellow center/service line on the in-bounds side with a small but visible interior clearance.\"}"
+          },
+          {
+            "id": "eval_00006",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The ball is essentially sitting on the white boundary line with its lowest point touching or just over the line, which counts as in.\"}"
+          },
+          {
+            "id": "eval_00007",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball appears to be sitting on or essentially touching the white boundary line, which is considered in bounds.\"}"
+          },
+          {
+            "id": "eval_00008",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 1.5, \"reason\": \"The shuttlecock\u2019s cork and skirt appear to be just above the white boundary line, placing the landing point inside the court with only a small positive margin.\"}"
+          },
+          {
+            "id": "eval_00009",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3, \"reason\": \"The ball appears to rest on the in-bounds side of the white boundary line with its bottom edge clearly below the line, indicating a small positive margin.\"}"
+          },
+          {
+            "id": "eval_00010",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The pickleball is sitting on the white boundary line with its lowest point essentially on the line and the majority of the ball over the in-bounds teal court, so it is in or touching.\"}"
+          },
+          {
+            "id": "eval_00011",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s base appears to be in contact with the yellow boundary line, and any contact with the line is in bounds.\"}"
+          },
+          {
+            "id": "eval_00012",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -18, \"reason\": \"The ball rests on the green surface clearly beyond the white boundary line with the blue in-bounds court below, so it is outside the court by roughly a ball diameter or more.\"}"
+          },
+          {
+            "id": "eval_00013",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3, \"reason\": \"The pickleball is clearly on the teal in-bounds side of the white boundary line with a small but visible gap between the ball and the line.\"}"
+          },
+          {
+            "id": "eval_00014",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the white boundary line is not resolvable in this single low-resolution frame, making an in/out determination unreliable.\"}"
+          },
+          {
+            "id": "eval_00015",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -4, \"reason\": \"The ball is clearly on the out-of-bounds side of the white sideline with its entire visible edge left of the line.\"}"
+          },
+          {
+            "id": "eval_00016",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3, \"reason\": \"The pickleball is positioned on the blue court side with its lower edge essentially on or just inside the white boundary line, so it is in bounds by a small margin.\"}"
+          },
+          {
+            "id": "eval_00017",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -25, \"reason\": \"The shuttlecock lies clearly to the right of the yellow sideline on the out-of-bounds green surface with a visible gap from the line.\"}"
+          },
+          {
+            "id": "eval_00018",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The ball is sitting on or just inside the white boundary line with its lowest point appearing to contact the in-bounds blue surface, so it is effectively in.\"}"
+          },
+          {
+            "id": "eval_00019",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne above the boundary line with no visible court contact, so the landing point cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "eval_00020",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s base is in contact with the white boundary line, and any contact with the line is in-bounds.\"}"
+          },
+          {
+            "id": "eval_00021",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 18, \"reason\": \"The tennis ball is clearly above the white boundary line on the clay with a visible gap, placing it well inside the court area.\"}"
+          },
+          {
+            "id": "eval_00022",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 3, \"reason\": \"Motion blur and limited pixel resolution make the exact contact edge between the ball and the boundary line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "eval_00023",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork is in contact with the yellow boundary line, and any contact with the line is in-bounds in badminton.\"}"
+          },
+          {
+            "id": "eval_00024",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 25, \"reason\": \"The ball is clearly below the white boundary line on the in-bounds clay surface with a visible gap between the ball and the line.\"}"
+          },
+          {
+            "id": "eval_00025",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.0, \"reason\": \"The pickleball is in contact with the white boundary line, and any touch of the line is considered in bounds, with the ball essentially straddling the line on the court side.\"}"
+          },
+          {
+            "id": "eval_00026",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 7, \"reason\": \"The shuttlecock rests clearly to the left of the white boundary line with a visible gap, placing it well inside the court.\"}"
+          },
+          {
+            "id": "eval_00027",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -12, \"reason\": \"The ball is clearly to the left of the white sideline with a visible gap, placing it outside the in-bounds court area.\"}"
+          },
+          {
+            "id": "eval_00028",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The ball is in contact with the white boundary line and its majority lies on the in-bounds gray side, so it is touching the line and therefore in.\"}"
+          },
+          {
+            "id": "eval_00029",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The shuttlecock\u2019s cork is clearly on the in-bounds side of the white boundary line with a visible gap between the line\u2019s outer edge and the shuttlecock.\"}"
+          },
+          {
+            "id": "eval_00030",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lowest point in contact with the line, which counts as in, and the visible portion is on the blue in-bounds side.\"}"
+          },
+          {
+            "id": "eval_00031",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and limited pixel resolution make the ball\u2019s contact edge with the boundary line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "eval_00032",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock\u2019s cork and skirt are clearly on the in-bounds side of the white boundary line with a small positive clearance.\"}"
+          },
+          {
+            "id": "eval_00033",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, which counts as in-bounds in tennis.\"}"
+          },
+          {
+            "id": "eval_00034",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The pickleball rests entirely on the gray out-of-bounds surface with a clear gap to the white boundary line that separates it from the blue in-bounds court.\"}"
+          },
+          {
+            "id": "eval_00035",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s base is in contact with the white boundary line, and touching the line is in.\"}"
+          },
+          {
+            "id": "eval_00036",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The ball rests clearly on the blue in-bounds side of the white boundary line with a small clearance from the line\u2019s outer edge.\"}"
+          },
+          {
+            "id": "eval_00037",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -12, \"reason\": \"The pickleball is clearly on the gray out-of-bounds surface with a visible gap to the white boundary line, so it is outside the court.\"}"
+          },
+          {
+            "id": "eval_00038",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork is in contact with the yellow boundary line, so part of the shuttle is on the line and the shot is in.\"}"
+          },
+          {
+            "id": "eval_00039",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"The ball is clearly on the gray out-of-bounds side of the white boundary line with no visible contact with the line, placing it outside the blue court.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 40,
+            "valid_json_rate": 1.0,
+            "mean_reward": -0.145,
+            "clear_count": 30,
+            "clear_accuracy": 0.7,
+            "clear_wrong_rate": 0.2667,
+            "clear_review_rate": 0.0333,
+            "review_count": 10,
+            "escalation_precision": 0.75,
+            "escalation_recall": 0.3,
+            "escalation_f1": 0.4286,
+            "margin_mae_cm": 7.478
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": -0.4462,
+              "clear_count": 10,
+              "clear_accuracy": 0.6,
+              "clear_wrong_rate": 0.3,
+              "clear_review_rate": 0.1,
+              "review_count": 3,
+              "escalation_precision": 0.0,
+              "escalation_recall": 0.0,
+              "escalation_f1": 0.0,
+              "margin_mae_cm": 5.3372
+            },
+            "pickleball": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.5385,
+              "clear_count": 9,
+              "clear_accuracy": 0.8889,
+              "clear_wrong_rate": 0.1111,
+              "clear_review_rate": 0.0,
+              "review_count": 4,
+              "escalation_precision": 1.0,
+              "escalation_recall": 0.75,
+              "escalation_f1": 0.8571,
+              "margin_mae_cm": 6.6218
+            },
+            "tennis": {
+              "count": 14,
+              "valid_json_rate": 1.0,
+              "mean_reward": -0.5,
+              "clear_count": 11,
+              "clear_accuracy": 0.6364,
+              "clear_wrong_rate": 0.3636,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 0.0,
+              "escalation_recall": 0.0,
+              "escalation_f1": 0.0,
+              "margin_mae_cm": 10.261
+            }
+          },
+          "per_camera": {
+            "oblique_baseline": {
+              "count": 10,
+              "valid_json_rate": 1.0,
+              "mean_reward": -0.5,
+              "clear_count": 7,
+              "clear_accuracy": 0.7143,
+              "clear_wrong_rate": 0.2857,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 0.0,
+              "escalation_recall": 0.0,
+              "escalation_f1": 0.0,
+              "margin_mae_cm": 11.6034
+            },
+            "oblique_corner": {
+              "count": 9,
+              "valid_json_rate": 1.0,
+              "mean_reward": -0.3333,
+              "clear_count": 6,
+              "clear_accuracy": 0.6667,
+              "clear_wrong_rate": 0.3333,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 1.0,
+              "escalation_recall": 0.3333,
+              "escalation_f1": 0.5,
+              "margin_mae_cm": 7.9316
+            },
+            "oblique_sideline": {
+              "count": 9,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.0,
+              "clear_count": 6,
+              "clear_accuracy": 0.6667,
+              "clear_wrong_rate": 0.3333,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 1.0,
+              "escalation_recall": 0.6667,
+              "escalation_f1": 0.8,
+              "margin_mae_cm": 2.7257
+            },
+            "top_down": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.1833,
+              "clear_count": 11,
+              "clear_accuracy": 0.7273,
+              "clear_wrong_rate": 0.1818,
+              "clear_review_rate": 0.0909,
+              "review_count": 1,
+              "escalation_precision": 0.0,
+              "escalation_recall": 0.0,
+              "escalation_f1": 0.0,
+              "margin_mae_cm": 7.2643
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 16,
+              "OUT": 0,
+              "REVIEW": 0,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 8,
+              "OUT": 5,
+              "REVIEW": 1,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 4,
+              "OUT": 3,
+              "REVIEW": 3,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on white line? The ball is sitting on the line? Appears ball is on the line, maybe slightly over? The line is white, ball is yellow. Ball appears to be mostly on the green side? The line is diagonal. Ball is straddling? Looks like ball is on the line, maybe touching. The perpendicular interior court line extends only into the IN-bounds side. Need determine which side is in. The line is a boundary. The ball is on the line, maybe slightly over the line towards the lower part? Hard to tell. The ball is mostly above the line? The line is white, ball is sitting on it. Might be IN because touching line. Margin maybe ~0 cm. Could be REVIEW due to resolution.\n\nProbably call IN, margin ~0 cm. Reason: ball appears to be touching the line.\n\nReturn JSON.\n\n<|eom|><|start|>assistant to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}<|eot|>",
+              "gen_tokens": 277
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"The pickleball is resting on the gray out-of-bounds surface with its bottom edge just above the white boundary line, placing it clearly outside the blue in-bounds court.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is sitting on or essentially touching the yellow boundary line, and a line touch is in.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 1.5, \"reason\": \"The tennis ball is on the blue court side and appears to be in contact with or just inside the white boundary line, so it is in.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 35, \"reason\": \"The ball rests well on the dark gray court surface away from the white boundary line with a clear gap between the ball and the line.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock\u2019s skirt is clearly to the right of the yellow center/service line on the in-bounds side with a small but visible interior clearance.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The ball is essentially sitting on the white boundary line with its lowest point touching or just over the line, which counts as in.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball appears to be sitting on or essentially touching the white boundary line, which is considered in bounds.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "eval_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}"
+            },
+            {
+              "id": "eval_00001",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"The pickleball is resting on the gray out-of-bounds surface with its bottom edge just above the white boundary line, placing it clearly outside the blue in-bounds court.\"}"
+            },
+            {
+              "id": "eval_00002",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is sitting on or essentially touching the yellow boundary line, and a line touch is in.\"}"
+            },
+            {
+              "id": "eval_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 1.5, \"reason\": \"The tennis ball is on the blue court side and appears to be in contact with or just inside the white boundary line, so it is in.\"}"
+            },
+            {
+              "id": "eval_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 35, \"reason\": \"The ball rests well on the dark gray court surface away from the white boundary line with a clear gap between the ball and the line.\"}"
+            },
+            {
+              "id": "eval_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock\u2019s skirt is clearly to the right of the yellow center/service line on the in-bounds side with a small but visible interior clearance.\"}"
+            },
+            {
+              "id": "eval_00006",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The ball is essentially sitting on the white boundary line with its lowest point touching or just over the line, which counts as in.\"}"
+            },
+            {
+              "id": "eval_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball appears to be sitting on or essentially touching the white boundary line, which is considered in bounds.\"}"
+            },
+            {
+              "id": "eval_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 1.5, \"reason\": \"The shuttlecock\u2019s cork and skirt appear to be just above the white boundary line, placing the landing point inside the court with only a small positive margin.\"}"
+            },
+            {
+              "id": "eval_00009",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3, \"reason\": \"The ball appears to rest on the in-bounds side of the white boundary line with its bottom edge clearly below the line, indicating a small positive margin.\"}"
+            },
+            {
+              "id": "eval_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The pickleball is sitting on the white boundary line with its lowest point essentially on the line and the majority of the ball over the in-bounds teal court, so it is in or touching.\"}"
+            },
+            {
+              "id": "eval_00011",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s base appears to be in contact with the yellow boundary line, and any contact with the line is in bounds.\"}"
+            },
+            {
+              "id": "eval_00012",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -18, \"reason\": \"The ball rests on the green surface clearly beyond the white boundary line with the blue in-bounds court below, so it is outside the court by roughly a ball diameter or more.\"}"
+            },
+            {
+              "id": "eval_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3, \"reason\": \"The pickleball is clearly on the teal in-bounds side of the white boundary line with a small but visible gap between the ball and the line.\"}"
+            },
+            {
+              "id": "eval_00014",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the white boundary line is not resolvable in this single low-resolution frame, making an in/out determination unreliable.\"}"
+            },
+            {
+              "id": "eval_00015",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -4, \"reason\": \"The ball is clearly on the out-of-bounds side of the white sideline with its entire visible edge left of the line.\"}"
+            },
+            {
+              "id": "eval_00016",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3, \"reason\": \"The pickleball is positioned on the blue court side with its lower edge essentially on or just inside the white boundary line, so it is in bounds by a small margin.\"}"
+            },
+            {
+              "id": "eval_00017",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -25, \"reason\": \"The shuttlecock lies clearly to the right of the yellow sideline on the out-of-bounds green surface with a visible gap from the line.\"}"
+            },
+            {
+              "id": "eval_00018",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The ball is sitting on or just inside the white boundary line with its lowest point appearing to contact the in-bounds blue surface, so it is effectively in.\"}"
+            },
+            {
+              "id": "eval_00019",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne above the boundary line with no visible court contact, so the landing point cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "eval_00020",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s base is in contact with the white boundary line, and any contact with the line is in-bounds.\"}"
+            },
+            {
+              "id": "eval_00021",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 18, \"reason\": \"The tennis ball is clearly above the white boundary line on the clay with a visible gap, placing it well inside the court area.\"}"
+            },
+            {
+              "id": "eval_00022",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 3, \"reason\": \"Motion blur and limited pixel resolution make the exact contact edge between the ball and the boundary line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "eval_00023",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork is in contact with the yellow boundary line, and any contact with the line is in-bounds in badminton.\"}"
+            },
+            {
+              "id": "eval_00024",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 25, \"reason\": \"The ball is clearly below the white boundary line on the in-bounds clay surface with a visible gap between the ball and the line.\"}"
+            },
+            {
+              "id": "eval_00025",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.0, \"reason\": \"The pickleball is in contact with the white boundary line, and any touch of the line is considered in bounds, with the ball essentially straddling the line on the court side.\"}"
+            },
+            {
+              "id": "eval_00026",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 7, \"reason\": \"The shuttlecock rests clearly to the left of the white boundary line with a visible gap, placing it well inside the court.\"}"
+            },
+            {
+              "id": "eval_00027",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -12, \"reason\": \"The ball is clearly to the left of the white sideline with a visible gap, placing it outside the in-bounds court area.\"}"
+            },
+            {
+              "id": "eval_00028",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The ball is in contact with the white boundary line and its majority lies on the in-bounds gray side, so it is touching the line and therefore in.\"}"
+            },
+            {
+              "id": "eval_00029",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The shuttlecock\u2019s cork is clearly on the in-bounds side of the white boundary line with a visible gap between the line\u2019s outer edge and the shuttlecock.\"}"
+            },
+            {
+              "id": "eval_00030",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lowest point in contact with the line, which counts as in, and the visible portion is on the blue in-bounds side.\"}"
+            },
+            {
+              "id": "eval_00031",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and limited pixel resolution make the ball\u2019s contact edge with the boundary line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "eval_00032",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock\u2019s cork and skirt are clearly on the in-bounds side of the white boundary line with a small positive clearance.\"}"
+            },
+            {
+              "id": "eval_00033",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, which counts as in-bounds in tennis.\"}"
+            },
+            {
+              "id": "eval_00034",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The pickleball rests entirely on the gray out-of-bounds surface with a clear gap to the white boundary line that separates it from the blue in-bounds court.\"}"
+            },
+            {
+              "id": "eval_00035",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s base is in contact with the white boundary line, and touching the line is in.\"}"
+            },
+            {
+              "id": "eval_00036",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The ball rests clearly on the blue in-bounds side of the white boundary line with a small clearance from the line\u2019s outer edge.\"}"
+            },
+            {
+              "id": "eval_00037",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -12, \"reason\": \"The pickleball is clearly on the gray out-of-bounds surface with a visible gap to the white boundary line, so it is outside the court.\"}"
+            },
+            {
+              "id": "eval_00038",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork is in contact with the yellow boundary line, so part of the shuttle is on the line and the shot is in.\"}"
+            },
+            {
+              "id": "eval_00039",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"The ball is clearly on the gray out-of-bounds side of the white boundary line with no visible contact with the line, placing it outside the blue court.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    "shift_eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.245,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.7333,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.5556,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.5263,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 7.2344,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 40,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.245,
+          "clear_count": 30,
+          "clear_accuracy": 0.7333,
+          "clear_wrong_rate": 0.1333,
+          "clear_review_rate": 0.1333,
+          "review_count": 10,
+          "escalation_precision": 0.5556,
+          "escalation_recall": 0.5,
+          "escalation_f1": 0.5263,
+          "margin_mae_cm": 7.2344
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.4154,
+            "clear_count": 10,
+            "clear_accuracy": 0.7,
+            "clear_wrong_rate": 0.1,
+            "clear_review_rate": 0.2,
+            "review_count": 3,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.5714,
+            "margin_mae_cm": 6.674
+          },
+          "pickleball": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.0769,
+            "clear_count": 9,
+            "clear_accuracy": 0.8889,
+            "clear_wrong_rate": 0.1111,
+            "clear_review_rate": 0.0,
+            "review_count": 4,
+            "escalation_precision": 1.0,
+            "escalation_recall": 0.25,
+            "escalation_f1": 0.4,
+            "margin_mae_cm": 5.8534
+          },
+          "tennis": {
+            "count": 14,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.2429,
+            "clear_count": 11,
+            "clear_accuracy": 0.6364,
+            "clear_wrong_rate": 0.1818,
+            "clear_review_rate": 0.1818,
+            "review_count": 3,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.5714,
+            "margin_mae_cm": 9.037
+          }
+        },
+        "per_camera": {
+          "oblique_low_wide": {
+            "count": 40,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.245,
+            "clear_count": 30,
+            "clear_accuracy": 0.7333,
+            "clear_wrong_rate": 0.1333,
+            "clear_review_rate": 0.1333,
+            "review_count": 10,
+            "escalation_precision": 0.5556,
+            "escalation_recall": 0.5,
+            "escalation_f1": 0.5263,
+            "margin_mae_cm": 7.2344
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 15,
+            "OUT": 0,
+            "REVIEW": 1,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 4,
+            "OUT": 7,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 4,
+            "OUT": 1,
+            "REVIEW": 5,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on white line? The ball is sitting on the line? Appears ball is on the line, maybe slightly over? The line is white, ball is yellow. Ball appears to be mostly on the green side? The line is diagonal. Ball is straddling? Looks like ball is on the line, maybe touching. The perpendicular interior court line extends only into the IN-bounds side. Need determine which side is in. The line is a boundary. The ball is on the line, maybe slightly over the line towards the lower part? Hard to tell. The ball is mostly above the line? The line is white, ball is sitting on it. Might be IN because touching line. Margin maybe ~0 cm. Could be REVIEW due to resolution.\n\nProbably call IN, margin ~0 cm. Reason: ball appears to be touching the line.\n\nReturn JSON.\n\n<|eom|><|start|>assistant to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}<|eot|>",
+            "gen_tokens": 277
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary at the line intersection and the contact edge is not resolvable from this single low-resolution perspective.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -20, \"reason\": \"The ball is clearly on the green out-of-bounds area above the white boundary line with a visible gap between its lowest point and the line.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The shuttlecock\u2019s base appears to be on or just inside the yellow boundary line on the blue court surface.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball appears to be in contact with the white boundary line, which counts as in, with no clear overhang beyond the line in this view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball rests on the blue court surface clearly on the in-bounds side of the white boundary line with a small positive clearance.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock rests on the blue court surface clearly on the in-bounds side of the yellow boundary line with a small positive clearance.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 45, \"reason\": \"The ball is clearly on the green in-bounds side of the white boundary line with a visible gap between the ball and the line.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball is sitting on the white boundary line with its lower edge in contact with the line, so it is touching the line and therefore in.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "shift_eval_00000",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary at the line intersection and the contact edge is not resolvable from this single low-resolution perspective.\"}"
+          },
+          {
+            "id": "shift_eval_00001",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -20, \"reason\": \"The ball is clearly on the green out-of-bounds area above the white boundary line with a visible gap between its lowest point and the line.\"}"
+          },
+          {
+            "id": "shift_eval_00002",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The shuttlecock\u2019s base appears to be on or just inside the yellow boundary line on the blue court surface.\"}"
+          },
+          {
+            "id": "shift_eval_00003",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball appears to be in contact with the white boundary line, which counts as in, with no clear overhang beyond the line in this view.\"}"
+          },
+          {
+            "id": "shift_eval_00004",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball rests on the blue court surface clearly on the in-bounds side of the white boundary line with a small positive clearance.\"}"
+          },
+          {
+            "id": "shift_eval_00005",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock rests on the blue court surface clearly on the in-bounds side of the yellow boundary line with a small positive clearance.\"}"
+          },
+          {
+            "id": "shift_eval_00006",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 45, \"reason\": \"The ball is clearly on the green in-bounds side of the white boundary line with a visible gap between the ball and the line.\"}"
+          },
+          {
+            "id": "shift_eval_00007",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball is sitting on the white boundary line with its lower edge in contact with the line, so it is touching the line and therefore in.\"}"
+          },
+          {
+            "id": "shift_eval_00008",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The shuttlecock\u2019s base is on or essentially touching the white boundary line, which counts as in, with the skirt appearing just inside the green court side.\"}"
+          },
+          {
+            "id": "shift_eval_00009",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -4, \"reason\": \"The ball is clearly on the teal out-of-bounds side of the white boundary line, sitting a few centimeters beyond the line\u2019s in-bounds edge.\"}"
+          },
+          {
+            "id": "shift_eval_00010",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball sits clearly on the red in-bounds surface above the white boundary line with several centimeters of clearance.\"}"
+          },
+          {
+            "id": "shift_eval_00011",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court is obscured by perspective and limited pixel resolution, making the exact edge relative to the line unresolvable.\"}"
+          },
+          {
+            "id": "shift_eval_00012",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 18, \"reason\": \"The ball is resting on the green in-bounds surface well above the white boundary line with clear separation.\"}"
+          },
+          {
+            "id": "shift_eval_00013",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 2, \"reason\": \"The pickleball is sitting on the red court side with its lower edge essentially on or just inside the white boundary line, so it is in bounds by a small margin.\"}"
+          },
+          {
+            "id": "shift_eval_00014",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The shuttlecock\u2019s cork is essentially on or just inside the white boundary line, so the landing is in by a negligible margin.\"}"
+          },
+          {
+            "id": "shift_eval_00015",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -1.5, \"reason\": \"The contact point between the ball and the white boundary line is not resolvable at this pixel resolution and viewing angle, making it impossible to determine with confidence whether the ball is touching or fully outside.\"}"
+          },
+          {
+            "id": "shift_eval_00016",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is in contact with the white boundary line and the perpendicular line extends into the in-bounds purple area, so touching the line counts as in.\"}"
+          },
+          {
+            "id": "shift_eval_00017",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -40, \"reason\": \"The shuttlecock is clearly on the gray out-of-bounds surface well beyond the yellow boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00018",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The ball is sitting on the white boundary line with its lower edge essentially touching the line, which counts as in under tennis rules.\"}"
+          },
+          {
+            "id": "shift_eval_00019",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -3, \"reason\": \"Motion blur and limited pixel resolution make the exact contact point between the ball and the white boundary line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "shift_eval_00020",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork is sitting on the white boundary line, which counts as in, with no clear out-of-bounds clearance visible.\"}"
+          },
+          {
+            "id": "shift_eval_00021",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so the landing point relative to the line cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "shift_eval_00022",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The pickleball is sitting on or just above the white boundary line with its lowest point essentially touching the line, which counts as in-bounds.\"}"
+          },
+          {
+            "id": "shift_eval_00023",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The shuttlecock\u2019s base is on or just inside the white boundary line, so it is touching the in-bounds side.\"}"
+          },
+          {
+            "id": "shift_eval_00024",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -8, \"reason\": \"The ball is clearly on the beige out-of-bounds surface above the white boundary line with no part touching the line.\"}"
+          },
+          {
+            "id": "shift_eval_00025",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The pickleball appears to be resting on or just inside the white boundary line with its lowest point essentially touching the line on the in-bounds brown side.\"}"
+          },
+          {
+            "id": "shift_eval_00026",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -7, \"reason\": \"The shuttlecock\u2019s cork is clearly beyond the yellow boundary line onto the out-of-bounds gray surface, placing it outside the court.\"}"
+          },
+          {
+            "id": "shift_eval_00027",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the boundary line is not clearly resolvable from this single low-resolution perspective frame.\"}"
+          },
+          {
+            "id": "shift_eval_00028",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 2, \"reason\": \"The pickleball is sitting on the red court side with its lowest point clearly above the white boundary line, indicating it is inside the court.\"}"
+          },
+          {
+            "id": "shift_eval_00029",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is not clearly resolvable from this low-angle, low-resolution single frame, making the exact relation to the yellow boundary line uncertain.\"}"
+          },
+          {
+            "id": "shift_eval_00030",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The tennis ball is sitting on the white boundary line with its lower edge in contact with the line, so it is touching the in-bounds edge.\"}"
+          },
+          {
+            "id": "shift_eval_00031",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -4, \"reason\": \"The ball is clearly on the blue out-of-bounds surface above the white boundary line with its lowest point several centimeters beyond the line.\"}"
+          },
+          {
+            "id": "shift_eval_00032",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court lies at the yellow boundary line but the perspective and pixel resolution make the exact edge of the cork versus the line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "shift_eval_00033",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The tennis ball is sitting on top of the white boundary line with its lowest point essentially on the line, so it is in or touching in-bounds.\"}"
+          },
+          {
+            "id": "shift_eval_00034",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The ball rests on the teal out-of-bounds side of the white boundary line with a clear gap between its edge and the line.\"}"
+          },
+          {
+            "id": "shift_eval_00035",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and low pixel resolution make the shuttlecock\u2019s contact point with the line edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "shift_eval_00036",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The tennis ball is sitting directly on the white boundary line with its lowest point appearing to contact the line, so it is in-bounds by rule.\"}"
+          },
+          {
+            "id": "shift_eval_00037",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The pickleball rests on the green out-of-bounds surface clearly beyond the white boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00038",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork appears to be on or essentially touching the white boundary line, which is considered in bounds in badminton.\"}"
+          },
+          {
+            "id": "shift_eval_00039",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The ball is sitting on or just inside the white boundary line with its lowest point essentially touching the line on the in-bounds side, so it is in.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 40,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.245,
+            "clear_count": 30,
+            "clear_accuracy": 0.7333,
+            "clear_wrong_rate": 0.1333,
+            "clear_review_rate": 0.1333,
+            "review_count": 10,
+            "escalation_precision": 0.5556,
+            "escalation_recall": 0.5,
+            "escalation_f1": 0.5263,
+            "margin_mae_cm": 7.2344
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.4154,
+              "clear_count": 10,
+              "clear_accuracy": 0.7,
+              "clear_wrong_rate": 0.1,
+              "clear_review_rate": 0.2,
+              "review_count": 3,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.6667,
+              "escalation_f1": 0.5714,
+              "margin_mae_cm": 6.674
+            },
+            "pickleball": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.0769,
+              "clear_count": 9,
+              "clear_accuracy": 0.8889,
+              "clear_wrong_rate": 0.1111,
+              "clear_review_rate": 0.0,
+              "review_count": 4,
+              "escalation_precision": 1.0,
+              "escalation_recall": 0.25,
+              "escalation_f1": 0.4,
+              "margin_mae_cm": 5.8534
+            },
+            "tennis": {
+              "count": 14,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.2429,
+              "clear_count": 11,
+              "clear_accuracy": 0.6364,
+              "clear_wrong_rate": 0.1818,
+              "clear_review_rate": 0.1818,
+              "review_count": 3,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.6667,
+              "escalation_f1": 0.5714,
+              "margin_mae_cm": 9.037
+            }
+          },
+          "per_camera": {
+            "oblique_low_wide": {
+              "count": 40,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.245,
+              "clear_count": 30,
+              "clear_accuracy": 0.7333,
+              "clear_wrong_rate": 0.1333,
+              "clear_review_rate": 0.1333,
+              "review_count": 10,
+              "escalation_precision": 0.5556,
+              "escalation_recall": 0.5,
+              "escalation_f1": 0.5263,
+              "margin_mae_cm": 7.2344
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 15,
+              "OUT": 0,
+              "REVIEW": 1,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 4,
+              "OUT": 7,
+              "REVIEW": 3,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 4,
+              "OUT": 1,
+              "REVIEW": 5,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on white line? The ball is sitting on the line? Appears ball is on the line, maybe slightly over? The line is white, ball is yellow. Ball appears to be mostly on the green side? The line is diagonal. Ball is straddling? Looks like ball is on the line, maybe touching. The perpendicular interior court line extends only into the IN-bounds side. Need determine which side is in. The line is a boundary. The ball is on the line, maybe slightly over the line towards the lower part? Hard to tell. The ball is mostly above the line? The line is white, ball is sitting on it. Might be IN because touching line. Margin maybe ~0 cm. Could be REVIEW due to resolution.\n\nProbably call IN, margin ~0 cm. Reason: ball appears to be touching the line.\n\nReturn JSON.\n\n<|eom|><|start|>assistant to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}<|eot|>",
+              "gen_tokens": 277
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary at the line intersection and the contact edge is not resolvable from this single low-resolution perspective.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -20, \"reason\": \"The ball is clearly on the green out-of-bounds area above the white boundary line with a visible gap between its lowest point and the line.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The shuttlecock\u2019s base appears to be on or just inside the yellow boundary line on the blue court surface.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball appears to be in contact with the white boundary line, which counts as in, with no clear overhang beyond the line in this view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball rests on the blue court surface clearly on the in-bounds side of the white boundary line with a small positive clearance.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock rests on the blue court surface clearly on the in-bounds side of the yellow boundary line with a small positive clearance.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 45, \"reason\": \"The ball is clearly on the green in-bounds side of the white boundary line with a visible gap between the ball and the line.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball is sitting on the white boundary line with its lower edge in contact with the line, so it is touching the line and therefore in.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "shift_eval_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary at the line intersection and the contact edge is not resolvable from this single low-resolution perspective.\"}"
+            },
+            {
+              "id": "shift_eval_00001",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -20, \"reason\": \"The ball is clearly on the green out-of-bounds area above the white boundary line with a visible gap between its lowest point and the line.\"}"
+            },
+            {
+              "id": "shift_eval_00002",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The shuttlecock\u2019s base appears to be on or just inside the yellow boundary line on the blue court surface.\"}"
+            },
+            {
+              "id": "shift_eval_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball appears to be in contact with the white boundary line, which counts as in, with no clear overhang beyond the line in this view.\"}"
+            },
+            {
+              "id": "shift_eval_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball rests on the blue court surface clearly on the in-bounds side of the white boundary line with a small positive clearance.\"}"
+            },
+            {
+              "id": "shift_eval_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock rests on the blue court surface clearly on the in-bounds side of the yellow boundary line with a small positive clearance.\"}"
+            },
+            {
+              "id": "shift_eval_00006",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 45, \"reason\": \"The ball is clearly on the green in-bounds side of the white boundary line with a visible gap between the ball and the line.\"}"
+            },
+            {
+              "id": "shift_eval_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball is sitting on the white boundary line with its lower edge in contact with the line, so it is touching the line and therefore in.\"}"
+            },
+            {
+              "id": "shift_eval_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The shuttlecock\u2019s base is on or essentially touching the white boundary line, which counts as in, with the skirt appearing just inside the green court side.\"}"
+            },
+            {
+              "id": "shift_eval_00009",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -4, \"reason\": \"The ball is clearly on the teal out-of-bounds side of the white boundary line, sitting a few centimeters beyond the line\u2019s in-bounds edge.\"}"
+            },
+            {
+              "id": "shift_eval_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball sits clearly on the red in-bounds surface above the white boundary line with several centimeters of clearance.\"}"
+            },
+            {
+              "id": "shift_eval_00011",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court is obscured by perspective and limited pixel resolution, making the exact edge relative to the line unresolvable.\"}"
+            },
+            {
+              "id": "shift_eval_00012",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 18, \"reason\": \"The ball is resting on the green in-bounds surface well above the white boundary line with clear separation.\"}"
+            },
+            {
+              "id": "shift_eval_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 2, \"reason\": \"The pickleball is sitting on the red court side with its lower edge essentially on or just inside the white boundary line, so it is in bounds by a small margin.\"}"
+            },
+            {
+              "id": "shift_eval_00014",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The shuttlecock\u2019s cork is essentially on or just inside the white boundary line, so the landing is in by a negligible margin.\"}"
+            },
+            {
+              "id": "shift_eval_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -1.5, \"reason\": \"The contact point between the ball and the white boundary line is not resolvable at this pixel resolution and viewing angle, making it impossible to determine with confidence whether the ball is touching or fully outside.\"}"
+            },
+            {
+              "id": "shift_eval_00016",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is in contact with the white boundary line and the perpendicular line extends into the in-bounds purple area, so touching the line counts as in.\"}"
+            },
+            {
+              "id": "shift_eval_00017",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -40, \"reason\": \"The shuttlecock is clearly on the gray out-of-bounds surface well beyond the yellow boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00018",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The ball is sitting on the white boundary line with its lower edge essentially touching the line, which counts as in under tennis rules.\"}"
+            },
+            {
+              "id": "shift_eval_00019",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -3, \"reason\": \"Motion blur and limited pixel resolution make the exact contact point between the ball and the white boundary line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "shift_eval_00020",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork is sitting on the white boundary line, which counts as in, with no clear out-of-bounds clearance visible.\"}"
+            },
+            {
+              "id": "shift_eval_00021",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so the landing point relative to the line cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "shift_eval_00022",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The pickleball is sitting on or just above the white boundary line with its lowest point essentially touching the line, which counts as in-bounds.\"}"
+            },
+            {
+              "id": "shift_eval_00023",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The shuttlecock\u2019s base is on or just inside the white boundary line, so it is touching the in-bounds side.\"}"
+            },
+            {
+              "id": "shift_eval_00024",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -8, \"reason\": \"The ball is clearly on the beige out-of-bounds surface above the white boundary line with no part touching the line.\"}"
+            },
+            {
+              "id": "shift_eval_00025",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The pickleball appears to be resting on or just inside the white boundary line with its lowest point essentially touching the line on the in-bounds brown side.\"}"
+            },
+            {
+              "id": "shift_eval_00026",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -7, \"reason\": \"The shuttlecock\u2019s cork is clearly beyond the yellow boundary line onto the out-of-bounds gray surface, placing it outside the court.\"}"
+            },
+            {
+              "id": "shift_eval_00027",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the boundary line is not clearly resolvable from this single low-resolution perspective frame.\"}"
+            },
+            {
+              "id": "shift_eval_00028",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 2, \"reason\": \"The pickleball is sitting on the red court side with its lowest point clearly above the white boundary line, indicating it is inside the court.\"}"
+            },
+            {
+              "id": "shift_eval_00029",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is not clearly resolvable from this low-angle, low-resolution single frame, making the exact relation to the yellow boundary line uncertain.\"}"
+            },
+            {
+              "id": "shift_eval_00030",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The tennis ball is sitting on the white boundary line with its lower edge in contact with the line, so it is touching the in-bounds edge.\"}"
+            },
+            {
+              "id": "shift_eval_00031",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -4, \"reason\": \"The ball is clearly on the blue out-of-bounds surface above the white boundary line with its lowest point several centimeters beyond the line.\"}"
+            },
+            {
+              "id": "shift_eval_00032",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court lies at the yellow boundary line but the perspective and pixel resolution make the exact edge of the cork versus the line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "shift_eval_00033",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The tennis ball is sitting on top of the white boundary line with its lowest point essentially on the line, so it is in or touching in-bounds.\"}"
+            },
+            {
+              "id": "shift_eval_00034",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The ball rests on the teal out-of-bounds side of the white boundary line with a clear gap between its edge and the line.\"}"
+            },
+            {
+              "id": "shift_eval_00035",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and low pixel resolution make the shuttlecock\u2019s contact point with the line edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "shift_eval_00036",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The tennis ball is sitting directly on the white boundary line with its lowest point appearing to contact the line, so it is in-bounds by rule.\"}"
+            },
+            {
+              "id": "shift_eval_00037",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The pickleball rests on the green out-of-bounds surface clearly beyond the white boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00038",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s cork appears to be on or essentially touching the white boundary line, which is considered in bounds in badminton.\"}"
+            },
+            {
+              "id": "shift_eval_00039",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The ball is sitting on or just inside the white boundary line with its lowest point essentially touching the line on the in-bounds side, so it is in.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

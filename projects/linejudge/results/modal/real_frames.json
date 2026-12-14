@@ -1,0 +1,71 @@
+{
+  "note": "10 real broadcast frames (RacketVision, Tennis TV). Labels from ball-track geometry, not hand-checked. Frame images are not published (rights unverified). Seed 42, 1024 new tokens. Always-IN scores 0.70 here.",
+  "base": {
+    "mean_reward": 0.36
+  },
+  "lora": {
+    "mean_reward": 0.7
+  },
+  "frames": [
+    {
+      "id": "real_test_00000",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"IN\", \"margin_cm\": 180, \"reason\": \"The yellow ball lies well within the purple playing area, far from the nearest white boundary line, so it is clearly in.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00001",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single frame due to limited pixel resolution and perspective, making a precise in/out determination unreliable.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00002",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00003",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the in-bounds side marked by the interior court line.\"}"
+    },
+    {
+      "id": "real_test_00004",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00005",
+      "ground_truth": "REVIEW",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00006",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to limited pixel resolution and perspective in this single frame.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00007",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is close to the service line and motion blur plus limited pixel resolution make the exact contact edge with the line unresolvable in this single frame.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 7.5, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00008",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    },
+    {
+      "id": "real_test_00009",
+      "ground_truth": "IN",
+      "base": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line is not resolvable in this single low-resolution frame due to motion blur and viewing angle, making an accurate in/out determination impossible.\"}",
+      "lora": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+    }
+  ]
+}

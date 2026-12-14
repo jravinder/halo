@@ -188,3 +188,53 @@ def test_eval_backends_end_to_end(tmp_path: Path) -> None:
         assert r_rand < 0.2
         assert r_oracle > r_rand
         assert r_oracle > r_in
+
+        bal_oracle = oracle_rep["splits"][split]["summary"]["balanced_accuracy"]["mean"]
+        bal_in = always_in_rep["splits"][split]["summary"]["balanced_accuracy"]["mean"]
+        assert bal_oracle == pytest.approx(1.0)
+        assert bal_in == pytest.approx(1.0 / 3.0, abs=1e-3)
+        assert always_in_rep["splits"][split]["summary"]["recall_IN"]["mean"] == pytest.approx(1.0)
+        assert always_in_rep["splits"][split]["summary"]["recall_OUT"]["mean"] == pytest.approx(0.0)
+        assert always_in_rep["splits"][split]["summary"]["recall_REVIEW"]["mean"] == pytest.approx(0.0)
+
+
+def test_balanced_accuracy_and_per_class_recall_format() -> None:
+    from eval import format_report
+
+    records = [
+        {"id": "0", "ground_truth": "IN", "margin_cm": 3.0, "sport": "tennis", "camera": "broadcast_real"},
+        {"id": "1", "ground_truth": "IN", "margin_cm": 4.0, "sport": "tennis", "camera": "broadcast_real"},
+        {"id": "2", "ground_truth": "OUT", "margin_cm": -3.0, "sport": "tennis", "camera": "broadcast_real"},
+        {"id": "3", "ground_truth": "REVIEW", "margin_cm": 0.1, "sport": "tennis", "camera": "broadcast_real"},
+    ]
+    always_in = [json.dumps({"call": "IN", "margin_cm": 2.0, "reason": "Always IN."}) for _ in records]
+    scored = score_predictions(records, always_in)
+    assert scored["overall"]["balanced_accuracy"] == pytest.approx(1.0 / 3.0, abs=1e-3)
+    assert scored["overall"]["per_class_recall"] == {"IN": 1.0, "OUT": 0.0, "REVIEW": 0.0}
+
+    # Check eval.py format_report prints bal_acc and per-class recall next to reward
+    rep = {
+        "backend": "always-IN",
+        "model": "always-IN",
+        "seeds": [42],
+        "splits": {
+            "eval": {
+                "summary": {
+                    "mean_reward": {"mean": -0.5, "std": 0.0},
+                    "balanced_accuracy": {"mean": 0.3333, "std": 0.0},
+                    "recall_IN": {"mean": 1.0, "std": 0.0},
+                    "recall_OUT": {"mean": 0.0, "std": 0.0},
+                    "recall_REVIEW": {"mean": 0.0, "std": 0.0},
+                    "clear_accuracy": {"mean": 0.6667, "std": 0.0},
+                    "escalation_precision": {"mean": 0.0, "std": 0.0},
+                    "escalation_recall": {"mean": 0.0, "std": 0.0},
+                    "margin_mae_cm": {"mean": 2.5, "std": 0.0},
+                    "valid_json_rate": {"mean": 1.0, "std": 0.0},
+                },
+                "last_seed_detail": scored,
+            }
+        },
+    }
+    txt = format_report(rep)
+    assert "bal_acc=0.3333" in txt
+    assert "IN=1.000 OUT=0.000 REV=0.000" in txt

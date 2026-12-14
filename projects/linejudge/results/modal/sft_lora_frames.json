@@ -1,0 +1,1284 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": "/mnt/halo/checkpoints/sft-muse-glimmer-30b-linejudge-lora/checkpoint-188",
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 1.1217,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 40,
+          "valid_json_rate": 1.0,
+          "mean_reward": 1.0,
+          "clear_count": 30,
+          "clear_accuracy": 1.0,
+          "clear_wrong_rate": 0.0,
+          "clear_review_rate": 0.0,
+          "review_count": 10,
+          "escalation_precision": 1.0,
+          "escalation_recall": 1.0,
+          "escalation_f1": 1.0,
+          "margin_mae_cm": 1.1217
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 10,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 0.6607
+          },
+          "pickleball": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 9,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 4,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 1.1528
+          },
+          "tennis": {
+            "count": 14,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 11,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 1.5209
+          }
+        },
+        "per_camera": {
+          "oblique_baseline": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 7,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 0.7333
+          },
+          "oblique_corner": {
+            "count": 9,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 6,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 1.5147
+          },
+          "oblique_sideline": {
+            "count": 9,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 6,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 3,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 0.8712
+          },
+          "top_down": {
+            "count": 12,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 11,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 1,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 1.3385
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 16,
+            "OUT": 0,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 14,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 10,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}<|eot|>",
+            "gen_tokens": 52
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -2.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this top down angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "eval_00000",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00001",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this top down angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "eval_00003",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "eval_00004",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00005",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "eval_00006",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00007",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "eval_00008",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00009",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00010",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00011",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique corner angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "eval_00012",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.5, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00013",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "eval_00014",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00015",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique baseline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "eval_00016",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "eval_00017",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00018",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00019",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "eval_00020",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00021",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00022",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique corner view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "eval_00023",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique corner view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "eval_00024",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00025",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00026",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00027",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique baseline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "eval_00028",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique baseline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00029",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00030",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00031",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "eval_00032",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00033",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00034",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00035",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique corner angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "eval_00036",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "eval_00037",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "eval_00038",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this top down view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "eval_00039",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the ball edge from this oblique baseline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 40,
+            "valid_json_rate": 1.0,
+            "mean_reward": 1.0,
+            "clear_count": 30,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 10,
+            "escalation_precision": 1.0,
+            "escalation_recall": 1.0,
+            "escalation_f1": 1.0,
+            "margin_mae_cm": 1.1217
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": 1.0,
+              "clear_count": 10,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 1.0,
+              "escalation_recall": 1.0,
+              "escalation_f1": 1.0,
+              "margin_mae_cm": 0.6607
+            },
+            "pickleball": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": 1.0,
+              "clear_count": 9,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 4,
+              "escalation_precision": 1.0,
+              "escalation_recall": 1.0,
+              "escalation_f1": 1.0,
+              "margin_mae_cm": 1.1528
+            },
+            "tennis": {
+              "count": 14,
+              "valid_json_rate": 1.0,
+              "mean_reward": 1.0,
+              "clear_count": 11,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 1.0,
+              "escalation_recall": 1.0,
+              "escalation_f1": 1.0,
+              "margin_mae_cm": 1.5209
+            }
+          },
+          "per_camera": {
+            "oblique_baseline": {
+              "count": 10,
+              "valid_json_rate": 1.0,
+              "mean_reward": 1.0,
+              "clear_count": 7,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 1.0,
+              "escalation_recall": 1.0,
+              "escalation_f1": 1.0,
+              "margin_mae_cm": 0.7333
+            },
+            "oblique_corner": {
+              "count": 9,
+              "valid_json_rate": 1.0,
+              "mean_reward": 1.0,
+              "clear_count": 6,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 1.0,
+              "escalation_recall": 1.0,
+              "escalation_f1": 1.0,
+              "margin_mae_cm": 1.5147
+            },
+            "oblique_sideline": {
+              "count": 9,
+              "valid_json_rate": 1.0,
+              "mean_reward": 1.0,
+              "clear_count": 6,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 3,
+              "escalation_precision": 1.0,
+              "escalation_recall": 1.0,
+              "escalation_f1": 1.0,
+              "margin_mae_cm": 0.8712
+            },
+            "top_down": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 1.0,
+              "clear_count": 11,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 1,
+              "escalation_precision": 1.0,
+              "escalation_recall": 1.0,
+              "escalation_f1": 1.0,
+              "margin_mae_cm": 1.3385
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 16,
+              "OUT": 0,
+              "REVIEW": 0,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 0,
+              "OUT": 14,
+              "REVIEW": 0,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 10,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}<|eot|>",
+              "gen_tokens": 52
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -2.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this top down angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "eval_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00001",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this top down angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "eval_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "eval_00004",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "eval_00006",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "eval_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00009",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00011",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique corner angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "eval_00012",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.5, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "eval_00014",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique baseline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "eval_00016",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "eval_00017",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00018",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00019",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "eval_00020",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00021",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00022",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique corner view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "eval_00023",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique corner view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "eval_00024",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00025",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00026",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00027",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique baseline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "eval_00028",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique baseline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00029",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00030",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00031",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "eval_00032",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00033",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00034",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00035",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique corner angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "eval_00036",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "eval_00037",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "eval_00038",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this top down view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "eval_00039",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the ball edge from this oblique baseline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    "shift_eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.7667,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.6154,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.8,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.6957,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 3.2481,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 40,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.6,
+          "clear_count": 30,
+          "clear_accuracy": 0.7667,
+          "clear_wrong_rate": 0.0667,
+          "clear_review_rate": 0.1667,
+          "review_count": 10,
+          "escalation_precision": 0.6154,
+          "escalation_recall": 0.8,
+          "escalation_f1": 0.6957,
+          "margin_mae_cm": 3.2481
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.9385,
+            "clear_count": 10,
+            "clear_accuracy": 0.9,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.1,
+            "review_count": 3,
+            "escalation_precision": 0.75,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.8571,
+            "margin_mae_cm": 2.3272
+          },
+          "pickleball": {
+            "count": 13,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.4154,
+            "clear_count": 9,
+            "clear_accuracy": 0.6667,
+            "clear_wrong_rate": 0.1111,
+            "clear_review_rate": 0.2222,
+            "review_count": 4,
+            "escalation_precision": 0.6,
+            "escalation_recall": 0.75,
+            "escalation_f1": 0.6667,
+            "margin_mae_cm": 4.1531
+          },
+          "tennis": {
+            "count": 14,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.4571,
+            "clear_count": 11,
+            "clear_accuracy": 0.7273,
+            "clear_wrong_rate": 0.0909,
+            "clear_review_rate": 0.1818,
+            "review_count": 3,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.5714,
+            "margin_mae_cm": 3.2628
+          }
+        },
+        "per_camera": {
+          "oblique_low_wide": {
+            "count": 40,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.6,
+            "clear_count": 30,
+            "clear_accuracy": 0.7667,
+            "clear_wrong_rate": 0.0667,
+            "clear_review_rate": 0.1667,
+            "review_count": 10,
+            "escalation_precision": 0.6154,
+            "escalation_recall": 0.8,
+            "escalation_f1": 0.6957,
+            "margin_mae_cm": 3.2481
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 12,
+            "OUT": 0,
+            "REVIEW": 4,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 2,
+            "OUT": 11,
+            "REVIEW": 1,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 1,
+            "OUT": 1,
+            "REVIEW": 8,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}<|eot|>",
+            "gen_tokens": 52
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -3.5, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 10.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique corner view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "shift_eval_00000",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00001",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.5, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "shift_eval_00003",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "shift_eval_00004",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 10.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "shift_eval_00005",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique corner view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "shift_eval_00006",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00007",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00008",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00009",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00010",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "shift_eval_00011",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the shuttlecock edge from this oblique corner view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "shift_eval_00012",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "shift_eval_00013",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00014",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "shift_eval_00015",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "shift_eval_00016",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "shift_eval_00017",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00018",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique corner angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "shift_eval_00019",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "shift_eval_00020",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique sideline view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "shift_eval_00021",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00022",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+          },
+          {
+            "id": "shift_eval_00023",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "shift_eval_00024",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -4.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00025",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "shift_eval_00026",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.5, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00027",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 2.0, \"reason\": \"Motion blur across the ball edge from this oblique corner view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "shift_eval_00028",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00029",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00030",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00031",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "shift_eval_00032",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00033",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00034",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00035",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the shuttlecock edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+          },
+          {
+            "id": "shift_eval_00036",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00037",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          },
+          {
+            "id": "shift_eval_00038",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 5.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "shift_eval_00039",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 40,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.6,
+            "clear_count": 30,
+            "clear_accuracy": 0.7667,
+            "clear_wrong_rate": 0.0667,
+            "clear_review_rate": 0.1667,
+            "review_count": 10,
+            "escalation_precision": 0.6154,
+            "escalation_recall": 0.8,
+            "escalation_f1": 0.6957,
+            "margin_mae_cm": 3.2481
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.9385,
+              "clear_count": 10,
+              "clear_accuracy": 0.9,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.1,
+              "review_count": 3,
+              "escalation_precision": 0.75,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.8571,
+              "margin_mae_cm": 2.3272
+            },
+            "pickleball": {
+              "count": 13,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.4154,
+              "clear_count": 9,
+              "clear_accuracy": 0.6667,
+              "clear_wrong_rate": 0.1111,
+              "clear_review_rate": 0.2222,
+              "review_count": 4,
+              "escalation_precision": 0.6,
+              "escalation_recall": 0.75,
+              "escalation_f1": 0.6667,
+              "margin_mae_cm": 4.1531
+            },
+            "tennis": {
+              "count": 14,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.4571,
+              "clear_count": 11,
+              "clear_accuracy": 0.7273,
+              "clear_wrong_rate": 0.0909,
+              "clear_review_rate": 0.1818,
+              "review_count": 3,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.6667,
+              "escalation_f1": 0.5714,
+              "margin_mae_cm": 3.2628
+            }
+          },
+          "per_camera": {
+            "oblique_low_wide": {
+              "count": 40,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.6,
+              "clear_count": 30,
+              "clear_accuracy": 0.7667,
+              "clear_wrong_rate": 0.0667,
+              "clear_review_rate": 0.1667,
+              "review_count": 10,
+              "escalation_precision": 0.6154,
+              "escalation_recall": 0.8,
+              "escalation_f1": 0.6957,
+              "margin_mae_cm": 3.2481
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 12,
+              "OUT": 0,
+              "REVIEW": 4,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 2,
+              "OUT": 11,
+              "REVIEW": 1,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 1,
+              "OUT": 1,
+              "REVIEW": 8,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}<|eot|>",
+              "gen_tokens": 52
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -3.5, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 10.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique corner view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+            "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "shift_eval_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00001",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.5, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "shift_eval_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "shift_eval_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 10.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "shift_eval_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique corner view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "shift_eval_00006",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00007",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00009",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00010",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "shift_eval_00011",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the shuttlecock edge from this oblique corner view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "shift_eval_00012",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "shift_eval_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00014",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "shift_eval_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "shift_eval_00016",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "shift_eval_00017",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -7.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00018",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique corner angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "shift_eval_00019",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "shift_eval_00020",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique sideline view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "shift_eval_00021",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00022",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+            },
+            {
+              "id": "shift_eval_00023",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "shift_eval_00024",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -4.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00025",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "shift_eval_00026",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.5, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00027",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 2.0, \"reason\": \"Motion blur across the ball edge from this oblique corner view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "shift_eval_00028",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00029",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00030",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 4.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00031",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"Motion blur across the ball edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "shift_eval_00032",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the shuttlecock contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00033",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique sideline view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00034",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00035",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"Motion blur across the shuttlecock edge from this oblique sideline view prevents confirming whether the contact patch touches the outer edge of the line.\"}"
+            },
+            {
+              "id": "shift_eval_00036",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00037",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -5.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+            },
+            {
+              "id": "shift_eval_00038",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 5.0, \"reason\": \"From this oblique sideline view, the shuttlecock contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "shift_eval_00039",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

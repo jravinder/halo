@@ -1,0 +1,309 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": null,
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.36,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.1111,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.1111,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.2,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 85.406,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 10,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.36,
+          "clear_count": 9,
+          "clear_accuracy": 0.1111,
+          "clear_wrong_rate": 0.0,
+          "clear_review_rate": 0.8889,
+          "review_count": 1,
+          "escalation_precision": 0.1111,
+          "escalation_recall": 1.0,
+          "escalation_f1": 0.2,
+          "margin_mae_cm": 85.406
+        },
+        "per_sport": {
+          "tennis": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.36,
+            "clear_count": 9,
+            "clear_accuracy": 0.1111,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.8889,
+            "review_count": 1,
+            "escalation_precision": 0.1111,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.2,
+            "margin_mae_cm": 85.406
+          }
+        },
+        "per_camera": {
+          "broadcast_real": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.36,
+            "clear_count": 9,
+            "clear_accuracy": 0.1111,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.8889,
+            "review_count": 1,
+            "escalation_precision": 0.1111,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.2,
+            "margin_mae_cm": 85.406
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 1,
+            "OUT": 0,
+            "REVIEW": 8,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 1,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nThe ball is on purple court, near center? The line is white. Ball is clearly inside purple area, away from line. Wait boundary line? The ball is in middle of court, not near line. Maybe the relevant line is the service line? The ball is between baseline and service line? Actually purple is court. The white line is sideline? The ball is well inside. So IN. Margin? Distance from nearest boundary line? The nearest is the white line to the right? Or the baseline? The ball is maybe ~? Hard to estimate. Probably margin is large positive. Maybe ~ 150 cm? Could be ~ 200 cm from sideline. Let's estimate ~ 150 cm inside.\n\nProbably call IN, margin_cm ~ 150? Might be ~ 200 cm.\n\nI'll give margin_cm 180. Reason: ball is clearly inside court well away from any line.\n\nReturn JSON.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 180, \"reason\": \"The yellow ball lies well within the purple playing area, far from the nearest white boundary line, so it is clearly in.\"}<|eot|>",
+            "gen_tokens": 279
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 180, \"reason\": \"The yellow ball lies well within the purple playing area, far from the nearest white boundary line, so it is clearly in.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single frame due to limited pixel resolution and perspective, making a precise in/out determination unreliable.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to limited pixel resolution and perspective in this single frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is close to the service line and motion blur plus limited pixel resolution make the exact contact edge with the line unresolvable in this single frame.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "real_test_00000",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 180, \"reason\": \"The yellow ball lies well within the purple playing area, far from the nearest white boundary line, so it is clearly in.\"}"
+          },
+          {
+            "id": "real_test_00001",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single frame due to limited pixel resolution and perspective, making a precise in/out determination unreliable.\"}"
+          },
+          {
+            "id": "real_test_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_test_00003",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+          },
+          {
+            "id": "real_test_00004",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+          },
+          {
+            "id": "real_test_00005",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+          },
+          {
+            "id": "real_test_00006",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to limited pixel resolution and perspective in this single frame.\"}"
+          },
+          {
+            "id": "real_test_00007",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is close to the service line and motion blur plus limited pixel resolution make the exact contact edge with the line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_test_00008",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_test_00009",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line is not resolvable in this single low-resolution frame due to motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.36,
+            "clear_count": 9,
+            "clear_accuracy": 0.1111,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.8889,
+            "review_count": 1,
+            "escalation_precision": 0.1111,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.2,
+            "margin_mae_cm": 85.406
+          },
+          "per_sport": {
+            "tennis": {
+              "count": 10,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.36,
+              "clear_count": 9,
+              "clear_accuracy": 0.1111,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.8889,
+              "review_count": 1,
+              "escalation_precision": 0.1111,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.2,
+              "margin_mae_cm": 85.406
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 10,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.36,
+              "clear_count": 9,
+              "clear_accuracy": 0.1111,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.8889,
+              "review_count": 1,
+              "escalation_precision": 0.1111,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.2,
+              "margin_mae_cm": 85.406
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 1,
+              "OUT": 0,
+              "REVIEW": 8,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 0,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 1,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nThe ball is on purple court, near center? The line is white. Ball is clearly inside purple area, away from line. Wait boundary line? The ball is in middle of court, not near line. Maybe the relevant line is the service line? The ball is between baseline and service line? Actually purple is court. The white line is sideline? The ball is well inside. So IN. Margin? Distance from nearest boundary line? The nearest is the white line to the right? Or the baseline? The ball is maybe ~? Hard to estimate. Probably margin is large positive. Maybe ~ 150 cm? Could be ~ 200 cm from sideline. Let's estimate ~ 150 cm inside.\n\nProbably call IN, margin_cm ~ 150? Might be ~ 200 cm.\n\nI'll give margin_cm 180. Reason: ball is clearly inside court well away from any line.\n\nReturn JSON.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 180, \"reason\": \"The yellow ball lies well within the purple playing area, far from the nearest white boundary line, so it is clearly in.\"}<|eot|>",
+              "gen_tokens": 279
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 180, \"reason\": \"The yellow ball lies well within the purple playing area, far from the nearest white boundary line, so it is clearly in.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single frame due to limited pixel resolution and perspective, making a precise in/out determination unreliable.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to limited pixel resolution and perspective in this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is close to the service line and motion blur plus limited pixel resolution make the exact contact edge with the line unresolvable in this single frame.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 180, \"reason\": \"The yellow ball lies well within the purple playing area, far from the nearest white boundary line, so it is clearly in.\"}"
+            },
+            {
+              "id": "real_test_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single frame due to limited pixel resolution and perspective, making a precise in/out determination unreliable.\"}"
+            },
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+            },
+            {
+              "id": "real_test_00006",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to limited pixel resolution and perspective in this single frame.\"}"
+            },
+            {
+              "id": "real_test_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is close to the service line and motion blur plus limited pixel resolution make the exact contact edge with the line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_test_00008",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_test_00009",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line is not resolvable in this single low-resolution frame due to motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

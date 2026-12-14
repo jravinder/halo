@@ -1,0 +1,76 @@
+{
+  "model": "meta-models/Muse-Glimmer-30B",
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "eval": {
+      "base": {
+        "reward": {
+          "mean": 0.004,
+          "std": 0.0
+        },
+        "wrong_call_rate": {
+          "mean": 0.3133,
+          "std": 0.0
+        },
+        "review_rate": {
+          "mean": 0.16,
+          "std": 0.0
+        },
+        "frames_per_seed": 300
+      },
+      "fine_tuned": {
+        "reward": {
+          "mean": 0.8987,
+          "std": 0.0
+        },
+        "wrong_call_rate": {
+          "mean": 0.0267,
+          "std": 0.0
+        },
+        "review_rate": {
+          "mean": 0.25,
+          "std": 0.0
+        },
+        "frames_per_seed": 300
+      }
+    },
+    "shift_eval": {
+      "base": {
+        "reward": {
+          "mean": 0.1907,
+          "std": 0.0
+        },
+        "wrong_call_rate": {
+          "mean": 0.2333,
+          "std": 0.0
+        },
+        "review_rate": {
+          "mean": 0.2467,
+          "std": 0.0
+        },
+        "frames_per_seed": 300
+      },
+      "fine_tuned": {
+        "reward": {
+          "mean": 0.7693,
+          "std": 0.0
+        },
+        "wrong_call_rate": {
+          "mean": 0.06,
+          "std": 0.0
+        },
+        "review_rate": {
+          "mean": 0.2767,
+          "std": 0.0
+        },
+        "frames_per_seed": 300
+      }
+    }
+  },
+  "combined_reward": {
+    "base": 0.0974,
+    "fine_tuned": 0.834
+  }
+}

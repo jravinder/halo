@@ -1,0 +1,1079 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": "/mnt/halo/checkpoints/sft-muse-glimmer-30b-linejudge-lora-mix25/checkpoint-250",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "splits": {
+    "real_holdout": {
+      "summary": {
+        "num_seeds": 3,
+        "mean_reward": {
+          "mean": 0.5643,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.7016,
+          "std": 0.0
+        },
+        "recall_IN": {
+          "mean": 0.8667,
+          "std": 0.0
+        },
+        "recall_OUT": {
+          "mean": 0.5714,
+          "std": 0.0
+        },
+        "recall_REVIEW": {
+          "mean": 0.6667,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.7727,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.6667,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.5714,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 43.5207,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 28,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.5643,
+          "balanced_accuracy": 0.7016,
+          "recall_IN": 0.8667,
+          "recall_OUT": 0.5714,
+          "recall_REVIEW": 0.6667,
+          "per_class_recall": {
+            "IN": 0.8667,
+            "OUT": 0.5714,
+            "REVIEW": 0.6667
+          },
+          "clear_count": 22,
+          "clear_accuracy": 0.7727,
+          "clear_wrong_rate": 0.0455,
+          "clear_review_rate": 0.1818,
+          "review_count": 6,
+          "escalation_precision": 0.5,
+          "escalation_recall": 0.6667,
+          "escalation_f1": 0.5714,
+          "margin_mae_cm": 43.5207
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 12,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.8667,
+            "balanced_accuracy": 0.8889,
+            "recall_IN": 1.0,
+            "recall_OUT": 0.6667,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 1.0,
+              "OUT": 0.6667,
+              "REVIEW": 1.0
+            },
+            "clear_count": 10,
+            "clear_accuracy": 0.8,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.2,
+            "review_count": 2,
+            "escalation_precision": 0.5,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.6667,
+            "margin_mae_cm": 34.905
+          },
+          "tennis": {
+            "count": 16,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.3375,
+            "balanced_accuracy": 0.4394,
+            "recall_IN": 0.8182,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 0.5,
+            "per_class_recall": {
+              "IN": 0.8182,
+              "OUT": 0.0,
+              "REVIEW": 0.5
+            },
+            "clear_count": 12,
+            "clear_accuracy": 0.75,
+            "clear_wrong_rate": 0.0833,
+            "clear_review_rate": 0.1667,
+            "review_count": 4,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.5,
+            "escalation_f1": 0.5,
+            "margin_mae_cm": 49.9825
+          }
+        },
+        "per_camera": {
+          "broadcast_real": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.5643,
+            "balanced_accuracy": 0.7016,
+            "recall_IN": 0.8667,
+            "recall_OUT": 0.5714,
+            "recall_REVIEW": 0.6667,
+            "per_class_recall": {
+              "IN": 0.8667,
+              "OUT": 0.5714,
+              "REVIEW": 0.6667
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.7727,
+            "clear_wrong_rate": 0.0455,
+            "clear_review_rate": 0.1818,
+            "review_count": 6,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.5714,
+            "margin_mae_cm": 43.5207
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 13,
+            "OUT": 0,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 1,
+            "OUT": 4,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 2,
+            "OUT": 0,
+            "REVIEW": 4,
+            "INVALID": 0
+          }
+        },
+        "seed": 44,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}<|eot|>",
+            "gen_tokens": 41
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "real_test_00002",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_test_00003",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_test_00004",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_test_00005",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00000",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00001",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_train_00006",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00007",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00008",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00009",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00010",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00012",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_train_00013",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 128.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_train_00024",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_train_00025",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_badminton_test_00000",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_badminton_test_00001",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_badminton_test_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_badminton_test_00003",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_badminton_test_00004",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_badminton_train_00000",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_badminton_train_00003",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_badminton_train_00004",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_badminton_train_00005",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_badminton_train_00007",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_badminton_train_00012",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_badminton_train_00015",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.5643,
+            "balanced_accuracy": 0.7016,
+            "recall_IN": 0.8667,
+            "recall_OUT": 0.5714,
+            "recall_REVIEW": 0.6667,
+            "per_class_recall": {
+              "IN": 0.8667,
+              "OUT": 0.5714,
+              "REVIEW": 0.6667
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.7727,
+            "clear_wrong_rate": 0.0455,
+            "clear_review_rate": 0.1818,
+            "review_count": 6,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.5714,
+            "margin_mae_cm": 43.5207
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.8667,
+              "balanced_accuracy": 0.8889,
+              "recall_IN": 1.0,
+              "recall_OUT": 0.6667,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 1.0,
+                "OUT": 0.6667,
+                "REVIEW": 1.0
+              },
+              "clear_count": 10,
+              "clear_accuracy": 0.8,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.2,
+              "review_count": 2,
+              "escalation_precision": 0.5,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.6667,
+              "margin_mae_cm": 34.905
+            },
+            "tennis": {
+              "count": 16,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3375,
+              "balanced_accuracy": 0.4394,
+              "recall_IN": 0.8182,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 0.5,
+              "per_class_recall": {
+                "IN": 0.8182,
+                "OUT": 0.0,
+                "REVIEW": 0.5
+              },
+              "clear_count": 12,
+              "clear_accuracy": 0.75,
+              "clear_wrong_rate": 0.0833,
+              "clear_review_rate": 0.1667,
+              "review_count": 4,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.5,
+              "escalation_f1": 0.5,
+              "margin_mae_cm": 49.9825
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 28,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.5643,
+              "balanced_accuracy": 0.7016,
+              "recall_IN": 0.8667,
+              "recall_OUT": 0.5714,
+              "recall_REVIEW": 0.6667,
+              "per_class_recall": {
+                "IN": 0.8667,
+                "OUT": 0.5714,
+                "REVIEW": 0.6667
+              },
+              "clear_count": 22,
+              "clear_accuracy": 0.7727,
+              "clear_wrong_rate": 0.0455,
+              "clear_review_rate": 0.1818,
+              "review_count": 6,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.6667,
+              "escalation_f1": 0.5714,
+              "margin_mae_cm": 43.5207
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 13,
+              "OUT": 0,
+              "REVIEW": 2,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 1,
+              "OUT": 4,
+              "REVIEW": 2,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 2,
+              "OUT": 0,
+              "REVIEW": 4,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}<|eot|>",
+              "gen_tokens": 41
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00006",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00009",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 128.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00024",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00025",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00003",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_test_00004",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00000",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00003",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_train_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_train_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_train_00012",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_train_00015",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            }
+          ]
+        },
+        {
+          "overall": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.5643,
+            "balanced_accuracy": 0.7016,
+            "recall_IN": 0.8667,
+            "recall_OUT": 0.5714,
+            "recall_REVIEW": 0.6667,
+            "per_class_recall": {
+              "IN": 0.8667,
+              "OUT": 0.5714,
+              "REVIEW": 0.6667
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.7727,
+            "clear_wrong_rate": 0.0455,
+            "clear_review_rate": 0.1818,
+            "review_count": 6,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.5714,
+            "margin_mae_cm": 43.5207
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.8667,
+              "balanced_accuracy": 0.8889,
+              "recall_IN": 1.0,
+              "recall_OUT": 0.6667,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 1.0,
+                "OUT": 0.6667,
+                "REVIEW": 1.0
+              },
+              "clear_count": 10,
+              "clear_accuracy": 0.8,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.2,
+              "review_count": 2,
+              "escalation_precision": 0.5,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.6667,
+              "margin_mae_cm": 34.905
+            },
+            "tennis": {
+              "count": 16,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3375,
+              "balanced_accuracy": 0.4394,
+              "recall_IN": 0.8182,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 0.5,
+              "per_class_recall": {
+                "IN": 0.8182,
+                "OUT": 0.0,
+                "REVIEW": 0.5
+              },
+              "clear_count": 12,
+              "clear_accuracy": 0.75,
+              "clear_wrong_rate": 0.0833,
+              "clear_review_rate": 0.1667,
+              "review_count": 4,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.5,
+              "escalation_f1": 0.5,
+              "margin_mae_cm": 49.9825
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 28,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.5643,
+              "balanced_accuracy": 0.7016,
+              "recall_IN": 0.8667,
+              "recall_OUT": 0.5714,
+              "recall_REVIEW": 0.6667,
+              "per_class_recall": {
+                "IN": 0.8667,
+                "OUT": 0.5714,
+                "REVIEW": 0.6667
+              },
+              "clear_count": 22,
+              "clear_accuracy": 0.7727,
+              "clear_wrong_rate": 0.0455,
+              "clear_review_rate": 0.1818,
+              "review_count": 6,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.6667,
+              "escalation_f1": 0.5714,
+              "margin_mae_cm": 43.5207
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 13,
+              "OUT": 0,
+              "REVIEW": 2,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 1,
+              "OUT": 4,
+              "REVIEW": 2,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 2,
+              "OUT": 0,
+              "REVIEW": 4,
+              "INVALID": 0
+            }
+          },
+          "seed": 43,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}<|eot|>",
+              "gen_tokens": 41
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00006",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00009",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 128.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00024",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00025",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00003",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_test_00004",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00000",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00003",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_train_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_train_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_train_00012",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_train_00015",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            }
+          ]
+        },
+        {
+          "overall": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.5643,
+            "balanced_accuracy": 0.7016,
+            "recall_IN": 0.8667,
+            "recall_OUT": 0.5714,
+            "recall_REVIEW": 0.6667,
+            "per_class_recall": {
+              "IN": 0.8667,
+              "OUT": 0.5714,
+              "REVIEW": 0.6667
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.7727,
+            "clear_wrong_rate": 0.0455,
+            "clear_review_rate": 0.1818,
+            "review_count": 6,
+            "escalation_precision": 0.5,
+            "escalation_recall": 0.6667,
+            "escalation_f1": 0.5714,
+            "margin_mae_cm": 43.5207
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.8667,
+              "balanced_accuracy": 0.8889,
+              "recall_IN": 1.0,
+              "recall_OUT": 0.6667,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 1.0,
+                "OUT": 0.6667,
+                "REVIEW": 1.0
+              },
+              "clear_count": 10,
+              "clear_accuracy": 0.8,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.2,
+              "review_count": 2,
+              "escalation_precision": 0.5,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.6667,
+              "margin_mae_cm": 34.905
+            },
+            "tennis": {
+              "count": 16,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3375,
+              "balanced_accuracy": 0.4394,
+              "recall_IN": 0.8182,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 0.5,
+              "per_class_recall": {
+                "IN": 0.8182,
+                "OUT": 0.0,
+                "REVIEW": 0.5
+              },
+              "clear_count": 12,
+              "clear_accuracy": 0.75,
+              "clear_wrong_rate": 0.0833,
+              "clear_review_rate": 0.1667,
+              "review_count": 4,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.5,
+              "escalation_f1": 0.5,
+              "margin_mae_cm": 49.9825
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 28,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.5643,
+              "balanced_accuracy": 0.7016,
+              "recall_IN": 0.8667,
+              "recall_OUT": 0.5714,
+              "recall_REVIEW": 0.6667,
+              "per_class_recall": {
+                "IN": 0.8667,
+                "OUT": 0.5714,
+                "REVIEW": 0.6667
+              },
+              "clear_count": 22,
+              "clear_accuracy": 0.7727,
+              "clear_wrong_rate": 0.0455,
+              "clear_review_rate": 0.1818,
+              "review_count": 6,
+              "escalation_precision": 0.5,
+              "escalation_recall": 0.6667,
+              "escalation_f1": 0.5714,
+              "margin_mae_cm": 43.5207
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 13,
+              "OUT": 0,
+              "REVIEW": 2,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 1,
+              "OUT": 4,
+              "REVIEW": 2,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 2,
+              "OUT": 0,
+              "REVIEW": 4,
+              "INVALID": 0
+            }
+          },
+          "seed": 44,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}<|eot|>",
+              "gen_tokens": 41
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 142.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 7.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00006",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 121.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00009",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 128.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_train_00024",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_train_00025",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_test_00003",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_test_00004",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00000",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00003",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_badminton_train_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_train_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_badminton_train_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_train_00012",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_badminton_train_00015",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

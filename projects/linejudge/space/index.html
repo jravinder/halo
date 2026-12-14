@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Line Judge | Halo Competition</title>
+  <style>
+    :root { color-scheme: light; --paper:#f7f5ef; --ink:#222a2b; --muted:#596366; --line:#d9dcd7; --surface:#fffefa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui, sans-serif; }
+    main { max-width:1000px; margin:auto; padding:40px 24px 80px; }
+    h1,h2 { line-height:1.15; letter-spacing:-.035em; }
+    h1 { font-size:clamp(2.4rem,6vw,4rem); margin:.3em 0; }
+    h2 { font-size:1.65rem; margin:2rem 0 .7rem; }
+    p { max-width:72ch; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.77rem; color:var(--muted); }
+    .lede { font-size:1.2rem; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:30px 0; }
+    .tile { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px; }
+    .tile strong { display:block; font-size:1.7rem; line-height:1.2; margin:8px 0 4px; }
+    .tile span { color:var(--muted); font-size:.85rem; }
+    table { width:100%; border-collapse:collapse; background:var(--surface); }
+    th,td { text-align:left; border-bottom:1px solid var(--line); padding:12px; }
+    th { font-size:.85rem; color:var(--muted); }
+    .figure { width:100%; max-width:900px; height:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+    code,pre { font: .9rem/1.5 ui-monospace,monospace; }
+    pre { overflow:auto; white-space:pre-wrap; word-break:break-all; background:#e9ebe6; padding:16px; border-radius:8px; }
+    a { color:#245d58; }
+    @media(max-width:700px) { .grid {grid-template-columns:repeat(2,1fr)} main {padding:24px 16px 60px} table {font-size:.85rem} th,td {padding:8px} }
+  </style>
+</head>
+<body><main>
+  <div class="eyebrow">White Circle Halo Competition · ft-meta</div>
+  <h1>Line Judge</h1>
+  <p class="lede">Muse Glimmer 30B, fine-tuned with Halo to call IN, OUT or REVIEW from one tennis or badminton frame. The test set has 131 real frames from 31 matches that are not in the training data. On the 98 clear frames, the base model makes 4 correct calls and the fine-tuned model makes 59 to 75 (3 training seeds). The base model answers REVIEW on 122 of the 131 frames.</p>
+  <p>Team lead: @jravinder</p>
+  <p>Model: <a href="https://huggingface.co/jravinderr/linejudge-muse-glimmer-30b-lora">jravinderr/linejudge-muse-glimmer-30b-lora</a> · Dataset: <a href="https://huggingface.co/datasets/jravinderr/linejudge-court-frames">jravinderr/linejudge-court-frames</a> · Code: <a href="https://github.com/jravinder/halo/tree/work/projects/linejudge">github.com/jravinder/halo</a></p>
+
+  <div class="grid" aria-label="Measured results">
+    <div class="tile"><span>Real clear frames called right</span><strong>4 &rarr; 59&ndash;75</strong><span>of 98 clear frames, 31 unseen matches, 3 seeds</span></div>
+    <div class="tile"><span>Real-frame balanced accuracy</span><strong>0.32 &rarr; 0.62&ndash;0.69</strong><span>131 frames from 31 unseen matches, 3 seeds</span></div>
+    <div class="tile"><span>Wrong IN/OUT calls, synthetic eval</span><strong>31% &rarr; 1.8%</strong><span>Base vs Line Judge, mean of 3 training seeds</span></div>
+    <div class="tile"><span>Synthetic verifier reward</span><strong>+0.10 &rarr; +0.89</strong><span>600 frames, eval + shifted camera (not accuracy)</span></div>
+  </div>
+
+  <h2>Why train it</h2>
+  <p>A single frame sometimes shows a clear line touch or miss. A low viewing angle, motion blur or coarse pixels can leave the contact edge unresolved. The task rewards a correct call and a justified REVIEW, while a wrong IN or OUT costs twice as much as a correct call earns.</p>
+
+  <h2>Method</h2>
+  <p>We generated 3,000 training frames, 300 held-out eval frames and 300 shift-eval frames from deterministic 3D court geometry for tennis, pickleball and badminton. The shift split uses unseen palettes and a low oblique camera. Image hashes and scene parameters do not overlap across splits. A first adapter trained only on synthetic frames did not carry to real broadcast frames, so the final adapter mixes in real tennis and badminton frames: 1,000 of its 4,000 training rows (570 tennis, 430 badminton) are built, with near-bounce neighbor frames and light crop augmentation, from 507 distinct images in 34 matches of the public <a href="https://huggingface.co/datasets/linfeng302/RacketVision">RacketVision</a> dataset, labeled from court geometry by <code>real_labels.py</code>. 28 real frames from 20 other matches are held out for testing, and a larger set of 131 frames from 31 other matches; no match appears in both training and testing. Halo SFT LoRA adapts the language tower of <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer 30B</a>, revision 1297fd7dfeac4598948a5d15886968435c81c2b7. A JSON verifier scores IN, OUT and REVIEW against the geometry; no model grades the answers.</p>
+
+  <h2>Results</h2>
+  <table><thead><tr><th>Split</th><th>Frames</th><th>Base reward</th><th>Line Judge reward (seeds 42 / 43 / 44)</th><th>Wrong IN/OUT calls, base &rarr; Line Judge</th></tr></thead><tbody>
+    <tr><td>Synthetic eval</td><td>300</td><td>+0.004</td><td>+0.954 / +0.904 / +0.921</td><td>31.3% &rarr; 1.0 to 2.7%</td></tr>
+    <tr><td>Shifted camera and colors</td><td>300</td><td>+0.191</td><td>+0.884 / +0.807 / +0.863</td><td>23.3% &rarr; 3.3 to 5.0%</td></tr>
+    <tr><td>Held-out real frames</td><td>28</td><td>+0.400</td><td>+0.564 / +0.371 / +0.050</td><td>0% &rarr; 11 to 25%</td></tr>
+  </tbody></table>
+  <p>We trained the adapter three times with seeds 42, 43 and 44. Each evaluation ran on one B200 with greedy decoding, low reasoning effort and at most 1,024 new tokens. An oracle using the hidden geometry scores +1.0.</p>
+  <p>On real frames the base model answers REVIEW on 27 of 28 frames. It is never wrong, but it does not judge. Line Judge calls 12 to 17 of the 22 clear frames right and lifts balanced accuracy from 0.36 to 0.62 (mean of 3 seeds). It also makes 3 to 7 wrong calls, and the verifier charges &minus;2 for each, so the real-frame reward depends on the seed: it beats the base model with seed 42 and falls below it with seeds 43 and 44. Fewer confident mistakes on real frames is the next problem to solve.</p>
+  <p>To check that this holds beyond 28 frames, we built a second held-out set from every usable bounce left in RacketVision: 131 frames (41 bounces: the bounce frame and two frames either side) from 31 matches that share no match and no image with training. Brackets give 95% bootstrap ranges that resample whole bounces. Balanced accuracy rises from 0.32 [0.28, 0.37] for the base model to 0.69 [0.57, 0.81], 0.65 [0.53, 0.77] and 0.62 [0.50, 0.73] for the three seeds, so every seed's range sits above the base. Counted directly: the base model answers REVIEW on 122 of the 131 frames and calls 4 of the 98 clear frames right; the seeds call 75, 59 and 61 right, with 9, 7 and 12 wrong. Wrong IN/OUT calls on clear frames rise from 2% to 7 to 12%, and reward ranges overlap (base 0.32; seeds 0.41, 0.42, 0.23), so we do not claim a real-frame reward gain. A stricter landing check, kept as a separate flag, passes 56 of 79 tennis frames and none of the 52 badminton frames: the shuttle is often still moving after a racket hit. Real-frame landing claims are therefore tennis only.</p>
+  <p>Is a 30B model needed? We trained a 1.5M-parameter MobileNetV3-small classifier on the same 4,000 rows (3 seeds, Modal L4). It wins in distribution (synthetic eval reward +0.98, 0.2% wrong calls) but breaks under shift (+0.31, 20% wrong calls, against Line Judge's +0.85 and 4%) and on real frames it almost never answers REVIEW (balanced accuracy 0.39, reward &minus;0.10). The large model earns its cost on transfer and on knowing when not to call. Code and per-frame results: <code>projects/linejudge/baseline_small/</code>.</p>
+  <figure style="margin:20px 0"><img src="seeds.png" alt="Left: wrong IN/OUT calls on synthetic frames fall from 31% to 1.8% on eval and from 23% to 4.0% on the shifted split. Right: on 28 real frames the base model makes 1 right call and 27 REVIEW answers; Line Judge seeds make 17, 13 and 12 right calls with 3, 4 and 7 wrong calls." style="width:100%;height:auto;border:1px solid #e3e3de;border-radius:10px;background:#fff"><figcaption style="color:#5f6b72;font-size:14px;margin-top:8px">All three training seeds, no selection. Built by make_seed_results.py from the saved evaluation JSON.</figcaption></figure>
+
+  <h2>Reproduce</h2>
+  <p>Use the Halo Blackwell 1.3.0 image on one B200, with the public model and dataset. The model adapter and dataset Hub addresses will be added before publication.</p>
+  <pre>python3 projects/linejudge/generate_dataset.py --out /tmp/linejudge_data --train-n 0 --eval-n 300 --shift-n 300 --workers 8
+python3 projects/linejudge/eval.py --data /tmp/linejudge_data --split both --backend hf --model meta-models/Muse-Glimmer-30B --seeds 42 --max-new-tokens 1024</pre>
+  <p>Pass <code>--adapter &lt;public adapter Hub ID&gt;</code> to the second command to score the trained model. The Halo SFT recipe is <code>projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora-mix25.yaml</code>. <code>real_labels.py</code> and <code>prepare_mix.py</code> rebuild the real-frame mix from the public RacketVision release; the frames themselves are not redistributed here.</p>
+
+  <h2>Third-party materials</h2>
+  <p>The base model is Meta's Muse Glimmer 30B at the revision above. The training recipe follows Halo's Muse Glimmer SFT LoRA example. The synthetic renderer in this repository generates the synthetic frames. Real tennis and badminton frames come from RacketVision (Dong et al., AAAI 2026), released under the MIT license on its dataset card; we use its clips and ball positions, add our own geometry-derived labels, and do not republish its images. Library versions are pinned by the Halo 1.3.0 Blackwell image.</p>
+
+  <h2>Platforms used</h2>
+  <p>Modal generated and packaged the synthetic dataset on CPU. Two successful preparation runs took about 1 min 20 sec and 1 min 45 sec and cost $0.03 combined. Training and evaluation each used one NVIDIA B200 with Halo Blackwell 1.3.0.</p>
+  <ul>
+    <li>Base evaluation on Dec 8 ran the two splits in parallel. <code>eval</code> took 1 hr 19 min and <code>shift_eval</code> took 36 min. Combined cost was $15.10.</li>
+    <li>SFT LoRA training on Dec 8 took 35 min including setup (34 min for 188 training steps) and cost $4.58.</li>
+    <li>LoRA evaluation on both splits on Dec 8 took 46 min and cost $5.81.</li>
+    <li>Real-mix runs on Dec 10 and 11: dataset preparation on CPU, five SFT LoRA trainings (15%, 25% and 40% real mixes, plus two more seeds of the 25% mix) and their evaluations, each on one B200. Modal billing recorded $111.50 in Line Judge app charges for Dec 10–11 CT across 31 app runs, including smoke tests and retries; $110.24 of that was B200, about 14.7 B200-hours at $7.49 per hour. The three longest runs used about 2.1 to 2.4 GPU-hours each, and every other run used under 75 GPU-minutes.</li>
+    <li>Per-frame comparison runs on Dec 9 used 40 frames per split. The base and LoRA runs took about 10 min and 8 min, respectively, and cost $2.58 combined.</li>
+  </ul>
+  <p>Elapsed times come from the Modal run logs. The Modal billing report recorded $50.58 in Line Judge app charges for Dec 8–9 Central Time, including smoke tests, retries, and the canceled baseline run. B200 charges accounted for $49.85.</p>
+
+  <h2>Limits</h2>
+  <p>Real labels come from court geometry, not official calls, and badminton frames fail a strict landing check, so real-frame landing claims are tennis only. All tennis OUT frames in the 131-frame set come from one bounce. The first real test uses 28 frames (16 tennis, 12 badminton), so one frame moves balanced accuracy by about 4 points. Most of the seed-to-seed spread is in badminton (balanced accuracy 0.89, 0.50, 0.28); tennis is steadier (0.44, 0.46, 0.38). Real labels come from court geometry and ball tracks, not from human line judges. Pickleball is synthetic only. The model reads one frame and does not use ball motion across frames or handle contact fully hidden by a player.</p>
+</main></body></html>

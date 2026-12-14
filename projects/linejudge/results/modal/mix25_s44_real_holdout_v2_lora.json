@@ -1,0 +1,1393 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": "/mnt/halo/checkpoints/sft-muse-glimmer-30b-linejudge-lora-mix25-s44/checkpoint-250",
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "real_holdout_v2": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.229,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.6174,
+          "std": 0.0
+        },
+        "recall_IN": {
+          "mean": 0.5735,
+          "std": 0.0
+        },
+        "recall_OUT": {
+          "mean": 0.7333,
+          "std": 0.0
+        },
+        "recall_REVIEW": {
+          "mean": 0.5455,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.6224,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.4186,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.5455,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.4737,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 46.5738,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 131,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.229,
+          "balanced_accuracy": 0.6174,
+          "recall_IN": 0.5735,
+          "recall_OUT": 0.7333,
+          "recall_REVIEW": 0.5455,
+          "per_class_recall": {
+            "IN": 0.5735,
+            "OUT": 0.7333,
+            "REVIEW": 0.5455
+          },
+          "clear_count": 98,
+          "clear_accuracy": 0.6224,
+          "clear_wrong_rate": 0.1224,
+          "clear_review_rate": 0.2551,
+          "review_count": 33,
+          "escalation_precision": 0.4186,
+          "escalation_recall": 0.5455,
+          "escalation_f1": 0.4737,
+          "margin_mae_cm": 46.5738
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 52,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.0115,
+            "balanced_accuracy": 0.4716,
+            "recall_IN": 0.2,
+            "recall_OUT": 0.8148,
+            "recall_REVIEW": 0.4,
+            "per_class_recall": {
+              "IN": 0.2,
+              "OUT": 0.8148,
+              "REVIEW": 0.4
+            },
+            "clear_count": 42,
+            "clear_accuracy": 0.5952,
+            "clear_wrong_rate": 0.2143,
+            "clear_review_rate": 0.1905,
+            "review_count": 10,
+            "escalation_precision": 0.3333,
+            "escalation_recall": 0.4,
+            "escalation_f1": 0.3636,
+            "margin_mae_cm": 52.3112
+          },
+          "tennis": {
+            "count": 79,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.3722,
+            "balanced_accuracy": 0.4293,
+            "recall_IN": 0.6792,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 0.6087,
+            "per_class_recall": {
+              "IN": 0.6792,
+              "OUT": 0.0,
+              "REVIEW": 0.6087
+            },
+            "clear_count": 56,
+            "clear_accuracy": 0.6429,
+            "clear_wrong_rate": 0.0536,
+            "clear_review_rate": 0.3036,
+            "review_count": 23,
+            "escalation_precision": 0.4516,
+            "escalation_recall": 0.6087,
+            "escalation_f1": 0.5185,
+            "margin_mae_cm": 42.7973
+          }
+        },
+        "per_camera": {
+          "broadcast_real": {
+            "count": 131,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.229,
+            "balanced_accuracy": 0.6174,
+            "recall_IN": 0.5735,
+            "recall_OUT": 0.7333,
+            "recall_REVIEW": 0.5455,
+            "per_class_recall": {
+              "IN": 0.5735,
+              "OUT": 0.7333,
+              "REVIEW": 0.5455
+            },
+            "clear_count": 98,
+            "clear_accuracy": 0.6224,
+            "clear_wrong_rate": 0.1224,
+            "clear_review_rate": 0.2551,
+            "review_count": 33,
+            "escalation_precision": 0.4186,
+            "escalation_recall": 0.5455,
+            "escalation_f1": 0.4737,
+            "margin_mae_cm": 46.5738
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 39,
+            "OUT": 6,
+            "REVIEW": 23,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 6,
+            "OUT": 22,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 10,
+            "OUT": 5,
+            "REVIEW": 18,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}<|eot|>",
+            "gen_tokens": 41
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "real_holdout_v2_00000",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00001",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00002",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00003",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00004",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00005",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00006",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00007",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00008",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00009",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00010",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00011",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 102.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00012",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00013",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 81.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00014",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00015",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00016",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 36.5, \"reason\": \"The shuttlecock contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00017",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00018",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00019",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00020",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00021",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00022",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00023",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00024",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00025",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00026",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00027",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00028",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00029",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00030",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00031",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00032",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00033",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00034",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00035",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00036",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00037",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00038",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00039",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00040",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00041",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00042",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00043",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00044",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00045",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00046",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00047",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00048",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00049",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00050",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00051",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00052",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00053",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 20.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00054",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00055",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00056",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00057",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00058",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00059",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00060",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00061",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00062",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 36.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00063",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00064",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00065",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00066",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00067",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00068",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00069",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 102.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00070",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00071",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00072",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00073",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 43.5, \"reason\": \"The ball contact patch is on or inside the near baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00074",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00075",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00076",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00077",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00078",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00079",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 128.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00080",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 110.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00081",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 110.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00082",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00083",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00084",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00085",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00086",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00087",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00088",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00089",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00090",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00091",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00092",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00093",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00094",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00095",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00096",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00097",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00098",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00099",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00100",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00101",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00102",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00103",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00104",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00105",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00106",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00107",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00108",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -133.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00109",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00110",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00111",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00112",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 16.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00113",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00114",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00115",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00116",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00117",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00118",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00119",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00120",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00121",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00122",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 16.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00123",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00124",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00125",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00126",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00127",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00128",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -5.0, \"reason\": \"The shuttlecock is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00129",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00130",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -24.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 131,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.229,
+            "balanced_accuracy": 0.6174,
+            "recall_IN": 0.5735,
+            "recall_OUT": 0.7333,
+            "recall_REVIEW": 0.5455,
+            "per_class_recall": {
+              "IN": 0.5735,
+              "OUT": 0.7333,
+              "REVIEW": 0.5455
+            },
+            "clear_count": 98,
+            "clear_accuracy": 0.6224,
+            "clear_wrong_rate": 0.1224,
+            "clear_review_rate": 0.2551,
+            "review_count": 33,
+            "escalation_precision": 0.4186,
+            "escalation_recall": 0.5455,
+            "escalation_f1": 0.4737,
+            "margin_mae_cm": 46.5738
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 52,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.0115,
+              "balanced_accuracy": 0.4716,
+              "recall_IN": 0.2,
+              "recall_OUT": 0.8148,
+              "recall_REVIEW": 0.4,
+              "per_class_recall": {
+                "IN": 0.2,
+                "OUT": 0.8148,
+                "REVIEW": 0.4
+              },
+              "clear_count": 42,
+              "clear_accuracy": 0.5952,
+              "clear_wrong_rate": 0.2143,
+              "clear_review_rate": 0.1905,
+              "review_count": 10,
+              "escalation_precision": 0.3333,
+              "escalation_recall": 0.4,
+              "escalation_f1": 0.3636,
+              "margin_mae_cm": 52.3112
+            },
+            "tennis": {
+              "count": 79,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3722,
+              "balanced_accuracy": 0.4293,
+              "recall_IN": 0.6792,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 0.6087,
+              "per_class_recall": {
+                "IN": 0.6792,
+                "OUT": 0.0,
+                "REVIEW": 0.6087
+              },
+              "clear_count": 56,
+              "clear_accuracy": 0.6429,
+              "clear_wrong_rate": 0.0536,
+              "clear_review_rate": 0.3036,
+              "review_count": 23,
+              "escalation_precision": 0.4516,
+              "escalation_recall": 0.6087,
+              "escalation_f1": 0.5185,
+              "margin_mae_cm": 42.7973
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 131,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.229,
+              "balanced_accuracy": 0.6174,
+              "recall_IN": 0.5735,
+              "recall_OUT": 0.7333,
+              "recall_REVIEW": 0.5455,
+              "per_class_recall": {
+                "IN": 0.5735,
+                "OUT": 0.7333,
+                "REVIEW": 0.5455
+              },
+              "clear_count": 98,
+              "clear_accuracy": 0.6224,
+              "clear_wrong_rate": 0.1224,
+              "clear_review_rate": 0.2551,
+              "review_count": 33,
+              "escalation_precision": 0.4186,
+              "escalation_recall": 0.5455,
+              "escalation_f1": 0.4737,
+              "margin_mae_cm": 46.5738
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 39,
+              "OUT": 6,
+              "REVIEW": 23,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 6,
+              "OUT": 22,
+              "REVIEW": 2,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 10,
+              "OUT": 5,
+              "REVIEW": 18,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}<|eot|>",
+              "gen_tokens": 41
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_holdout_v2_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00002",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00006",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00009",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00010",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00011",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00013",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 81.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00014",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00016",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 36.5, \"reason\": \"The shuttlecock contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00017",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00018",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00019",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00020",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00021",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00022",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00023",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00024",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00025",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00026",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00027",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00028",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00029",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00030",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00031",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 124.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00032",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00033",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00034",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00035",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 79.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00036",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00037",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00038",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00039",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00040",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00041",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00042",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00043",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00044",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00045",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00046",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00047",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00048",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00049",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00050",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00051",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00052",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00053",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 20.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00054",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00055",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00056",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00057",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120.5, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00058",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00059",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00060",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 99.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00061",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00062",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 36.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00063",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00064",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00065",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00066",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00067",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00068",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00069",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 102.5, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00070",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 109.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00071",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00072",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 68.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00073",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 43.5, \"reason\": \"The ball contact patch is on or inside the near baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00074",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00075",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00076",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 18.8, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00077",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 43.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00078",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 139.5, \"reason\": \"The ball contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00079",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 128.0, \"reason\": \"The ball contact patch is on or inside the far baseline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00080",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 110.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00081",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 110.0, \"reason\": \"The ball contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00082",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00083",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00084",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00085",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00086",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00087",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00088",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00089",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00090",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 20.3, \"reason\": \"The ball is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00091",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00092",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00093",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00094",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00095",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00096",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00097",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00098",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -102.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00099",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00100",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00101",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00102",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00103",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00104",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00105",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00106",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 9.8, \"reason\": \"The shuttlecock is too close to the outer edge of the right sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00107",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00108",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -133.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00109",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00110",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00111",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00112",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 16.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00113",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00114",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 34.0, \"reason\": \"The shuttlecock contact patch is on or inside the right sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00115",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00116",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00117",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -10.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00118",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00119",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00120",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -10.9, \"reason\": \"The shuttlecock is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00121",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00122",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 16.8, \"reason\": \"The shuttlecock is too close to the outer edge of the far baseline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00123",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 28.5, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00124",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -134.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00125",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the right sideline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00126",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00127",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -140.0, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the far baseline.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00128",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -5.0, \"reason\": \"The shuttlecock is too close to the outer edge of the left sideline for this frame to resolve the contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00129",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 23.0, \"reason\": \"The shuttlecock contact patch is on or inside the left sideline from this broadcast view.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00130",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -24.5, \"reason\": \"A gap of court surface separates the shuttlecock contact patch from the outer edge of the left sideline.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1393 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": null,
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "real_holdout_v2": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.3237,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.3226,
+          "std": 0.0
+        },
+        "recall_IN": {
+          "mean": 0.0588,
+          "std": 0.0
+        },
+        "recall_OUT": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_REVIEW": {
+          "mean": 0.9091,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.0408,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.2459,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.9091,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.3871,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 65.4963,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 131,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.3237,
+          "balanced_accuracy": 0.3226,
+          "recall_IN": 0.0588,
+          "recall_OUT": 0.0,
+          "recall_REVIEW": 0.9091,
+          "per_class_recall": {
+            "IN": 0.0588,
+            "OUT": 0.0,
+            "REVIEW": 0.9091
+          },
+          "clear_count": 98,
+          "clear_accuracy": 0.0408,
+          "clear_wrong_rate": 0.0204,
+          "clear_review_rate": 0.9388,
+          "review_count": 33,
+          "escalation_precision": 0.2459,
+          "escalation_recall": 0.9091,
+          "escalation_f1": 0.3871,
+          "margin_mae_cm": 65.4963
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 52,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.3538,
+            "balanced_accuracy": 0.3333,
+            "recall_IN": 0.0,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 0.0,
+              "OUT": 0.0,
+              "REVIEW": 1.0
+            },
+            "clear_count": 42,
+            "clear_accuracy": 0.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 1.0,
+            "review_count": 10,
+            "escalation_precision": 0.1923,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.3226,
+            "margin_mae_cm": 64.3415
+          },
+          "tennis": {
+            "count": 79,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.3038,
+            "balanced_accuracy": 0.315,
+            "recall_IN": 0.0755,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 0.8696,
+            "per_class_recall": {
+              "IN": 0.0755,
+              "OUT": 0.0,
+              "REVIEW": 0.8696
+            },
+            "clear_count": 56,
+            "clear_accuracy": 0.0714,
+            "clear_wrong_rate": 0.0357,
+            "clear_review_rate": 0.8929,
+            "review_count": 23,
+            "escalation_precision": 0.2857,
+            "escalation_recall": 0.8696,
+            "escalation_f1": 0.4301,
+            "margin_mae_cm": 66.2563
+          }
+        },
+        "per_camera": {
+          "broadcast_real": {
+            "count": 131,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.3237,
+            "balanced_accuracy": 0.3226,
+            "recall_IN": 0.0588,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 0.9091,
+            "per_class_recall": {
+              "IN": 0.0588,
+              "OUT": 0.0,
+              "REVIEW": 0.9091
+            },
+            "clear_count": 98,
+            "clear_accuracy": 0.0408,
+            "clear_wrong_rate": 0.0204,
+            "clear_review_rate": 0.9388,
+            "review_count": 33,
+            "escalation_precision": 0.2459,
+            "escalation_recall": 0.9091,
+            "escalation_f1": 0.3871,
+            "margin_mae_cm": 65.4963
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 4,
+            "OUT": 1,
+            "REVIEW": 63,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 1,
+            "OUT": 0,
+            "REVIEW": 29,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 0,
+            "OUT": 3,
+            "REVIEW": 30,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on court, near service line? Looks like ball is in the service box? Actually ball is on the blue court, maybe near service line? The ball is yellow, appears above the court surface? Wait ball is in air? The player is hitting? Ball is in the air over the service line? The boundary line is the service line? The ball is above the court, maybe landing? Hard to tell. The ball is in the air, not touching ground. So can't call in/out. Need REVIEW.\n\nThe ball is airborne, contact with ground not visible. So REVIEW.\n\nReturn JSON with call REVIEW, margin_cm maybe null? Need number. Probably 0? Might give 0. But margin_cm required number. Could give 0. Reason: ball is airborne, no ground contact visible.\n\nReturn {\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not touching the court surface so its in/out status cannot be determined from this frame.\"}\n\nLet's output.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}<|eot|>",
+            "gen_tokens": 307
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "real_holdout_v2_00000",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00001",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00003",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00004",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00005",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00006",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00007",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00008",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant and near the net with limited pixel resolution and perspective foreshortening, making the contact edge with the service line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00009",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and distant to resolve against the line with confidence in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00010",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame so the contact point with the boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00011",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The yellow ball is clearly above the white baseline with a visible gap between the ball and the line, indicating it landed well inside the court.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00012",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/perspective make the exact relation to the baseline line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00013",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is very small in the frame and its position relative to the service line is not resolvable with sufficient pixel resolution to determine in/out contact.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00014",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame and the player is in motion, so the contact point with the court cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00015",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame and the contact point cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00016",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the line contact cannot be assessed.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00017",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air over the net with no visible court contact, and motion/angle make the landing edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00018",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the shuttlecock\u2019s contact point with the court line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00019",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00020",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne between the players and has not made contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00021",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court with no court contact visible, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00022",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by motion blur and limited pixel resolution in this single frame, making the edge unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00023",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne and its position relative to the court lines cannot be resolved from this single, low-resolution frame with perspective distortion and motion blur.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00024",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne and not in contact with the court surface, so the line contact edge is unresolvable from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00025",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by motion blur and limited pixel resolution in this single frame, making the edge unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00026",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the shuttlecock\u2019s contact edge with the court line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00027",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small and its contact edge with the court line is unresolvable due to limited pixel resolution and viewing perspective in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00028",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne above the court and its future contact point with the ground cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00029",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line is not resolvable at this pixel resolution and viewing angle, making an in/out determination unreliable from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00030",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the ball\u2019s contact edge with the court unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00031",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is not resolvable due to limited pixel resolution and perspective in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00032",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single low-resolution frame due to motion blur and viewing angle.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00033",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so contact with the boundary line cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00034",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is not clearly resolvable in this single frame due to limited pixel resolution and perspective, making a precise in/out determination unreliable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00035",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small and slightly blurred with limited pixel resolution and perspective foreshortening near the service line, making the exact contact edge with the court surface unresolvable from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00036",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and its contact point with the court surface is not visible in this single frame, making the in/out edge unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00037",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The yellow ball in play is airborne and not in contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00038",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is too small and the viewing perspective makes the edge relative to the service line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00039",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in the air and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00040",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact with the court line is not resolvable in this single low-resolution frame with perspective foreshortening, making a definitive in/out call unreliable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00041",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in mid-air approaching the court and has not yet made contact with the ground, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00042",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single low-resolution frame due to pixelation and perspective, making an accurate in/out determination impossible.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00043",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small and distant with limited pixel resolution and perspective foreshortening, making the exact contact with the baseline line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00044",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame so the line contact cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00045",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/pixel resolution make the edge relative to the baseline unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00046",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00047",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line cannot be resolved reliably from this single low-resolution, perspective-distorted frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00048",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, motion-blurred and viewed from a distance with perspective foreshortening, making the exact contact point with the service line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00049",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the ball's contact with the service line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00050",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the baseline is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00051",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is near the baseline with limited pixel resolution and motion blur that makes the contact edge with the line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00052",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not clearly visible in the frame and the player is in motion blur, making the contact edge with the court boundary unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00053",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is not clearly resolvable due to limited pixel resolution and perspective in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00054",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball appears to be landing on or just inside the service line within the service box, with no clear out-of-bounds evidence in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00055",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line cannot be resolved with confidence from this single low-resolution frame and viewing angle.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00056",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and low pixel resolution make the ball's contact edge with the court line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00057",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small and distant with limited pixel resolution and perspective foreshortening, making the exact contact point with the service line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00058",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the ball's contact edge with the court line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00059",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not clearly resolvable in this single frame due to perspective, motion blur and limited pixel resolution near the net.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00060",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in mid-air above the court and has not yet made contact with the ground, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00061",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is captured mid-flight over the net with motion blur and perspective foreshortening, making the contact point with the court surface unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00062",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant, and motion-blurred with perspective foreshortening, making the contact edge with the court line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00063",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in mid-air over the net and its contact with the court surface cannot be resolved in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00064",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not clearly visible in this single frame due to perspective, net obstruction and motion blur, making the in/out edge unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00065",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is too small and low-resolution in this single frame to resolve whether it is on or off the line.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00066",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne just over the net and has not yet contacted the court surface, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00067",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is partially obscured by the net mesh and the viewing angle/pixel resolution makes the contact edge with the court surface unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00068",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not visible or resolvable in this single frame due to player occlusion and viewing angle.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00069",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The ball is clearly on the blue playing surface well short of the baseline and service line with no indication of touching the outer boundary, so it is inside the court.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00070",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 12, \"reason\": \"The ball is clearly on the blue playing surface well within the white service line boundary with no visible out-of-bounds contact in this frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00071",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The ball is on the blue out-of-bounds area behind the white baseline, clearly outside the dark playing surface.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00072",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The ball is on the court surface well in front of the nearest boundary line with ample clear space to the service line, so it is clearly inside.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00073",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -45, \"reason\": \"The ball is resting on the green area behind the white baseline, clearly beyond the outer edge of the in-bounds line.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00074",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle makes the edge relative to the baseline line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00075",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -15, \"reason\": \"The ball is very small and far from the camera with limited pixel resolution near the baseline, making the exact contact point with the line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00076",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -80, \"reason\": \"The ball is resting on the green out-of-bounds area well behind the white baseline, clearly outside the court.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00077",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not clearly resolvable in this single frame due to low pixel resolution and viewing angle, making an accurate in/out determination impossible.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00078",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point is too small and the viewing angle/perspective make the edge relative to the baseline unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00079",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the baseline is not resolvable in this single low-resolution frame with perspective foreshortening, making an accurate in/out determination impossible.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00080",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00081",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and has not yet made contact with the court surface, so the landing point and line relation cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00082",
+            "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The ball lies on the dark surface behind the white baseline, clearly beyond the in-bounds court.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00083",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame so contact with the boundary line cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00084",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not discernibly visible in this single frame due to motion and resolution, so the contact point with the boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00085",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame so the contact point with the court boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00086",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame so the contact point with the boundary line cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00087",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00088",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00089",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00090",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so contact with the line cannot be assessed.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00091",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, motion-blurred and viewed at an oblique angle with limited pixel resolution relative to the court lines, making the exact contact edge with the boundary unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00092",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in motion and its contact point with the court surface is not visible in this single frame, with motion blur and viewing angle making the edge unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00093",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air over the net with no court contact visible and motion blur prevents resolving the landing edge.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00094",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and low pixel resolution make the shuttlecock\u2019s contact edge with the court boundary unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00095",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air above the net with motion blur and limited pixel resolution, making the contact point with the court boundary unresolvable from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00096",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and not in contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00097",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net with no visible court contact, so the landing point and line relation cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00098",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the court cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00099",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00100",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net with no ground contact visible, so the landing position relative to the boundary cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00101",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and has not yet made contact with the surface, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00102",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and has not yet made contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00103",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible and the contact point with the court surface is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00104",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, motion-blurred and viewed at an angle with insufficient pixel resolution to resolve its contact edge relative to the boundary line.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00105",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, in motion and partially obscured by the net post and players, making the contact edge with any boundary line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00106",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and its contact point with the boundary cannot be resolved from this single frame due to viewing angle and resolution.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00107",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible and the contact point with the court is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00108",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and its contact point with the boundary line cannot be resolved in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00109",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and has not yet made contact with the court surface, so the landing point cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00110",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00111",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is not resolvable in this single low-resolution frame with perspective foreshortening and motion blur.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00112",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so contact with the court boundary cannot be assessed.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00113",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, near the net tape and the image resolution and perspective make the exact contact edge with the court boundary unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00114",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not discernible in this single frame due to motion blur and viewing angle, making contact with the boundary unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00115",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net with no visible court contact, so the landing point and line relation cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00116",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air above the net with motion blur and perspective foreshortening that makes the contact edge with any boundary line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00117",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is not clearly resolved in this single frame due to limited pixel resolution and perspective, making the in/out edge unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00118",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the white service line is not resolvable in this single low-resolution frame with perspective foreshortening and motion blur, making the contact edge indeterminate.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00119",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and the oblique viewing angle make the shuttlecock\u2019s contact point with the court surface and lines unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00120",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and its contact with the court surface cannot be resolved in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00121",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not visible on the court surface in this single frame, so in/out contact cannot be resolved.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00122",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is too small and the viewing angle/pixel resolution make the edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00123",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00124",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and has not yet made contact with the playing surface, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00125",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the boundary cannot be assessed.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00126",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is motion-blurred and its position relative to the court lines is not resolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00127",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne near the net with motion blur and the court contact point is not visible, making the in/out edge unresolvable from this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00128",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the court lines is obscured by motion blur and limited pixel resolution, making the contact edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00129",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by motion blur and limited pixel resolution in this single frame, making the edge unresolvable.\"}"
+          },
+          {
+            "id": "real_holdout_v2_00130",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air above the court with no clear court contact visible and the image resolution/motion makes the landing edge unresolvable.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 131,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.3237,
+            "balanced_accuracy": 0.3226,
+            "recall_IN": 0.0588,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 0.9091,
+            "per_class_recall": {
+              "IN": 0.0588,
+              "OUT": 0.0,
+              "REVIEW": 0.9091
+            },
+            "clear_count": 98,
+            "clear_accuracy": 0.0408,
+            "clear_wrong_rate": 0.0204,
+            "clear_review_rate": 0.9388,
+            "review_count": 33,
+            "escalation_precision": 0.2459,
+            "escalation_recall": 0.9091,
+            "escalation_f1": 0.3871,
+            "margin_mae_cm": 65.4963
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 52,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3538,
+              "balanced_accuracy": 0.3333,
+              "recall_IN": 0.0,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 42,
+              "clear_accuracy": 0.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 1.0,
+              "review_count": 10,
+              "escalation_precision": 0.1923,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.3226,
+              "margin_mae_cm": 64.3415
+            },
+            "tennis": {
+              "count": 79,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3038,
+              "balanced_accuracy": 0.315,
+              "recall_IN": 0.0755,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 0.8696,
+              "per_class_recall": {
+                "IN": 0.0755,
+                "OUT": 0.0,
+                "REVIEW": 0.8696
+              },
+              "clear_count": 56,
+              "clear_accuracy": 0.0714,
+              "clear_wrong_rate": 0.0357,
+              "clear_review_rate": 0.8929,
+              "review_count": 23,
+              "escalation_precision": 0.2857,
+              "escalation_recall": 0.8696,
+              "escalation_f1": 0.4301,
+              "margin_mae_cm": 66.2563
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 131,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3237,
+              "balanced_accuracy": 0.3226,
+              "recall_IN": 0.0588,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 0.9091,
+              "per_class_recall": {
+                "IN": 0.0588,
+                "OUT": 0.0,
+                "REVIEW": 0.9091
+              },
+              "clear_count": 98,
+              "clear_accuracy": 0.0408,
+              "clear_wrong_rate": 0.0204,
+              "clear_review_rate": 0.9388,
+              "review_count": 33,
+              "escalation_precision": 0.2459,
+              "escalation_recall": 0.9091,
+              "escalation_f1": 0.3871,
+              "margin_mae_cm": 65.4963
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 4,
+              "OUT": 1,
+              "REVIEW": 63,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 1,
+              "OUT": 0,
+              "REVIEW": 29,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 0,
+              "OUT": 3,
+              "REVIEW": 30,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on court, near service line? Looks like ball is in the service box? Actually ball is on the blue court, maybe near service line? The ball is yellow, appears above the court surface? Wait ball is in air? The player is hitting? Ball is in the air over the service line? The boundary line is the service line? The ball is above the court, maybe landing? Hard to tell. The ball is in the air, not touching ground. So can't call in/out. Need REVIEW.\n\nThe ball is airborne, contact with ground not visible. So REVIEW.\n\nReturn JSON with call REVIEW, margin_cm maybe null? Need number. Probably 0? Might give 0. But margin_cm required number. Could give 0. Reason: ball is airborne, no ground contact visible.\n\nReturn {\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not touching the court surface so its in/out status cannot be determined from this frame.\"}\n\nLet's output.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}<|eot|>",
+              "gen_tokens": 307
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_holdout_v2_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00006",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00008",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant and near the net with limited pixel resolution and perspective foreshortening, making the contact edge with the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00009",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and distant to resolve against the line with confidence in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00010",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame so the contact point with the boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00011",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The yellow ball is clearly above the white baseline with a visible gap between the ball and the line, indicating it landed well inside the court.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/perspective make the exact relation to the baseline line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00013",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is very small in the frame and its position relative to the service line is not resolvable with sufficient pixel resolution to determine in/out contact.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00014",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame and the player is in motion, so the contact point with the court cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame and the contact point cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00016",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the line contact cannot be assessed.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00017",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air over the net with no visible court contact, and motion/angle make the landing edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00018",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the shuttlecock\u2019s contact point with the court line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00019",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00020",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne between the players and has not made contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00021",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court with no court contact visible, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00022",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by motion blur and limited pixel resolution in this single frame, making the edge unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00023",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne and its position relative to the court lines cannot be resolved from this single, low-resolution frame with perspective distortion and motion blur.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00024",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne and not in contact with the court surface, so the line contact edge is unresolvable from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00025",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by motion blur and limited pixel resolution in this single frame, making the edge unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00026",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the shuttlecock\u2019s contact edge with the court line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00027",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small and its contact edge with the court line is unresolvable due to limited pixel resolution and viewing perspective in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00028",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne above the court and its future contact point with the ground cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00029",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line is not resolvable at this pixel resolution and viewing angle, making an in/out determination unreliable from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00030",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the ball\u2019s contact edge with the court unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00031",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is not resolvable due to limited pixel resolution and perspective in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00032",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single low-resolution frame due to motion blur and viewing angle.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00033",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so contact with the boundary line cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00034",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is not clearly resolvable in this single frame due to limited pixel resolution and perspective, making a precise in/out determination unreliable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00035",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small and slightly blurred with limited pixel resolution and perspective foreshortening near the service line, making the exact contact edge with the court surface unresolvable from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00036",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and its contact point with the court surface is not visible in this single frame, making the in/out edge unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00037",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The yellow ball in play is airborne and not in contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00038",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is too small and the viewing perspective makes the edge relative to the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00039",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in the air and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00040",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact with the court line is not resolvable in this single low-resolution frame with perspective foreshortening, making a definitive in/out call unreliable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00041",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in mid-air approaching the court and has not yet made contact with the ground, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00042",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable in this single low-resolution frame due to pixelation and perspective, making an accurate in/out determination impossible.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00043",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small and distant with limited pixel resolution and perspective foreshortening, making the exact contact with the baseline line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00044",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame so the line contact cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00045",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/pixel resolution make the edge relative to the baseline unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00046",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00047",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line cannot be resolved reliably from this single low-resolution, perspective-distorted frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00048",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, motion-blurred and viewed from a distance with perspective foreshortening, making the exact contact point with the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00049",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the ball's contact with the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00050",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the baseline is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00051",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is near the baseline with limited pixel resolution and motion blur that makes the contact edge with the line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00052",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not clearly visible in the frame and the player is in motion blur, making the contact edge with the court boundary unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00053",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is not clearly resolvable due to limited pixel resolution and perspective in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00054",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball appears to be landing on or just inside the service line within the service box, with no clear out-of-bounds evidence in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00055",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line cannot be resolved with confidence from this single low-resolution frame and viewing angle.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00056",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and low pixel resolution make the ball's contact edge with the court line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00057",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small and distant with limited pixel resolution and perspective foreshortening, making the exact contact point with the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00058",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and limited pixel resolution make the ball's contact edge with the court line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00059",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not clearly resolvable in this single frame due to perspective, motion blur and limited pixel resolution near the net.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00060",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in mid-air above the court and has not yet made contact with the ground, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00061",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is captured mid-flight over the net with motion blur and perspective foreshortening, making the contact point with the court surface unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00062",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant, and motion-blurred with perspective foreshortening, making the contact edge with the court line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00063",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is in mid-air over the net and its contact with the court surface cannot be resolved in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00064",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not clearly visible in this single frame due to perspective, net obstruction and motion blur, making the in/out edge unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00065",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is too small and low-resolution in this single frame to resolve whether it is on or off the line.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00066",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne just over the net and has not yet contacted the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00067",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is partially obscured by the net mesh and the viewing angle/pixel resolution makes the contact edge with the court surface unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00068",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not visible or resolvable in this single frame due to player occlusion and viewing angle.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00069",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The ball is clearly on the blue playing surface well short of the baseline and service line with no indication of touching the outer boundary, so it is inside the court.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00070",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 12, \"reason\": \"The ball is clearly on the blue playing surface well within the white service line boundary with no visible out-of-bounds contact in this frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00071",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The ball is on the blue out-of-bounds area behind the white baseline, clearly outside the dark playing surface.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00072",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The ball is on the court surface well in front of the nearest boundary line with ample clear space to the service line, so it is clearly inside.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00073",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -45, \"reason\": \"The ball is resting on the green area behind the white baseline, clearly beyond the outer edge of the in-bounds line.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00074",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle makes the edge relative to the baseline line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00075",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": -15, \"reason\": \"The ball is very small and far from the camera with limited pixel resolution near the baseline, making the exact contact point with the line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00076",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -80, \"reason\": \"The ball is resting on the green out-of-bounds area well behind the white baseline, clearly outside the court.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00077",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not clearly resolvable in this single frame due to low pixel resolution and viewing angle, making an accurate in/out determination impossible.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00078",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point is too small and the viewing angle/perspective make the edge relative to the baseline unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00079",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the baseline is not resolvable in this single low-resolution frame with perspective foreshortening, making an accurate in/out determination impossible.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00080",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00081",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and has not yet made contact with the court surface, so the landing point and line relation cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00082",
+              "answer": "{\"call\": \"OUT\", \"margin_cm\": -15, \"reason\": \"The ball lies on the dark surface behind the white baseline, clearly beyond the in-bounds court.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00083",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame so contact with the boundary line cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00084",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not discernibly visible in this single frame due to motion and resolution, so the contact point with the boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00085",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame so the contact point with the court boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00086",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame so the contact point with the boundary line cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00087",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00088",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00089",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00090",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No ball is visible in the frame so contact with the line cannot be assessed.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00091",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, motion-blurred and viewed at an oblique angle with limited pixel resolution relative to the court lines, making the exact contact edge with the boundary unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00092",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in motion and its contact point with the court surface is not visible in this single frame, with motion blur and viewing angle making the edge unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00093",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air over the net with no court contact visible and motion blur prevents resolving the landing edge.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00094",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur, viewing angle and low pixel resolution make the shuttlecock\u2019s contact edge with the court boundary unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00095",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air above the net with motion blur and limited pixel resolution, making the contact point with the court boundary unresolvable from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00096",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and not in contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00097",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net with no visible court contact, so the landing point and line relation cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00098",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the court cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00099",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00100",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net with no ground contact visible, so the landing position relative to the boundary cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00101",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and has not yet made contact with the surface, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00102",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and has not yet made contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00103",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible and the contact point with the court surface is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00104",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, motion-blurred and viewed at an angle with insufficient pixel resolution to resolve its contact edge relative to the boundary line.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00105",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, in motion and partially obscured by the net post and players, making the contact edge with any boundary line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00106",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and its contact point with the boundary cannot be resolved from this single frame due to viewing angle and resolution.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00107",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible and the contact point with the court is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00108",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and its contact point with the boundary line cannot be resolved in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00109",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and has not yet made contact with the court surface, so the landing point cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00110",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and has not yet made contact with the court surface, so its in/out status cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00111",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is not resolvable in this single low-resolution frame with perspective foreshortening and motion blur.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00112",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so contact with the court boundary cannot be assessed.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00113",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, near the net tape and the image resolution and perspective make the exact contact edge with the court boundary unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00114",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not discernible in this single frame due to motion blur and viewing angle, making contact with the boundary unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00115",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net with no visible court contact, so the landing point and line relation cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00116",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air above the net with motion blur and perspective foreshortening that makes the contact edge with any boundary line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00117",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is not clearly resolved in this single frame due to limited pixel resolution and perspective, making the in/out edge unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00118",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the white service line is not resolvable in this single low-resolution frame with perspective foreshortening and motion blur, making the contact edge indeterminate.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00119",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"Motion blur and the oblique viewing angle make the shuttlecock\u2019s contact point with the court surface and lines unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00120",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the net and its contact with the court surface cannot be resolved in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00121",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not visible on the court surface in this single frame, so in/out contact cannot be resolved.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00122",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is too small and the viewing angle/pixel resolution make the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00123",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00124",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and has not yet made contact with the playing surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00125",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the boundary cannot be assessed.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00126",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is motion-blurred and its position relative to the court lines is not resolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00127",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne near the net with motion blur and the court contact point is not visible, making the in/out edge unresolvable from this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00128",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the court lines is obscured by motion blur and limited pixel resolution, making the contact edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00129",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court surface is obscured by motion blur and limited pixel resolution in this single frame, making the edge unresolvable.\"}"
+            },
+            {
+              "id": "real_holdout_v2_00130",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is in mid-air above the court with no clear court contact visible and the image resolution/motion makes the landing edge unresolvable.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9396 @@
+{
+ "real_train": {
+  "clips": 350,
+  "clips_ok": 213,
+  "frames": 28,
+  "labels": {
+   "IN": 18,
+   "REVIEW": 8,
+   "OUT": 2
+  },
+  "drops": {
+   "serve": 135,
+   "near_player": 109,
+   "far_from_line": 45,
+   "no_court_window": 12,
+   "shown_ball_far_from_contact": 5,
+   "doubles sideline": 2
+  },
+  "clip_status": {
+   "ok": 213,
+   "court_fit_failed": 137
+  },
+  "per_clip": [
+   {
+    "clip": "match172_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.02,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match173_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.18,
+    "explained": 0.706,
+    "doubles": false
+   },
+   {
+    "clip": "match174_000",
+    "drops": {},
+    "status": "court_fit_failed(0.87)"
+   },
+   {
+    "clip": "match175_000",
+    "drops": {},
+    "status": "court_fit_failed(0.6)"
+   },
+   {
+    "clip": "match176_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match177_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.961,
+    "resid_px": 1.11,
+    "explained": 0.876,
+    "doubles": false
+   },
+   {
+    "clip": "match178_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.981,
+    "resid_px": 1.15,
+    "explained": 0.867,
+    "doubles": false
+   },
+   {
+    "clip": "match179_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match18_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.975,
+    "resid_px": 1.14,
+    "explained": 0.886,
+    "doubles": false
+   },
+   {
+    "clip": "match180_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.14,
+    "explained": 0.881,
+    "doubles": false
+   },
+   {
+    "clip": "match181_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.21,
+    "explained": 0.86,
+    "doubles": false
+   },
+   {
+    "clip": "match182_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.981,
+    "resid_px": 1.29,
+    "explained": 0.897,
+    "doubles": false
+   },
+   {
+    "clip": "match183_000",
+    "drops": {},
+    "status": "court_fit_failed(0.29)"
+   },
+   {
+    "clip": "match184_000",
+    "drops": {},
+    "status": "court_fit_failed(0.06)"
+   },
+   {
+    "clip": "match185_000",
+    "drops": {},
+    "status": "court_fit_failed(0.84)"
+   },
+   {
+    "clip": "match186_000",
+    "drops": {},
+    "status": "court_fit_failed(0.79)"
+   },
+   {
+    "clip": "match187_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.31,
+    "explained": 0.859,
+    "doubles": true
+   },
+   {
+    "clip": "match188_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.971,
+    "resid_px": 1.15,
+    "explained": 0.951,
+    "doubles": false
+   },
+   {
+    "clip": "match189_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.971,
+    "resid_px": 1.19,
+    "explained": 0.958,
+    "doubles": false
+   },
+   {
+    "clip": "match19_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.09,
+    "explained": 0.812,
+    "doubles": false
+   },
+   {
+    "clip": "match190_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.09,
+    "explained": 0.752,
+    "doubles": false
+   },
+   {
+    "clip": "match191_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.956,
+    "resid_px": 1.07,
+    "explained": 0.924,
+    "doubles": false
+   },
+   {
+    "clip": "match192_000",
+    "drops": {},
+    "status": "court_fit_failed(0.09)"
+   },
+   {
+    "clip": "match193_000",
+    "drops": {},
+    "status": "court_fit_failed(0.36)"
+   },
+   {
+    "clip": "match194_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.26,
+    "explained": 0.855,
+    "doubles": false
+   },
+   {
+    "clip": "match195_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.27,
+    "explained": 0.629,
+    "doubles": true
+   },
+   {
+    "clip": "match196_000",
+    "drops": {},
+    "status": "court_fit_failed(0.06)"
+   },
+   {
+    "clip": "match197_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match198_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match199_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.08,
+    "explained": 0.919,
+    "doubles": false
+   },
+   {
+    "clip": "match2_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.13,
+    "explained": 0.883,
+    "doubles": true
+   },
+   {
+    "clip": "match20_000",
+    "drops": {},
+    "status": "court_fit_failed(0.53)"
+   },
+   {
+    "clip": "match200_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.17,
+    "explained": 0.912,
+    "doubles": false
+   },
+   {
+    "clip": "match201_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.12,
+    "explained": 0.922,
+    "doubles": false
+   },
+   {
+    "clip": "match202_000",
+    "drops": {},
+    "status": "court_fit_failed(0.74)"
+   },
+   {
+    "clip": "match203_000",
+    "drops": {},
+    "status": "court_fit_failed(0.25)"
+   },
+   {
+    "clip": "match204_000",
+    "drops": {},
+    "status": "court_fit_failed(0.51)"
+   },
+   {
+    "clip": "match205_000",
+    "drops": {},
+    "status": "court_fit_failed(0.75)"
+   },
+   {
+    "clip": "match206_000",
+    "drops": {},
+    "status": "court_fit_failed(0.54)"
+   },
+   {
+    "clip": "match207_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.18,
+    "explained": 0.434,
+    "doubles": false
+   },
+   {
+    "clip": "match208_000",
+    "drops": {},
+    "status": "court_fit_failed(0.83)"
+   },
+   {
+    "clip": "match209_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match21_000",
+    "drops": {
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.09,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match210_000",
+    "drops": {},
+    "status": "court_fit_failed(0.8)"
+   },
+   {
+    "clip": "match211_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 4,
+     "far_from_line": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.03,
+    "explained": 0.876,
+    "doubles": false
+   },
+   {
+    "clip": "match212_000",
+    "drops": {},
+    "status": "court_fit_failed(0.71)"
+   },
+   {
+    "clip": "match213_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.34,
+    "explained": 0.953,
+    "doubles": true
+   },
+   {
+    "clip": "match214_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.14,
+    "explained": 0.935,
+    "doubles": false
+   },
+   {
+    "clip": "match215_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 2,
+    "fit_score": 0.968,
+    "resid_px": 1.1,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match216_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.981,
+    "resid_px": 1.26,
+    "explained": 0.828,
+    "doubles": false
+   },
+   {
+    "clip": "match217_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.36,
+    "explained": 0.888,
+    "doubles": false
+   },
+   {
+    "clip": "match218_000",
+    "drops": {},
+    "status": "court_fit_failed(0.48)"
+   },
+   {
+    "clip": "match219_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.16,
+    "explained": 0.758,
+    "doubles": false
+   },
+   {
+    "clip": "match22_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match220_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.28,
+    "explained": 0.853,
+    "doubles": false
+   },
+   {
+    "clip": "match221_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2,
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.17,
+    "explained": 0.915,
+    "doubles": false
+   },
+   {
+    "clip": "match222_000",
+    "drops": {
+     "serve": 1,
+     "shown_ball_far_from_contact": 1,
+     "near_player": 3,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.34,
+    "explained": 0.91,
+    "doubles": false
+   },
+   {
+    "clip": "match223_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match224_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.952,
+    "resid_px": 1.13,
+    "explained": 0.9,
+    "doubles": false
+   },
+   {
+    "clip": "match225_000",
+    "drops": {},
+    "status": "court_fit_failed(0.43)"
+   },
+   {
+    "clip": "match226_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.19,
+    "explained": 0.895,
+    "doubles": false
+   },
+   {
+    "clip": "match227_000",
+    "drops": {},
+    "status": "court_fit_failed(0.79)"
+   },
+   {
+    "clip": "match228_000",
+    "drops": {},
+    "status": "court_fit_failed(0.65)"
+   },
+   {
+    "clip": "match229_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match23_000",
+    "drops": {},
+    "status": "court_fit_failed(0.34)"
+   },
+   {
+    "clip": "match230_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match231_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.27,
+    "explained": 0.925,
+    "doubles": false
+   },
+   {
+    "clip": "match232_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.973,
+    "resid_px": 1.17,
+    "explained": 0.477,
+    "doubles": false
+   },
+   {
+    "clip": "match233_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.14,
+    "explained": 0.888,
+    "doubles": false
+   },
+   {
+    "clip": "match234_000",
+    "drops": {},
+    "status": "court_fit_failed(0.53)"
+   },
+   {
+    "clip": "match235_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match236_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match237_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.36,
+    "explained": 0.903,
+    "doubles": false
+   },
+   {
+    "clip": "match238_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.1,
+    "explained": 0.866,
+    "doubles": false
+   },
+   {
+    "clip": "match239_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.926,
+    "resid_px": 1.06,
+    "explained": 0.918,
+    "doubles": false
+   },
+   {
+    "clip": "match24_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.23,
+    "explained": 0.773,
+    "doubles": false
+   },
+   {
+    "clip": "match240_000",
+    "drops": {
+     "serve": 1,
+     "no_court_window": 4
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.954,
+    "resid_px": 1.29,
+    "explained": 0.901,
+    "doubles": false
+   },
+   {
+    "clip": "match241_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1,
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.01,
+    "explained": 0.927,
+    "doubles": false
+   },
+   {
+    "clip": "match242_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.35,
+    "explained": 0.912,
+    "doubles": false
+   },
+   {
+    "clip": "match243_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match244_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.1,
+    "explained": 0.987,
+    "doubles": false
+   },
+   {
+    "clip": "match245_000",
+    "drops": {},
+    "status": "court_fit_failed(0.48)"
+   },
+   {
+    "clip": "match246_000",
+    "drops": {},
+    "status": "court_fit_failed(0.73)"
+   },
+   {
+    "clip": "match247_000",
+    "drops": {},
+    "status": "court_fit_failed(0.68)"
+   },
+   {
+    "clip": "match248_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.969,
+    "resid_px": 1.4,
+    "explained": 0.854,
+    "doubles": false
+   },
+   {
+    "clip": "match249_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.2,
+    "explained": 0.865,
+    "doubles": false
+   },
+   {
+    "clip": "match25_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.97,
+    "resid_px": 1.29,
+    "explained": 0.592,
+    "doubles": false
+   },
+   {
+    "clip": "match250_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.968,
+    "resid_px": 1.04,
+    "explained": 0.98,
+    "doubles": false
+   },
+   {
+    "clip": "match251_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.24,
+    "explained": 0.873,
+    "doubles": false
+   },
+   {
+    "clip": "match252_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.26,
+    "explained": 0.89,
+    "doubles": false
+   },
+   {
+    "clip": "match253_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match254_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.975,
+    "resid_px": 1.24,
+    "explained": 0.907,
+    "doubles": false
+   },
+   {
+    "clip": "match255_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.1,
+    "explained": 0.931,
+    "doubles": false
+   },
+   {
+    "clip": "match256_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.25,
+    "explained": 0.829,
+    "doubles": false
+   },
+   {
+    "clip": "match257_000",
+    "drops": {
+     "no_court_window": 1,
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.25,
+    "explained": 0.754,
+    "doubles": false
+   },
+   {
+    "clip": "match258_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match259_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.11,
+    "explained": 0.843,
+    "doubles": false
+   },
+   {
+    "clip": "match26_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.986,
+    "resid_px": 1.07,
+    "explained": 0.912,
+    "doubles": false
+   },
+   {
+    "clip": "match260_000",
+    "drops": {},
+    "status": "court_fit_failed(0.52)"
+   },
+   {
+    "clip": "match261_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.16,
+    "explained": 0.797,
+    "doubles": true
+   },
+   {
+    "clip": "match262_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.05,
+    "explained": 1.0,
+    "doubles": false
+   },
+   {
+    "clip": "match263_000",
+    "drops": {},
+    "status": "court_fit_failed(0.5)"
+   },
+   {
+    "clip": "match264_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 6
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.09,
+    "explained": 0.913,
+    "doubles": false
+   },
+   {
+    "clip": "match265_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.08,
+    "explained": 0.923,
+    "doubles": false
+   },
+   {
+    "clip": "match266_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.14,
+    "explained": 0.887,
+    "doubles": false
+   },
+   {
+    "clip": "match267_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.19,
+    "explained": 0.915,
+    "doubles": false
+   },
+   {
+    "clip": "match268_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.21,
+    "explained": 0.772,
+    "doubles": false
+   },
+   {
+    "clip": "match269_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.29,
+    "explained": 0.85,
+    "doubles": false
+   },
+   {
+    "clip": "match27_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.968,
+    "resid_px": 1.11,
+    "explained": 0.619,
+    "doubles": false
+   },
+   {
+    "clip": "match270_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.17,
+    "explained": 0.906,
+    "doubles": true
+   },
+   {
+    "clip": "match271_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match272_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.16,
+    "explained": 0.863,
+    "doubles": false
+   },
+   {
+    "clip": "match273_000",
+    "drops": {},
+    "status": "court_fit_failed(0.66)"
+   },
+   {
+    "clip": "match274_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.16,
+    "explained": 0.849,
+    "doubles": false
+   },
+   {
+    "clip": "match275_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.37,
+    "explained": 0.943,
+    "doubles": false
+   },
+   {
+    "clip": "match276_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.22,
+    "explained": 0.776,
+    "doubles": false
+   },
+   {
+    "clip": "match277_000",
+    "drops": {},
+    "status": "court_fit_failed(0.63)"
+   },
+   {
+    "clip": "match278_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.18,
+    "explained": 0.964,
+    "doubles": false
+   },
+   {
+    "clip": "match279_000",
+    "drops": {},
+    "status": "court_fit_failed(0.61)"
+   },
+   {
+    "clip": "match28_000",
+    "drops": {},
+    "status": "court_fit_failed(0.12)"
+   },
+   {
+    "clip": "match280_000",
+    "drops": {},
+    "status": "court_fit_failed(0.83)"
+   },
+   {
+    "clip": "match281_000",
+    "drops": {},
+    "status": "court_fit_failed(0.47)"
+   },
+   {
+    "clip": "match282_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.97,
+    "resid_px": 1.16,
+    "explained": 0.831,
+    "doubles": false
+   },
+   {
+    "clip": "match283_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.94,
+    "resid_px": 1.15,
+    "explained": 0.866,
+    "doubles": false
+   },
+   {
+    "clip": "match284_000",
+    "drops": {},
+    "status": "court_fit_failed(0.32)"
+   },
+   {
+    "clip": "match285_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match286_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.95,
+    "resid_px": 1.32,
+    "explained": 0.927,
+    "doubles": false
+   },
+   {
+    "clip": "match287_000",
+    "drops": {},
+    "status": "court_fit_failed(0.61)"
+   },
+   {
+    "clip": "match288_000",
+    "drops": {},
+    "status": "court_fit_failed(0.49)"
+   },
+   {
+    "clip": "match289_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.955,
+    "resid_px": 1.14,
+    "explained": 0.579,
+    "doubles": false
+   },
+   {
+    "clip": "match29_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match290_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.17,
+    "explained": 0.698,
+    "doubles": false
+   },
+   {
+    "clip": "match291_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.24,
+    "explained": 0.884,
+    "doubles": false
+   },
+   {
+    "clip": "match292_000",
+    "drops": {},
+    "status": "court_fit_failed(0.66)"
+   },
+   {
+    "clip": "match293_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.15,
+    "explained": 0.893,
+    "doubles": false
+   },
+   {
+    "clip": "match294_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.28,
+    "explained": 0.877,
+    "doubles": false
+   },
+   {
+    "clip": "match295_000",
+    "drops": {},
+    "status": "court_fit_failed(0.42)"
+   },
+   {
+    "clip": "match296_000",
+    "drops": {},
+    "status": "court_fit_failed(0.9)"
+   },
+   {
+    "clip": "match297_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.33,
+    "explained": 0.896,
+    "doubles": false
+   },
+   {
+    "clip": "match298_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match299_000",
+    "drops": {},
+    "status": "court_fit_failed(0.45)"
+   },
+   {
+    "clip": "match3_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.23,
+    "explained": 0.885,
+    "doubles": false
+   },
+   {
+    "clip": "match30_000",
+    "drops": {},
+    "status": "court_fit_failed(0.61)"
+   },
+   {
+    "clip": "match300_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.986,
+    "resid_px": 1.13,
+    "explained": 0.884,
+    "doubles": false
+   },
+   {
+    "clip": "match301_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.21,
+    "explained": 0.694,
+    "doubles": false
+   },
+   {
+    "clip": "match302_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.949,
+    "resid_px": 1.4,
+    "explained": 0.885,
+    "doubles": false
+   },
+   {
+    "clip": "match303_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.941,
+    "resid_px": 1.02,
+    "explained": 0.862,
+    "doubles": true
+   },
+   {
+    "clip": "match304_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.19,
+    "explained": 0.875,
+    "doubles": false
+   },
+   {
+    "clip": "match305_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match306_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.29,
+    "explained": 0.402,
+    "doubles": false
+   },
+   {
+    "clip": "match307_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match308_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.34,
+    "explained": 0.838,
+    "doubles": false
+   },
+   {
+    "clip": "match309_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.19,
+    "explained": 0.875,
+    "doubles": true
+   },
+   {
+    "clip": "match31_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match310_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.3,
+    "explained": 0.938,
+    "doubles": false
+   },
+   {
+    "clip": "match311_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.953,
+    "resid_px": 1.48,
+    "explained": 0.864,
+    "doubles": false
+   },
+   {
+    "clip": "match312_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match313_000",
+    "drops": {
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.19,
+    "explained": 0.778,
+    "doubles": false
+   },
+   {
+    "clip": "match314_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.953,
+    "resid_px": 1.3,
+    "explained": 0.89,
+    "doubles": false
+   },
+   {
+    "clip": "match315_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.12,
+    "explained": 0.925,
+    "doubles": false
+   },
+   {
+    "clip": "match316_000",
+    "drops": {},
+    "status": "court_fit_failed(0.59)"
+   },
+   {
+    "clip": "match317_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 1.23,
+    "explained": 0.402,
+    "doubles": false
+   },
+   {
+    "clip": "match318_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.938,
+    "resid_px": 0.91,
+    "explained": 0.805,
+    "doubles": false
+   },
+   {
+    "clip": "match319_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.969,
+    "resid_px": 1.2,
+    "explained": 0.39,
+    "doubles": false
+   },
+   {
+    "clip": "match32_000",
+    "drops": {},
+    "status": "court_fit_failed(0.16)"
+   },
+   {
+    "clip": "match320_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match321_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.15,
+    "explained": 0.839,
+    "doubles": false
+   },
+   {
+    "clip": "match322_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match323_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match324_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.19,
+    "explained": 0.873,
+    "doubles": false
+   },
+   {
+    "clip": "match325_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match326_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.2,
+    "explained": 0.847,
+    "doubles": true
+   },
+   {
+    "clip": "match327_000",
+    "drops": {},
+    "status": "court_fit_failed(0.46)"
+   },
+   {
+    "clip": "match328_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match329_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.22,
+    "explained": 0.859,
+    "doubles": false
+   },
+   {
+    "clip": "match33_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match330_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match331_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 2,
+     "near_player": 4
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.2,
+    "explained": 0.877,
+    "doubles": false
+   },
+   {
+    "clip": "match332_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.97,
+    "resid_px": 1.17,
+    "explained": 0.887,
+    "doubles": false
+   },
+   {
+    "clip": "match333_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 3,
+    "fit_score": 0.996,
+    "resid_px": 1.15,
+    "explained": 0.907,
+    "doubles": false
+   },
+   {
+    "clip": "match334_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.16,
+    "explained": 0.71,
+    "doubles": false
+   },
+   {
+    "clip": "match335_000",
+    "drops": {},
+    "status": "court_fit_failed(0.43)"
+   },
+   {
+    "clip": "match336_000",
+    "drops": {},
+    "status": "court_fit_failed(0.68)"
+   },
+   {
+    "clip": "match337_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.15,
+    "explained": 0.925,
+    "doubles": false
+   },
+   {
+    "clip": "match338_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.14,
+    "explained": 0.877,
+    "doubles": false
+   },
+   {
+    "clip": "match339_000",
+    "drops": {},
+    "status": "court_fit_failed(0.58)"
+   },
+   {
+    "clip": "match34_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.03,
+    "explained": 0.937,
+    "doubles": false
+   },
+   {
+    "clip": "match340_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.984,
+    "resid_px": 1.22,
+    "explained": 0.896,
+    "doubles": false
+   },
+   {
+    "clip": "match341_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.15,
+    "explained": 0.874,
+    "doubles": false
+   },
+   {
+    "clip": "match342_000",
+    "drops": {},
+    "status": "court_fit_failed(0.65)"
+   },
+   {
+    "clip": "match343_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.2,
+    "explained": 0.377,
+    "doubles": false
+   },
+   {
+    "clip": "match344_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.11,
+    "explained": 0.778,
+    "doubles": false
+   },
+   {
+    "clip": "match345_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.35,
+    "explained": 0.874,
+    "doubles": false
+   },
+   {
+    "clip": "match346_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.17,
+    "explained": 0.909,
+    "doubles": false
+   },
+   {
+    "clip": "match347_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.11,
+    "explained": 0.71,
+    "doubles": false
+   },
+   {
+    "clip": "match348_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.14,
+    "explained": 0.922,
+    "doubles": false
+   },
+   {
+    "clip": "match349_000",
+    "drops": {},
+    "status": "court_fit_failed(0.73)"
+   },
+   {
+    "clip": "match35_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1,
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.934,
+    "resid_px": 1.27,
+    "explained": 0.864,
+    "doubles": false
+   },
+   {
+    "clip": "match350_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.15,
+    "explained": 0.882,
+    "doubles": false
+   },
+   {
+    "clip": "match351_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.17,
+    "explained": 0.716,
+    "doubles": false
+   },
+   {
+    "clip": "match352_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.968,
+    "resid_px": 1.13,
+    "explained": 0.849,
+    "doubles": false
+   },
+   {
+    "clip": "match353_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.11,
+    "explained": 0.876,
+    "doubles": false
+   },
+   {
+    "clip": "match354_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.975,
+    "resid_px": 1.48,
+    "explained": 0.837,
+    "doubles": false
+   },
+   {
+    "clip": "match355_000",
+    "drops": {},
+    "status": "court_fit_failed(0.82)"
+   },
+   {
+    "clip": "match356_000",
+    "drops": {},
+    "status": "court_fit_failed(0.79)"
+   },
+   {
+    "clip": "match357_000",
+    "drops": {},
+    "status": "court_fit_failed(0.86)"
+   },
+   {
+    "clip": "match358_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.32,
+    "explained": 0.556,
+    "doubles": false
+   },
+   {
+    "clip": "match359_000",
+    "drops": {},
+    "status": "court_fit_failed(0.49)"
+   },
+   {
+    "clip": "match36_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 0.79,
+    "explained": 0.903,
+    "doubles": true
+   },
+   {
+    "clip": "match360_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.14,
+    "explained": 0.838,
+    "doubles": false
+   },
+   {
+    "clip": "match361_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.3,
+    "explained": 0.81,
+    "doubles": false
+   },
+   {
+    "clip": "match362_000",
+    "drops": {},
+    "status": "court_fit_failed(0.59)"
+   },
+   {
+    "clip": "match363_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.981,
+    "resid_px": 1.35,
+    "explained": 0.895,
+    "doubles": false
+   },
+   {
+    "clip": "match364_000",
+    "drops": {},
+    "status": "court_fit_failed(0.62)"
+   },
+   {
+    "clip": "match365_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match366_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match367_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.25,
+    "explained": 0.867,
+    "doubles": false
+   },
+   {
+    "clip": "match368_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.22,
+    "explained": 0.848,
+    "doubles": false
+   },
+   {
+    "clip": "match369_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.24,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match37_000",
+    "drops": {},
+    "status": "court_fit_failed(0.72)"
+   },
+   {
+    "clip": "match370_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.08,
+    "explained": 0.914,
+    "doubles": true
+   },
+   {
+    "clip": "match371_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.33,
+    "explained": 0.865,
+    "doubles": false
+   },
+   {
+    "clip": "match372_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match373_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.29,
+    "explained": 0.836,
+    "doubles": false
+   },
+   {
+    "clip": "match374_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match375_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.22,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match376_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.16,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match377_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match378_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.04,
+    "explained": 0.931,
+    "doubles": false
+   },
+   {
+    "clip": "match379_000",
+    "drops": {},
+    "status": "court_fit_failed(0.66)"
+   },
+   {
+    "clip": "match38_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match380_000",
+    "drops": {},
+    "status": "court_fit_failed(0.42)"
+   },
+   {
+    "clip": "match381_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.25,
+    "explained": 0.827,
+    "doubles": false
+   },
+   {
+    "clip": "match382_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.91,
+    "resid_px": 1.09,
+    "explained": 0.926,
+    "doubles": false
+   },
+   {
+    "clip": "match383_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.17,
+    "explained": 0.901,
+    "doubles": false
+   },
+   {
+    "clip": "match384_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match385_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.939,
+    "resid_px": 1.07,
+    "explained": 0.882,
+    "doubles": false
+   },
+   {
+    "clip": "match386_000",
+    "drops": {},
+    "status": "court_fit_failed(0.79)"
+   },
+   {
+    "clip": "match387_000",
+    "drops": {},
+    "status": "court_fit_failed(0.49)"
+   },
+   {
+    "clip": "match388_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.21,
+    "explained": 0.936,
+    "doubles": false
+   },
+   {
+    "clip": "match389_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.2,
+    "explained": 0.446,
+    "doubles": false
+   },
+   {
+    "clip": "match39_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.984,
+    "resid_px": 1.13,
+    "explained": 0.888,
+    "doubles": false
+   },
+   {
+    "clip": "match390_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.21,
+    "explained": 0.899,
+    "doubles": false
+   },
+   {
+    "clip": "match391_000",
+    "drops": {},
+    "status": "court_fit_failed(0.48)"
+   },
+   {
+    "clip": "match392_000",
+    "drops": {},
+    "status": "court_fit_failed(0.61)"
+   },
+   {
+    "clip": "match393_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.25,
+    "explained": 0.898,
+    "doubles": false
+   },
+   {
+    "clip": "match394_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match395_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.03,
+    "explained": 0.891,
+    "doubles": false
+   },
+   {
+    "clip": "match396_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.984,
+    "resid_px": 1.33,
+    "explained": 0.826,
+    "doubles": false
+   },
+   {
+    "clip": "match397_000",
+    "drops": {
+     "serve": 1,
+     "shown_ball_far_from_contact": 1,
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.41,
+    "explained": 0.865,
+    "doubles": false
+   },
+   {
+    "clip": "match398_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.17,
+    "explained": 0.857,
+    "doubles": true
+   },
+   {
+    "clip": "match399_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match4_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.36,
+    "explained": 0.857,
+    "doubles": false
+   },
+   {
+    "clip": "match40_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.31,
+    "explained": 0.839,
+    "doubles": false
+   },
+   {
+    "clip": "match400_000",
+    "drops": {},
+    "status": "court_fit_failed(0.73)"
+   },
+   {
+    "clip": "match401_000",
+    "drops": {},
+    "status": "court_fit_failed(0.59)"
+   },
+   {
+    "clip": "match402_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2,
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.16,
+    "explained": 0.933,
+    "doubles": false
+   },
+   {
+    "clip": "match403_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.981,
+    "resid_px": 1.12,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match404_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.915,
+    "resid_px": 1.24,
+    "explained": 0.868,
+    "doubles": false
+   },
+   {
+    "clip": "match405_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.1,
+    "explained": 0.924,
+    "doubles": false
+   },
+   {
+    "clip": "match406_000",
+    "drops": {
+     "serve": 1,
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.23,
+    "explained": 0.949,
+    "doubles": false
+   },
+   {
+    "clip": "match407_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match408_000",
+    "drops": {},
+    "status": "court_fit_failed(0.84)"
+   },
+   {
+    "clip": "match409_000",
+    "drops": {
+     "no_court_window": 2,
+     "serve": 1,
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.928,
+    "resid_px": 1.42,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match41_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.02,
+    "explained": 0.901,
+    "doubles": true
+   },
+   {
+    "clip": "match410_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.17,
+    "explained": 0.873,
+    "doubles": false
+   },
+   {
+    "clip": "match411_000",
+    "drops": {},
+    "status": "court_fit_failed(0.47)"
+   },
+   {
+    "clip": "match412_000",
+    "drops": {},
+    "status": "court_fit_failed(0.83)"
+   },
+   {
+    "clip": "match413_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.14,
+    "explained": 0.995,
+    "doubles": false
+   },
+   {
+    "clip": "match414_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.921,
+    "resid_px": 1.51,
+    "explained": 0.873,
+    "doubles": false
+   },
+   {
+    "clip": "match415_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match416_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.938,
+    "resid_px": 1.2,
+    "explained": 0.949,
+    "doubles": false
+   },
+   {
+    "clip": "match417_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.986,
+    "resid_px": 1.07,
+    "explained": 0.897,
+    "doubles": false
+   },
+   {
+    "clip": "match418_000",
+    "drops": {},
+    "status": "court_fit_failed(0.27)"
+   },
+   {
+    "clip": "match419_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.23,
+    "explained": 0.912,
+    "doubles": false
+   },
+   {
+    "clip": "match42_000",
+    "drops": {},
+    "status": "court_fit_failed(0.23)"
+   },
+   {
+    "clip": "match420_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.2,
+    "explained": 0.861,
+    "doubles": false
+   },
+   {
+    "clip": "match421_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.22,
+    "explained": 0.453,
+    "doubles": false
+   },
+   {
+    "clip": "match422_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.17,
+    "explained": 0.909,
+    "doubles": false
+   },
+   {
+    "clip": "match423_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.38,
+    "explained": 0.9,
+    "doubles": false
+   },
+   {
+    "clip": "match424_000",
+    "drops": {},
+    "status": "court_fit_failed(0.86)"
+   },
+   {
+    "clip": "match425_000",
+    "drops": {},
+    "status": "court_fit_failed(0.88)"
+   },
+   {
+    "clip": "match426_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match427_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.17,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match428_000",
+    "drops": {},
+    "status": "court_fit_failed(0.6)"
+   },
+   {
+    "clip": "match429_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 5,
+     "doubles sideline": 2,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.12,
+    "explained": 0.707,
+    "doubles": true
+   },
+   {
+    "clip": "match43_000",
+    "drops": {},
+    "status": "court_fit_failed(0.78)"
+   },
+   {
+    "clip": "match430_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.24,
+    "explained": 0.872,
+    "doubles": false
+   },
+   {
+    "clip": "match431_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match44_000",
+    "drops": {},
+    "status": "court_fit_failed(0.73)"
+   },
+   {
+    "clip": "match45_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match46_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.975,
+    "resid_px": 1.26,
+    "explained": 0.719,
+    "doubles": false
+   },
+   {
+    "clip": "match47_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.917,
+    "resid_px": 0.93,
+    "explained": 0.868,
+    "doubles": true
+   },
+   {
+    "clip": "match48_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.3,
+    "explained": 0.636,
+    "doubles": false
+   },
+   {
+    "clip": "match49_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match5_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.945,
+    "resid_px": 1.14,
+    "explained": 0.9,
+    "doubles": true
+   },
+   {
+    "clip": "match50_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.986,
+    "resid_px": 1.22,
+    "explained": 0.918,
+    "doubles": false
+   },
+   {
+    "clip": "match51_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.2,
+    "explained": 0.917,
+    "doubles": false
+   },
+   {
+    "clip": "match52_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.27,
+    "explained": 0.913,
+    "doubles": false
+   },
+   {
+    "clip": "match53_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 2,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.18,
+    "explained": 0.898,
+    "doubles": false
+   },
+   {
+    "clip": "match54_000",
+    "drops": {},
+    "status": "court_fit_failed(0.84)"
+   },
+   {
+    "clip": "match55_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.2,
+    "explained": 0.782,
+    "doubles": false
+   },
+   {
+    "clip": "match56_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.918,
+    "resid_px": 1.24,
+    "explained": 0.945,
+    "doubles": false
+   },
+   {
+    "clip": "match57_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match58_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.19,
+    "explained": 0.546,
+    "doubles": false
+   },
+   {
+    "clip": "match59_000",
+    "drops": {},
+    "status": "court_fit_failed(0.37)"
+   },
+   {
+    "clip": "match6_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.944,
+    "resid_px": 1.39,
+    "explained": 0.831,
+    "doubles": false
+   },
+   {
+    "clip": "match60_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.15,
+    "explained": 0.909,
+    "doubles": false
+   },
+   {
+    "clip": "match61_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.17,
+    "explained": 0.658,
+    "doubles": false
+   },
+   {
+    "clip": "match62_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.984,
+    "resid_px": 1.18,
+    "explained": 0.859,
+    "doubles": false
+   },
+   {
+    "clip": "match63_000",
+    "drops": {
+     "serve": 1,
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.22,
+    "explained": 0.434,
+    "doubles": false
+   },
+   {
+    "clip": "match64_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match65_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.21,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match66_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.39,
+    "explained": 0.966,
+    "doubles": false
+   },
+   {
+    "clip": "match67_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 2,
+    "fit_score": 0.969,
+    "resid_px": 1.16,
+    "explained": 0.951,
+    "doubles": true
+   },
+   {
+    "clip": "match68_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.961,
+    "resid_px": 1.46,
+    "explained": 0.84,
+    "doubles": false
+   },
+   {
+    "clip": "match69_000",
+    "drops": {},
+    "status": "court_fit_failed(0.53)"
+   },
+   {
+    "clip": "match7_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 1.21,
+    "explained": 0.571,
+    "doubles": false
+   },
+   {
+    "clip": "match70_000",
+    "drops": {},
+    "status": "court_fit_failed(0.49)"
+   },
+   {
+    "clip": "match71_000",
+    "drops": {},
+    "status": "court_fit_failed(0.26)"
+   },
+   {
+    "clip": "match72_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.05,
+    "explained": 0.917,
+    "doubles": false
+   },
+   {
+    "clip": "match73_000",
+    "drops": {},
+    "status": "court_fit_failed(0.7)"
+   },
+   {
+    "clip": "match74_000",
+    "drops": {},
+    "status": "court_fit_failed(0.8)"
+   },
+   {
+    "clip": "match75_000",
+    "drops": {},
+    "status": "court_fit_failed(0.84)"
+   },
+   {
+    "clip": "match76_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.06,
+    "explained": 0.98,
+    "doubles": false
+   },
+   {
+    "clip": "match77_000",
+    "drops": {},
+    "status": "court_fit_failed(0.85)"
+   },
+   {
+    "clip": "match78_000",
+    "drops": {},
+    "status": "court_fit_failed(0.41)"
+   },
+   {
+    "clip": "match79_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.48,
+    "explained": 0.803,
+    "doubles": false
+   },
+   {
+    "clip": "match8_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.93,
+    "resid_px": 1.33,
+    "explained": 0.858,
+    "doubles": false
+   },
+   {
+    "clip": "match80_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 3,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.2,
+    "explained": 0.773,
+    "doubles": false
+   },
+   {
+    "clip": "match81_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.29,
+    "explained": 0.926,
+    "doubles": false
+   },
+   {
+    "clip": "match82_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.917,
+    "resid_px": 1.16,
+    "explained": 0.804,
+    "doubles": true
+   },
+   {
+    "clip": "match83_000",
+    "drops": {},
+    "status": "court_fit_failed(0.48)"
+   },
+   {
+    "clip": "match84_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match85_000",
+    "drops": {},
+    "status": "court_fit_failed(0.66)"
+   },
+   {
+    "clip": "match86_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.23,
+    "explained": 0.927,
+    "doubles": false
+   },
+   {
+    "clip": "match87_000",
+    "drops": {},
+    "status": "court_fit_failed(0.26)"
+   },
+   {
+    "clip": "match88_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.23,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match89_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 1.38,
+    "explained": 0.547,
+    "doubles": false
+   },
+   {
+    "clip": "match9_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.29,
+    "explained": 0.667,
+    "doubles": false
+   },
+   {
+    "clip": "match90_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.26,
+    "explained": 0.766,
+    "doubles": false
+   },
+   {
+    "clip": "match91_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 3,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.27,
+    "explained": 0.853,
+    "doubles": false
+   },
+   {
+    "clip": "match92_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.24,
+    "explained": 0.888,
+    "doubles": false
+   },
+   {
+    "clip": "match93_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.13,
+    "explained": 0.731,
+    "doubles": false
+   },
+   {
+    "clip": "match94_000",
+    "drops": {},
+    "status": "court_fit_failed(0.84)"
+   },
+   {
+    "clip": "match95_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.17,
+    "explained": 0.869,
+    "doubles": false
+   },
+   {
+    "clip": "match96_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.21,
+    "explained": 0.409,
+    "doubles": false
+   },
+   {
+    "clip": "match97_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.08,
+    "explained": 0.917,
+    "doubles": false
+   },
+   {
+    "clip": "match98_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.16,
+    "explained": 0.834,
+    "doubles": true
+   },
+   {
+    "clip": "match99_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 0.89,
+    "explained": 0.993,
+    "doubles": false
+   }
+  ]
+ },
+ "real_test": {
+  "clips": 81,
+  "clips_ok": 53,
+  "frames": 10,
+  "labels": {
+   "IN": 9,
+   "REVIEW": 1
+  },
+  "drops": {
+   "serve": 32,
+   "near_player": 35,
+   "far_from_line": 25,
+   "no_court_window": 9,
+   "shown_ball_far_from_contact": 1
+  },
+  "clip_status": {
+   "court_fit_failed": 28,
+   "ok": 53
+  },
+  "per_clip": [
+   {
+    "clip": "match138_000",
+    "drops": {},
+    "status": "court_fit_failed(0.73)"
+   },
+   {
+    "clip": "match139_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 4,
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 1.24,
+    "explained": 0.839,
+    "doubles": true
+   },
+   {
+    "clip": "match14_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 4,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.09,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match140_000",
+    "drops": {},
+    "status": "court_fit_failed(0.43)"
+   },
+   {
+    "clip": "match141_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match142_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.08,
+    "explained": 0.933,
+    "doubles": false
+   },
+   {
+    "clip": "match143_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match144_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2,
+     "far_from_line": 1,
+     "no_court_window": 4
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.943,
+    "resid_px": 1.21,
+    "explained": 0.881,
+    "doubles": false
+   },
+   {
+    "clip": "match145_000",
+    "drops": {},
+    "status": "court_fit_failed(0.73)"
+   },
+   {
+    "clip": "match146_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.21,
+    "explained": 0.651,
+    "doubles": false
+   },
+   {
+    "clip": "match147_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1,
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.981,
+    "resid_px": 1.1,
+    "explained": 0.896,
+    "doubles": false
+   },
+   {
+    "clip": "match148_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.946,
+    "resid_px": 1.17,
+    "explained": 0.98,
+    "doubles": false
+   },
+   {
+    "clip": "match149_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.24,
+    "explained": 0.876,
+    "doubles": false
+   },
+   {
+    "clip": "match15_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.19,
+    "explained": 0.584,
+    "doubles": false
+   },
+   {
+    "clip": "match150_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.27,
+    "explained": 0.9,
+    "doubles": false
+   },
+   {
+    "clip": "match151_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3,
+     "far_from_line": 4
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 1.24,
+    "explained": 0.856,
+    "doubles": false
+   },
+   {
+    "clip": "match152_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2,
+     "far_from_line": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.15,
+    "explained": 0.897,
+    "doubles": false
+   },
+   {
+    "clip": "match153_000",
+    "drops": {},
+    "status": "court_fit_failed(0.46)"
+   },
+   {
+    "clip": "match154_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.01,
+    "explained": 0.951,
+    "doubles": false
+   },
+   {
+    "clip": "match155_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 2,
+    "fit_score": 0.972,
+    "resid_px": 0.95,
+    "explained": 0.981,
+    "doubles": false
+   },
+   {
+    "clip": "match156_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.14,
+    "explained": 0.911,
+    "doubles": false
+   },
+   {
+    "clip": "match157_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 2,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.35,
+    "explained": 0.856,
+    "doubles": false
+   },
+   {
+    "clip": "match158_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 0.99,
+    "explained": 0.917,
+    "doubles": false
+   },
+   {
+    "clip": "match159_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.973,
+    "resid_px": 1.18,
+    "explained": 0.846,
+    "doubles": false
+   },
+   {
+    "clip": "match16_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.33,
+    "explained": 0.62,
+    "doubles": false
+   },
+   {
+    "clip": "match160_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.2,
+    "explained": 0.883,
+    "doubles": false
+   },
+   {
+    "clip": "match161_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.963,
+    "resid_px": 1.26,
+    "explained": 0.881,
+    "doubles": false
+   },
+   {
+    "clip": "match162_000",
+    "drops": {},
+    "status": "court_fit_failed(0.81)"
+   },
+   {
+    "clip": "match163_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.11,
+    "explained": 0.911,
+    "doubles": false
+   },
+   {
+    "clip": "match164_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.21,
+    "explained": 0.94,
+    "doubles": false
+   },
+   {
+    "clip": "match165_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.973,
+    "resid_px": 1.1,
+    "explained": 0.364,
+    "doubles": false
+   },
+   {
+    "clip": "match166_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match167_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.2,
+    "explained": 0.862,
+    "doubles": false
+   },
+   {
+    "clip": "match168_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.35,
+    "explained": 0.886,
+    "doubles": false
+   },
+   {
+    "clip": "match169_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.22,
+    "explained": 0.881,
+    "doubles": false
+   },
+   {
+    "clip": "match17_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.09,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match170_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.926,
+    "resid_px": 1.03,
+    "explained": 0.939,
+    "doubles": false
+   },
+   {
+    "clip": "match171_000",
+    "drops": {
+     "no_court_window": 4
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.02,
+    "explained": 0.868,
+    "doubles": false
+   },
+   {
+    "clip": "match1_000",
+    "drops": {},
+    "status": "court_fit_failed(0.64)"
+   },
+   {
+    "clip": "match10_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.19,
+    "explained": 0.869,
+    "doubles": false
+   },
+   {
+    "clip": "match100_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.23,
+    "explained": 0.87,
+    "doubles": false
+   },
+   {
+    "clip": "match101_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.26,
+    "explained": 0.893,
+    "doubles": false
+   },
+   {
+    "clip": "match102_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.14,
+    "explained": 0.875,
+    "doubles": false
+   },
+   {
+    "clip": "match103_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.33,
+    "explained": 0.695,
+    "doubles": false
+   },
+   {
+    "clip": "match104_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1,
+     "far_from_line": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.32,
+    "explained": 0.469,
+    "doubles": false
+   },
+   {
+    "clip": "match105_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.2,
+    "explained": 0.882,
+    "doubles": false
+   },
+   {
+    "clip": "match106_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.19,
+    "explained": 0.445,
+    "doubles": false
+   },
+   {
+    "clip": "match107_000",
+    "drops": {},
+    "status": "court_fit_failed(0.88)"
+   },
+   {
+    "clip": "match108_000",
+    "drops": {},
+    "status": "court_fit_failed(0.67)"
+   },
+   {
+    "clip": "match109_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.12,
+    "explained": 0.882,
+    "doubles": false
+   },
+   {
+    "clip": "match11_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 1.16,
+    "explained": 0.707,
+    "doubles": true
+   },
+   {
+    "clip": "match110_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.967,
+    "resid_px": 1.24,
+    "explained": 0.857,
+    "doubles": false
+   },
+   {
+    "clip": "match111_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.29,
+    "explained": 0.975,
+    "doubles": false
+   },
+   {
+    "clip": "match112_000",
+    "drops": {},
+    "status": "court_fit_failed(0.54)"
+   },
+   {
+    "clip": "match113_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match114_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.16,
+    "explained": 0.535,
+    "doubles": false
+   },
+   {
+    "clip": "match115_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.2,
+    "explained": 0.854,
+    "doubles": false
+   },
+   {
+    "clip": "match116_000",
+    "drops": {},
+    "status": "court_fit_failed(0.18)"
+   },
+   {
+    "clip": "match117_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.17,
+    "explained": 0.932,
+    "doubles": false
+   },
+   {
+    "clip": "match118_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match119_000",
+    "drops": {},
+    "status": "court_fit_failed(0.4)"
+   },
+   {
+    "clip": "match12_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.984,
+    "resid_px": 1.07,
+    "explained": 1.0,
+    "doubles": false
+   },
+   {
+    "clip": "match120_000",
+    "drops": {},
+    "status": "court_fit_failed(-1.0)"
+   },
+   {
+    "clip": "match121_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.12,
+    "explained": 0.896,
+    "doubles": false
+   },
+   {
+    "clip": "match122_000",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.975,
+    "resid_px": 1.28,
+    "explained": 0.996,
+    "doubles": false
+   },
+   {
+    "clip": "match123_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.26,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match124_000",
+    "drops": {},
+    "status": "court_fit_failed(0.58)"
+   },
+   {
+    "clip": "match125_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 3,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.23,
+    "explained": 0.919,
+    "doubles": false
+   },
+   {
+    "clip": "match126_000",
+    "drops": {},
+    "status": "court_fit_failed(0.66)"
+   },
+   {
+    "clip": "match127_000",
+    "drops": {
+     "serve": 1,
+     "near_player": 2,
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.3,
+    "explained": 0.596,
+    "doubles": false
+   },
+   {
+    "clip": "match128_000",
+    "drops": {},
+    "status": "court_fit_failed(0.62)"
+   },
+   {
+    "clip": "match129_000",
+    "drops": {},
+    "status": "court_fit_failed(0.6)"
+   },
+   {
+    "clip": "match13_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match130_000",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match131_000",
+    "drops": {},
+    "status": "court_fit_failed(0.47)"
+   },
+   {
+    "clip": "match132_000",
+    "drops": {},
+    "status": "court_fit_failed(0.23)"
+   },
+   {
+    "clip": "match133_000",
+    "drops": {},
+    "status": "court_fit_failed(0.84)"
+   },
+   {
+    "clip": "match134_000",
+    "drops": {},
+    "status": "court_fit_failed(0.71)"
+   },
+   {
+    "clip": "match135_000",
+    "drops": {
+     "serve": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.25,
+    "explained": 0.833,
+    "doubles": false
+   },
+   {
+    "clip": "match136_000",
+    "drops": {},
+    "status": "court_fit_failed(0.7)"
+   },
+   {
+    "clip": "match137_000",
+    "drops": {
+     "serve": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.03,
+    "explained": 0.895,
+    "doubles": false
+   }
+  ]
+ },
+ "real_badminton_train": {
+  "clips": 374,
+  "clips_ok": 353,
+  "frames": 23,
+  "labels": {
+   "OUT": 12,
+   "REVIEW": 3,
+   "IN": 8
+  },
+  "drops": {
+   "near_player": 176,
+   "far_from_line": 64,
+   "doubles sideline": 8,
+   "shown_ball_far_from_contact": 11,
+   "no_court_window": 4
+  },
+  "clip_status": {
+   "ok": 353,
+   "court_fit_failed": 21
+  },
+  "per_clip": [
+   {
+    "clip": "match178_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.36,
+    "explained": 0.921,
+    "doubles": false
+   },
+   {
+    "clip": "match179_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.41,
+    "explained": 0.957,
+    "doubles": false
+   },
+   {
+    "clip": "match18_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.3,
+    "explained": 0.975,
+    "doubles": false
+   },
+   {
+    "clip": "match180_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.961,
+    "resid_px": 1.39,
+    "explained": 0.974,
+    "doubles": false
+   },
+   {
+    "clip": "match181_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.46,
+    "explained": 0.916,
+    "doubles": false
+   },
+   {
+    "clip": "match182_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.944,
+    "resid_px": 1.3,
+    "explained": 0.904,
+    "doubles": false
+   },
+   {
+    "clip": "match183_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.36,
+    "explained": 0.805,
+    "doubles": true
+   },
+   {
+    "clip": "match184_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.958,
+    "resid_px": 1.45,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match185_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.38,
+    "explained": 0.895,
+    "doubles": false
+   },
+   {
+    "clip": "match186_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.42,
+    "explained": 0.88,
+    "doubles": true
+   },
+   {
+    "clip": "match187_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.954,
+    "resid_px": 1.35,
+    "explained": 0.942,
+    "doubles": false
+   },
+   {
+    "clip": "match188_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.48,
+    "explained": 0.906,
+    "doubles": false
+   },
+   {
+    "clip": "match189_000",
+    "sport": "badminton",
+    "drops": {
+     "doubles sideline": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.43,
+    "explained": 0.958,
+    "doubles": true
+   },
+   {
+    "clip": "match19_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.44,
+    "explained": 0.961,
+    "doubles": true
+   },
+   {
+    "clip": "match190_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.46,
+    "explained": 0.899,
+    "doubles": true
+   },
+   {
+    "clip": "match191_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.42,
+    "explained": 0.898,
+    "doubles": false
+   },
+   {
+    "clip": "match192_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.33,
+    "explained": 0.963,
+    "doubles": false
+   },
+   {
+    "clip": "match193_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.35,
+    "explained": 0.941,
+    "doubles": true
+   },
+   {
+    "clip": "match194_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.37,
+    "explained": 0.854,
+    "doubles": false
+   },
+   {
+    "clip": "match195_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3,
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.906,
+    "resid_px": 1.34,
+    "explained": 0.976,
+    "doubles": false
+   },
+   {
+    "clip": "match196_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.934,
+    "resid_px": 1.25,
+    "explained": 0.938,
+    "doubles": false
+   },
+   {
+    "clip": "match197_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.69)"
+   },
+   {
+    "clip": "match198_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.46)"
+   },
+   {
+    "clip": "match199_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.944,
+    "resid_px": 1.25,
+    "explained": 0.96,
+    "doubles": false
+   },
+   {
+    "clip": "match2_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.961,
+    "resid_px": 1.48,
+    "explained": 0.891,
+    "doubles": false
+   },
+   {
+    "clip": "match20_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.96,
+    "resid_px": 1.32,
+    "explained": 0.926,
+    "doubles": false
+   },
+   {
+    "clip": "match200_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.56,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match201_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.51,
+    "explained": 0.974,
+    "doubles": false
+   },
+   {
+    "clip": "match202_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.33,
+    "explained": 0.936,
+    "doubles": false
+   },
+   {
+    "clip": "match203_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.32,
+    "explained": 0.92,
+    "doubles": false
+   },
+   {
+    "clip": "match204_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.54,
+    "explained": 0.856,
+    "doubles": true
+   },
+   {
+    "clip": "match205_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.5,
+    "explained": 0.874,
+    "doubles": true
+   },
+   {
+    "clip": "match206_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.3,
+    "explained": 0.929,
+    "doubles": true
+   },
+   {
+    "clip": "match207_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.31,
+    "explained": 0.933,
+    "doubles": false
+   },
+   {
+    "clip": "match208_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.47,
+    "explained": 0.908,
+    "doubles": false
+   },
+   {
+    "clip": "match209_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.47,
+    "explained": 0.886,
+    "doubles": true
+   },
+   {
+    "clip": "match21_000",
+    "sport": "badminton",
+    "drops": {
+     "doubles sideline": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.41,
+    "explained": 0.864,
+    "doubles": true
+   },
+   {
+    "clip": "match210_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.936,
+    "resid_px": 1.38,
+    "explained": 0.903,
+    "doubles": true
+   },
+   {
+    "clip": "match211_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.967,
+    "resid_px": 1.22,
+    "explained": 0.929,
+    "doubles": false
+   },
+   {
+    "clip": "match212_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.943,
+    "resid_px": 1.38,
+    "explained": 0.962,
+    "doubles": false
+   },
+   {
+    "clip": "match213_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.34,
+    "explained": 0.966,
+    "doubles": false
+   },
+   {
+    "clip": "match214_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.49,
+    "explained": 0.878,
+    "doubles": false
+   },
+   {
+    "clip": "match215_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.53,
+    "explained": 0.94,
+    "doubles": false
+   },
+   {
+    "clip": "match216_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.29,
+    "explained": 0.915,
+    "doubles": false
+   },
+   {
+    "clip": "match217_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.45,
+    "explained": 0.885,
+    "doubles": false
+   },
+   {
+    "clip": "match218_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.49,
+    "explained": 0.888,
+    "doubles": false
+   },
+   {
+    "clip": "match219_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.952,
+    "resid_px": 1.45,
+    "explained": 0.916,
+    "doubles": false
+   },
+   {
+    "clip": "match22_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.48,
+    "explained": 0.88,
+    "doubles": false
+   },
+   {
+    "clip": "match220_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.39,
+    "explained": 0.906,
+    "doubles": false
+   },
+   {
+    "clip": "match221_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.905,
+    "resid_px": 1.37,
+    "explained": 0.913,
+    "doubles": false
+   },
+   {
+    "clip": "match222_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.936,
+    "resid_px": 1.35,
+    "explained": 0.984,
+    "doubles": false
+   },
+   {
+    "clip": "match223_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.3,
+    "explained": 0.87,
+    "doubles": true
+   },
+   {
+    "clip": "match224_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.952,
+    "resid_px": 1.31,
+    "explained": 0.959,
+    "doubles": false
+   },
+   {
+    "clip": "match225_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.51,
+    "explained": 0.857,
+    "doubles": false
+   },
+   {
+    "clip": "match226_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.5,
+    "explained": 0.946,
+    "doubles": true
+   },
+   {
+    "clip": "match227_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.964,
+    "resid_px": 1.15,
+    "explained": 0.963,
+    "doubles": false
+   },
+   {
+    "clip": "match228_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.27,
+    "explained": 0.949,
+    "doubles": false
+   },
+   {
+    "clip": "match229_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.41,
+    "explained": 0.929,
+    "doubles": false
+   },
+   {
+    "clip": "match23_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.28,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match230_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.52,
+    "explained": 0.839,
+    "doubles": false
+   },
+   {
+    "clip": "match231_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.18,
+    "explained": 0.944,
+    "doubles": false
+   },
+   {
+    "clip": "match232_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.51,
+    "explained": 0.852,
+    "doubles": false
+   },
+   {
+    "clip": "match233_000",
+    "sport": "badminton",
+    "drops": {
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.4,
+    "explained": 0.942,
+    "doubles": false
+   },
+   {
+    "clip": "match234_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.28,
+    "explained": 0.818,
+    "doubles": false
+   },
+   {
+    "clip": "match235_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.942,
+    "resid_px": 1.46,
+    "explained": 0.972,
+    "doubles": false
+   },
+   {
+    "clip": "match236_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.34,
+    "explained": 0.914,
+    "doubles": false
+   },
+   {
+    "clip": "match237_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.46,
+    "explained": 0.946,
+    "doubles": false
+   },
+   {
+    "clip": "match238_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.39,
+    "explained": 0.81,
+    "doubles": true
+   },
+   {
+    "clip": "match239_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.937,
+    "resid_px": 1.48,
+    "explained": 0.952,
+    "doubles": false
+   },
+   {
+    "clip": "match24_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.27,
+    "explained": 0.958,
+    "doubles": true
+   },
+   {
+    "clip": "match240_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.54,
+    "explained": 0.849,
+    "doubles": false
+   },
+   {
+    "clip": "match241_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.39,
+    "explained": 0.943,
+    "doubles": false
+   },
+   {
+    "clip": "match242_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.33,
+    "explained": 0.856,
+    "doubles": true
+   },
+   {
+    "clip": "match243_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.3,
+    "explained": 0.926,
+    "doubles": true
+   },
+   {
+    "clip": "match244_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.96,
+    "resid_px": 1.34,
+    "explained": 0.861,
+    "doubles": false
+   },
+   {
+    "clip": "match245_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.936,
+    "resid_px": 1.32,
+    "explained": 0.925,
+    "doubles": true
+   },
+   {
+    "clip": "match246_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.954,
+    "resid_px": 1.35,
+    "explained": 0.897,
+    "doubles": true
+   },
+   {
+    "clip": "match247_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.97,
+    "resid_px": 1.28,
+    "explained": 0.956,
+    "doubles": false
+   },
+   {
+    "clip": "match248_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.973,
+    "resid_px": 1.21,
+    "explained": 0.976,
+    "doubles": false
+   },
+   {
+    "clip": "match249_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.46,
+    "explained": 0.95,
+    "doubles": false
+   },
+   {
+    "clip": "match25_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.39,
+    "explained": 0.988,
+    "doubles": false
+   },
+   {
+    "clip": "match250_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.44,
+    "explained": 0.957,
+    "doubles": false
+   },
+   {
+    "clip": "match251_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.956,
+    "resid_px": 1.39,
+    "explained": 0.901,
+    "doubles": false
+   },
+   {
+    "clip": "match252_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.35,
+    "explained": 0.935,
+    "doubles": false
+   },
+   {
+    "clip": "match253_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.32,
+    "explained": 0.969,
+    "doubles": false
+   },
+   {
+    "clip": "match254_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.942,
+    "resid_px": 1.19,
+    "explained": 0.96,
+    "doubles": false
+   },
+   {
+    "clip": "match255_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.44,
+    "explained": 0.887,
+    "doubles": true
+   },
+   {
+    "clip": "match256_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.952,
+    "resid_px": 1.44,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match257_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.41,
+    "explained": 0.914,
+    "doubles": false
+   },
+   {
+    "clip": "match258_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.37,
+    "explained": 0.876,
+    "doubles": true
+   },
+   {
+    "clip": "match259_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.982,
+    "resid_px": 1.55,
+    "explained": 0.913,
+    "doubles": false
+   },
+   {
+    "clip": "match26_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.47,
+    "explained": 0.908,
+    "doubles": false
+   },
+   {
+    "clip": "match260_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.53,
+    "explained": 0.862,
+    "doubles": false
+   },
+   {
+    "clip": "match261_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.21,
+    "explained": 0.796,
+    "doubles": true
+   },
+   {
+    "clip": "match262_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.44,
+    "explained": 0.872,
+    "doubles": true
+   },
+   {
+    "clip": "match263_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.924,
+    "resid_px": 1.26,
+    "explained": 0.914,
+    "doubles": false
+   },
+   {
+    "clip": "match264_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.52,
+    "explained": 0.976,
+    "doubles": true
+   },
+   {
+    "clip": "match265_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.61,
+    "explained": 0.948,
+    "doubles": true
+   },
+   {
+    "clip": "match266_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.959,
+    "resid_px": 1.38,
+    "explained": 0.85,
+    "doubles": false
+   },
+   {
+    "clip": "match267_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.4,
+    "explained": 0.959,
+    "doubles": true
+   },
+   {
+    "clip": "match268_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.958,
+    "resid_px": 1.33,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match269_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.42,
+    "explained": 0.981,
+    "doubles": false
+   },
+   {
+    "clip": "match27_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.33,
+    "explained": 0.974,
+    "doubles": false
+   },
+   {
+    "clip": "match270_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.35,
+    "explained": 0.866,
+    "doubles": false
+   },
+   {
+    "clip": "match271_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.43,
+    "explained": 0.845,
+    "doubles": false
+   },
+   {
+    "clip": "match272_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.46,
+    "explained": 0.818,
+    "doubles": false
+   },
+   {
+    "clip": "match273_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.41,
+    "explained": 0.973,
+    "doubles": false
+   },
+   {
+    "clip": "match274_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.39,
+    "explained": 0.891,
+    "doubles": true
+   },
+   {
+    "clip": "match275_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.948,
+    "resid_px": 1.25,
+    "explained": 0.951,
+    "doubles": false
+   },
+   {
+    "clip": "match276_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1,
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.06,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match277_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.6,
+    "explained": 0.94,
+    "doubles": false
+   },
+   {
+    "clip": "match278_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match279_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.38,
+    "explained": 0.983,
+    "doubles": false
+   },
+   {
+    "clip": "match28_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.963,
+    "resid_px": 1.31,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match280_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.965,
+    "resid_px": 1.38,
+    "explained": 0.904,
+    "doubles": false
+   },
+   {
+    "clip": "match281_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.917,
+    "resid_px": 1.19,
+    "explained": 0.956,
+    "doubles": false
+   },
+   {
+    "clip": "match282_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.62,
+    "explained": 0.972,
+    "doubles": true
+   },
+   {
+    "clip": "match283_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.42,
+    "explained": 0.92,
+    "doubles": false
+   },
+   {
+    "clip": "match284_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.52,
+    "explained": 0.857,
+    "doubles": false
+   },
+   {
+    "clip": "match285_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.29,
+    "explained": 0.895,
+    "doubles": false
+   },
+   {
+    "clip": "match286_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.954,
+    "resid_px": 1.48,
+    "explained": 0.818,
+    "doubles": false
+   },
+   {
+    "clip": "match287_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.2,
+    "explained": 0.976,
+    "doubles": false
+   },
+   {
+    "clip": "match288_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.54,
+    "explained": 0.993,
+    "doubles": false
+   },
+   {
+    "clip": "match289_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.23,
+    "explained": 0.934,
+    "doubles": false
+   },
+   {
+    "clip": "match29_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.75)"
+   },
+   {
+    "clip": "match290_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.5,
+    "explained": 0.849,
+    "doubles": false
+   },
+   {
+    "clip": "match291_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.56,
+    "explained": 0.849,
+    "doubles": false
+   },
+   {
+    "clip": "match292_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.98,
+    "resid_px": 1.46,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match293_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.43,
+    "explained": 0.905,
+    "doubles": true
+   },
+   {
+    "clip": "match294_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.24,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match295_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3,
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.984,
+    "resid_px": 1.31,
+    "explained": 0.844,
+    "doubles": false
+   },
+   {
+    "clip": "match296_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.941,
+    "resid_px": 1.37,
+    "explained": 0.804,
+    "doubles": false
+   },
+   {
+    "clip": "match297_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.45,
+    "explained": 0.985,
+    "doubles": false
+   },
+   {
+    "clip": "match298_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.49,
+    "explained": 0.887,
+    "doubles": false
+   },
+   {
+    "clip": "match299_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.35,
+    "explained": 1.0,
+    "doubles": false
+   },
+   {
+    "clip": "match3_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.963,
+    "resid_px": 1.45,
+    "explained": 0.894,
+    "doubles": false
+   },
+   {
+    "clip": "match30_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.33,
+    "explained": 0.927,
+    "doubles": false
+   },
+   {
+    "clip": "match300_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.971,
+    "resid_px": 1.25,
+    "explained": 0.961,
+    "doubles": false
+   },
+   {
+    "clip": "match301_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.36,
+    "explained": 0.883,
+    "doubles": false
+   },
+   {
+    "clip": "match302_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.39,
+    "explained": 0.863,
+    "doubles": false
+   },
+   {
+    "clip": "match303_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.47,
+    "explained": 0.952,
+    "doubles": false
+   },
+   {
+    "clip": "match304_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.34,
+    "explained": 0.961,
+    "doubles": false
+   },
+   {
+    "clip": "match305_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.937,
+    "resid_px": 1.33,
+    "explained": 0.955,
+    "doubles": true
+   },
+   {
+    "clip": "match306_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.55,
+    "explained": 0.837,
+    "doubles": true
+   },
+   {
+    "clip": "match307_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.29,
+    "explained": 0.833,
+    "doubles": true
+   },
+   {
+    "clip": "match308_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.45,
+    "explained": 0.875,
+    "doubles": false
+   },
+   {
+    "clip": "match309_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.3,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match31_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.926,
+    "resid_px": 1.43,
+    "explained": 0.98,
+    "doubles": true
+   },
+   {
+    "clip": "match310_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.51,
+    "explained": 0.95,
+    "doubles": false
+   },
+   {
+    "clip": "match311_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.92,
+    "resid_px": 1.24,
+    "explained": 0.95,
+    "doubles": false
+   },
+   {
+    "clip": "match312_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.48,
+    "explained": 0.911,
+    "doubles": false
+   },
+   {
+    "clip": "match313_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.968,
+    "resid_px": 1.45,
+    "explained": 0.872,
+    "doubles": true
+   },
+   {
+    "clip": "match314_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.956,
+    "resid_px": 1.36,
+    "explained": 0.933,
+    "doubles": false
+   },
+   {
+    "clip": "match315_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.5,
+    "explained": 0.936,
+    "doubles": true
+   },
+   {
+    "clip": "match316_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.97,
+    "resid_px": 1.23,
+    "explained": 0.941,
+    "doubles": true
+   },
+   {
+    "clip": "match317_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.38,
+    "explained": 0.823,
+    "doubles": false
+   },
+   {
+    "clip": "match318_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.36,
+    "explained": 0.918,
+    "doubles": false
+   },
+   {
+    "clip": "match319_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.38,
+    "explained": 0.979,
+    "doubles": false
+   },
+   {
+    "clip": "match32_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.94,
+    "resid_px": 1.28,
+    "explained": 0.924,
+    "doubles": false
+   },
+   {
+    "clip": "match320_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.918,
+    "resid_px": 1.38,
+    "explained": 0.925,
+    "doubles": false
+   },
+   {
+    "clip": "match321_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.42,
+    "explained": 0.907,
+    "doubles": false
+   },
+   {
+    "clip": "match322_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1,
+     "doubles sideline": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.41,
+    "explained": 0.847,
+    "doubles": true
+   },
+   {
+    "clip": "match323_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.36,
+    "explained": 0.86,
+    "doubles": false
+   },
+   {
+    "clip": "match324_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.39,
+    "explained": 0.877,
+    "doubles": false
+   },
+   {
+    "clip": "match325_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.51,
+    "explained": 0.921,
+    "doubles": false
+   },
+   {
+    "clip": "match326_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.958,
+    "resid_px": 1.32,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match327_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.36,
+    "explained": 0.9,
+    "doubles": false
+   },
+   {
+    "clip": "match328_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.28,
+    "explained": 0.898,
+    "doubles": true
+   },
+   {
+    "clip": "match329_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.8)"
+   },
+   {
+    "clip": "match33_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.45,
+    "explained": 0.901,
+    "doubles": false
+   },
+   {
+    "clip": "match330_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.44,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match331_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.2,
+    "explained": 0.972,
+    "doubles": false
+   },
+   {
+    "clip": "match332_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.27,
+    "explained": 0.974,
+    "doubles": false
+   },
+   {
+    "clip": "match333_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.25,
+    "explained": 0.88,
+    "doubles": false
+   },
+   {
+    "clip": "match334_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.44,
+    "explained": 0.918,
+    "doubles": true
+   },
+   {
+    "clip": "match335_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.939,
+    "resid_px": 1.25,
+    "explained": 0.969,
+    "doubles": false
+   },
+   {
+    "clip": "match336_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.932,
+    "resid_px": 1.3,
+    "explained": 0.778,
+    "doubles": false
+   },
+   {
+    "clip": "match337_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.955,
+    "resid_px": 1.25,
+    "explained": 0.974,
+    "doubles": false
+   },
+   {
+    "clip": "match338_000",
+    "sport": "badminton",
+    "drops": {
+     "doubles sideline": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.29,
+    "explained": 0.949,
+    "doubles": true
+   },
+   {
+    "clip": "match339_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.44,
+    "explained": 0.975,
+    "doubles": false
+   },
+   {
+    "clip": "match34_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.41,
+    "explained": 0.871,
+    "doubles": false
+   },
+   {
+    "clip": "match340_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.33,
+    "explained": 0.783,
+    "doubles": false
+   },
+   {
+    "clip": "match341_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.61)"
+   },
+   {
+    "clip": "match342_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.943,
+    "resid_px": 1.29,
+    "explained": 0.919,
+    "doubles": false
+   },
+   {
+    "clip": "match343_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.934,
+    "resid_px": 1.29,
+    "explained": 0.982,
+    "doubles": true
+   },
+   {
+    "clip": "match344_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.45,
+    "explained": 0.928,
+    "doubles": true
+   },
+   {
+    "clip": "match345_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.909,
+    "resid_px": 1.37,
+    "explained": 0.9,
+    "doubles": false
+   },
+   {
+    "clip": "match346_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.96,
+    "resid_px": 1.47,
+    "explained": 0.886,
+    "doubles": false
+   },
+   {
+    "clip": "match347_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.27,
+    "explained": 0.916,
+    "doubles": false
+   },
+   {
+    "clip": "match348_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.3,
+    "explained": 0.933,
+    "doubles": true
+   },
+   {
+    "clip": "match349_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.959,
+    "resid_px": 1.39,
+    "explained": 0.983,
+    "doubles": true
+   },
+   {
+    "clip": "match35_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.46,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match350_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.64)"
+   },
+   {
+    "clip": "match351_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.87)"
+   },
+   {
+    "clip": "match352_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.36,
+    "explained": 0.89,
+    "doubles": false
+   },
+   {
+    "clip": "match353_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.94,
+    "resid_px": 1.26,
+    "explained": 0.968,
+    "doubles": false
+   },
+   {
+    "clip": "match354_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.94,
+    "resid_px": 1.23,
+    "explained": 0.966,
+    "doubles": false
+   },
+   {
+    "clip": "match355_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.955,
+    "resid_px": 1.39,
+    "explained": 0.758,
+    "doubles": false
+   },
+   {
+    "clip": "match356_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.905,
+    "resid_px": 1.2,
+    "explained": 0.984,
+    "doubles": false
+   },
+   {
+    "clip": "match357_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.75)"
+   },
+   {
+    "clip": "match358_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.915,
+    "resid_px": 1.49,
+    "explained": 0.978,
+    "doubles": false
+   },
+   {
+    "clip": "match359_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.55,
+    "explained": 0.916,
+    "doubles": false
+   },
+   {
+    "clip": "match36_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.28,
+    "explained": 0.994,
+    "doubles": false
+   },
+   {
+    "clip": "match360_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.971,
+    "resid_px": 1.29,
+    "explained": 0.867,
+    "doubles": false
+   },
+   {
+    "clip": "match361_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.34,
+    "explained": 0.909,
+    "doubles": false
+   },
+   {
+    "clip": "match362_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.49,
+    "explained": 0.891,
+    "doubles": true
+   },
+   {
+    "clip": "match363_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.981,
+    "resid_px": 1.58,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match364_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.965,
+    "resid_px": 1.42,
+    "explained": 0.888,
+    "doubles": true
+   },
+   {
+    "clip": "match365_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.22,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match366_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.81)"
+   },
+   {
+    "clip": "match367_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.949,
+    "resid_px": 1.35,
+    "explained": 0.963,
+    "doubles": false
+   },
+   {
+    "clip": "match368_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.965,
+    "resid_px": 1.42,
+    "explained": 0.888,
+    "doubles": true
+   },
+   {
+    "clip": "match369_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.5,
+    "explained": 0.944,
+    "doubles": false
+   },
+   {
+    "clip": "match37_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.45,
+    "explained": 0.876,
+    "doubles": false
+   },
+   {
+    "clip": "match370_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.42,
+    "explained": 0.962,
+    "doubles": false
+   },
+   {
+    "clip": "match371_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.48,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match372_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.4,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match373_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.54,
+    "explained": 0.949,
+    "doubles": false
+   },
+   {
+    "clip": "match374_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.51,
+    "explained": 0.914,
+    "doubles": false
+   },
+   {
+    "clip": "match375_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.956,
+    "resid_px": 1.47,
+    "explained": 0.847,
+    "doubles": false
+   },
+   {
+    "clip": "match376_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.46,
+    "explained": 0.944,
+    "doubles": true
+   },
+   {
+    "clip": "match377_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.4,
+    "explained": 0.981,
+    "doubles": true
+   },
+   {
+    "clip": "match378_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.44,
+    "explained": 0.986,
+    "doubles": true
+   },
+   {
+    "clip": "match379_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.955,
+    "resid_px": 1.34,
+    "explained": 0.859,
+    "doubles": false
+   },
+   {
+    "clip": "match38_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.32,
+    "explained": 0.938,
+    "doubles": false
+   },
+   {
+    "clip": "match380_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.52,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match381_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.945,
+    "resid_px": 1.27,
+    "explained": 0.919,
+    "doubles": false
+   },
+   {
+    "clip": "match382_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.49,
+    "explained": 0.94,
+    "doubles": false
+   },
+   {
+    "clip": "match383_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.48,
+    "explained": 0.887,
+    "doubles": true
+   },
+   {
+    "clip": "match384_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.44,
+    "explained": 0.899,
+    "doubles": true
+   },
+   {
+    "clip": "match385_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.45,
+    "explained": 0.912,
+    "doubles": true
+   },
+   {
+    "clip": "match386_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.58)"
+   },
+   {
+    "clip": "match387_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.46,
+    "explained": 0.914,
+    "doubles": true
+   },
+   {
+    "clip": "match388_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.34,
+    "explained": 0.88,
+    "doubles": false
+   },
+   {
+    "clip": "match389_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.18,
+    "explained": 0.943,
+    "doubles": false
+   },
+   {
+    "clip": "match39_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.54,
+    "explained": 0.942,
+    "doubles": false
+   },
+   {
+    "clip": "match390_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.958,
+    "resid_px": 1.26,
+    "explained": 0.988,
+    "doubles": true
+   },
+   {
+    "clip": "match391_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.32,
+    "explained": 0.909,
+    "doubles": false
+   },
+   {
+    "clip": "match392_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.79)"
+   },
+   {
+    "clip": "match393_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.971,
+    "resid_px": 1.46,
+    "explained": 0.953,
+    "doubles": false
+   },
+   {
+    "clip": "match394_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.26,
+    "explained": 0.976,
+    "doubles": false
+   },
+   {
+    "clip": "match395_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.2,
+    "explained": 0.966,
+    "doubles": false
+   },
+   {
+    "clip": "match396_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.59,
+    "explained": 0.902,
+    "doubles": true
+   },
+   {
+    "clip": "match397_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.914,
+    "resid_px": 1.33,
+    "explained": 0.881,
+    "doubles": false
+   },
+   {
+    "clip": "match398_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.931,
+    "resid_px": 1.31,
+    "explained": 0.909,
+    "doubles": false
+   },
+   {
+    "clip": "match399_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.49,
+    "explained": 0.858,
+    "doubles": true
+   },
+   {
+    "clip": "match4_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.41,
+    "explained": 0.971,
+    "doubles": false
+   },
+   {
+    "clip": "match40_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.29,
+    "explained": 0.959,
+    "doubles": false
+   },
+   {
+    "clip": "match400_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.93,
+    "resid_px": 1.29,
+    "explained": 0.921,
+    "doubles": false
+   },
+   {
+    "clip": "match401_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.33,
+    "explained": 0.998,
+    "doubles": false
+   },
+   {
+    "clip": "match402_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.31,
+    "explained": 0.927,
+    "doubles": true
+   },
+   {
+    "clip": "match403_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.56,
+    "explained": 0.92,
+    "doubles": false
+   },
+   {
+    "clip": "match404_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.63,
+    "explained": 0.913,
+    "doubles": false
+   },
+   {
+    "clip": "match405_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.41,
+    "explained": 0.878,
+    "doubles": false
+   },
+   {
+    "clip": "match406_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.82)"
+   },
+   {
+    "clip": "match407_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.35,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match408_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.52,
+    "explained": 0.888,
+    "doubles": false
+   },
+   {
+    "clip": "match409_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.961,
+    "resid_px": 1.38,
+    "explained": 0.9,
+    "doubles": false
+   },
+   {
+    "clip": "match41_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.94,
+    "resid_px": 1.34,
+    "explained": 0.874,
+    "doubles": false
+   },
+   {
+    "clip": "match410_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.45,
+    "explained": 0.905,
+    "doubles": false
+   },
+   {
+    "clip": "match411_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.955,
+    "resid_px": 1.47,
+    "explained": 0.835,
+    "doubles": false
+   },
+   {
+    "clip": "match412_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.5,
+    "explained": 0.942,
+    "doubles": false
+   },
+   {
+    "clip": "match413_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.925,
+    "resid_px": 1.42,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match414_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.963,
+    "resid_px": 1.46,
+    "explained": 0.903,
+    "doubles": false
+   },
+   {
+    "clip": "match415_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.34,
+    "explained": 0.912,
+    "doubles": true
+   },
+   {
+    "clip": "match416_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.924,
+    "resid_px": 1.41,
+    "explained": 0.942,
+    "doubles": true
+   },
+   {
+    "clip": "match417_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.4,
+    "explained": 0.904,
+    "doubles": false
+   },
+   {
+    "clip": "match418_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.4,
+    "explained": 0.934,
+    "doubles": true
+   },
+   {
+    "clip": "match419_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.43,
+    "explained": 0.911,
+    "doubles": true
+   },
+   {
+    "clip": "match42_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.932,
+    "resid_px": 1.32,
+    "explained": 0.784,
+    "doubles": false
+   },
+   {
+    "clip": "match420_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.28,
+    "explained": 0.921,
+    "doubles": false
+   },
+   {
+    "clip": "match421_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.96,
+    "resid_px": 1.34,
+    "explained": 0.916,
+    "doubles": false
+   },
+   {
+    "clip": "match422_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.4,
+    "explained": 0.978,
+    "doubles": true
+   },
+   {
+    "clip": "match423_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.86)"
+   },
+   {
+    "clip": "match424_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.911,
+    "resid_px": 1.16,
+    "explained": 0.981,
+    "doubles": false
+   },
+   {
+    "clip": "match425_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.27,
+    "explained": 0.799,
+    "doubles": false
+   },
+   {
+    "clip": "match426_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.925,
+    "resid_px": 1.27,
+    "explained": 0.911,
+    "doubles": false
+   },
+   {
+    "clip": "match427_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match428_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.42,
+    "explained": 0.906,
+    "doubles": true
+   },
+   {
+    "clip": "match429_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.57,
+    "explained": 0.883,
+    "doubles": false
+   },
+   {
+    "clip": "match43_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.949,
+    "resid_px": 1.4,
+    "explained": 0.946,
+    "doubles": true
+   },
+   {
+    "clip": "match430_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.78)"
+   },
+   {
+    "clip": "match431_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.953,
+    "resid_px": 1.26,
+    "explained": 0.957,
+    "doubles": false
+   },
+   {
+    "clip": "match432_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.31,
+    "explained": 0.858,
+    "doubles": false
+   },
+   {
+    "clip": "match433_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.934,
+    "resid_px": 1.52,
+    "explained": 0.843,
+    "doubles": false
+   },
+   {
+    "clip": "match434_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.956,
+    "resid_px": 1.25,
+    "explained": 0.929,
+    "doubles": false
+   },
+   {
+    "clip": "match435_000",
+    "sport": "badminton",
+    "drops": {
+     "no_court_window": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.35,
+    "explained": 0.951,
+    "doubles": true
+   },
+   {
+    "clip": "match436_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.3,
+    "explained": 0.674,
+    "doubles": false
+   },
+   {
+    "clip": "match437_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.26,
+    "explained": 0.966,
+    "doubles": false
+   },
+   {
+    "clip": "match438_000",
+    "sport": "badminton",
+    "drops": {
+     "doubles sideline": 2,
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.34,
+    "explained": 0.865,
+    "doubles": true
+   },
+   {
+    "clip": "match439_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.75)"
+   },
+   {
+    "clip": "match44_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.949,
+    "resid_px": 1.26,
+    "explained": 0.965,
+    "doubles": true
+   },
+   {
+    "clip": "match440_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.15,
+    "explained": 0.964,
+    "doubles": false
+   },
+   {
+    "clip": "match441_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.927,
+    "resid_px": 1.43,
+    "explained": 0.977,
+    "doubles": false
+   },
+   {
+    "clip": "match442_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.34,
+    "explained": 0.854,
+    "doubles": true
+   },
+   {
+    "clip": "match443_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.969,
+    "resid_px": 1.37,
+    "explained": 0.826,
+    "doubles": false
+   },
+   {
+    "clip": "match444_000",
+    "sport": "badminton",
+    "drops": {
+     "doubles sideline": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.37,
+    "explained": 0.939,
+    "doubles": true
+   },
+   {
+    "clip": "match445_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.53,
+    "explained": 0.839,
+    "doubles": false
+   },
+   {
+    "clip": "match446_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.16,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match447_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.935,
+    "resid_px": 1.21,
+    "explained": 0.973,
+    "doubles": true
+   },
+   {
+    "clip": "match448_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.964,
+    "resid_px": 1.31,
+    "explained": 0.914,
+    "doubles": true
+   },
+   {
+    "clip": "match449_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.47,
+    "explained": 0.953,
+    "doubles": false
+   },
+   {
+    "clip": "match45_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.4,
+    "explained": 0.882,
+    "doubles": true
+   },
+   {
+    "clip": "match450_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.47,
+    "explained": 0.92,
+    "doubles": false
+   },
+   {
+    "clip": "match451_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.52,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match452_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.979,
+    "resid_px": 1.25,
+    "explained": 0.926,
+    "doubles": false
+   },
+   {
+    "clip": "match453_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.4,
+    "explained": 0.937,
+    "doubles": false
+   },
+   {
+    "clip": "match454_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.959,
+    "resid_px": 1.3,
+    "explained": 0.961,
+    "doubles": true
+   },
+   {
+    "clip": "match455_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.53,
+    "explained": 0.919,
+    "doubles": false
+   },
+   {
+    "clip": "match456_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.5,
+    "explained": 0.898,
+    "doubles": false
+   },
+   {
+    "clip": "match457_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.5,
+    "explained": 0.94,
+    "doubles": true
+   },
+   {
+    "clip": "match458_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.44,
+    "explained": 0.916,
+    "doubles": false
+   },
+   {
+    "clip": "match459_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.955,
+    "resid_px": 1.42,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match46_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.34,
+    "explained": 0.901,
+    "doubles": false
+   },
+   {
+    "clip": "match460_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.36,
+    "explained": 0.867,
+    "doubles": true
+   },
+   {
+    "clip": "match461_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.942,
+    "resid_px": 1.5,
+    "explained": 0.856,
+    "doubles": false
+   },
+   {
+    "clip": "match47_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.53,
+    "explained": 0.894,
+    "doubles": false
+   },
+   {
+    "clip": "match48_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.43,
+    "explained": 0.903,
+    "doubles": false
+   },
+   {
+    "clip": "match49_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.32,
+    "explained": 0.941,
+    "doubles": false
+   },
+   {
+    "clip": "match5_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.977,
+    "resid_px": 1.43,
+    "explained": 0.904,
+    "doubles": false
+   },
+   {
+    "clip": "match50_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.4,
+    "explained": 0.901,
+    "doubles": false
+   },
+   {
+    "clip": "match51_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.56,
+    "explained": 0.932,
+    "doubles": true
+   },
+   {
+    "clip": "match52_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.18,
+    "explained": 0.884,
+    "doubles": false
+   },
+   {
+    "clip": "match53_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.4,
+    "explained": 0.95,
+    "doubles": false
+   },
+   {
+    "clip": "match54_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.51,
+    "explained": 0.965,
+    "doubles": false
+   },
+   {
+    "clip": "match55_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.44,
+    "explained": 0.903,
+    "doubles": true
+   },
+   {
+    "clip": "match56_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.38,
+    "explained": 0.898,
+    "doubles": true
+   },
+   {
+    "clip": "match57_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.928,
+    "resid_px": 1.27,
+    "explained": 0.927,
+    "doubles": false
+   },
+   {
+    "clip": "match58_000",
+    "sport": "badminton",
+    "drops": {
+     "no_court_window": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.48,
+    "explained": 0.856,
+    "doubles": false
+   },
+   {
+    "clip": "match59_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.46,
+    "explained": 0.882,
+    "doubles": false
+   },
+   {
+    "clip": "match6_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.5,
+    "explained": 0.906,
+    "doubles": false
+   },
+   {
+    "clip": "match60_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.958,
+    "resid_px": 1.27,
+    "explained": 0.963,
+    "doubles": true
+   },
+   {
+    "clip": "match61_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.963,
+    "resid_px": 1.37,
+    "explained": 0.964,
+    "doubles": false
+   },
+   {
+    "clip": "match62_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.938,
+    "resid_px": 1.47,
+    "explained": 0.84,
+    "doubles": false
+   },
+   {
+    "clip": "match63_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.99,
+    "resid_px": 1.46,
+    "explained": 0.969,
+    "doubles": false
+   },
+   {
+    "clip": "match64_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.48,
+    "explained": 0.937,
+    "doubles": false
+   },
+   {
+    "clip": "match65_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.49,
+    "explained": 0.841,
+    "doubles": false
+   },
+   {
+    "clip": "match66_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.937,
+    "resid_px": 1.38,
+    "explained": 0.903,
+    "doubles": false
+   },
+   {
+    "clip": "match67_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.4,
+    "explained": 0.861,
+    "doubles": false
+   },
+   {
+    "clip": "match68_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.26,
+    "explained": 0.979,
+    "doubles": false
+   },
+   {
+    "clip": "match69_000",
+    "sport": "badminton",
+    "drops": {
+     "doubles sideline": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.45,
+    "explained": 0.929,
+    "doubles": true
+   },
+   {
+    "clip": "match7_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.18,
+    "explained": 0.966,
+    "doubles": false
+   },
+   {
+    "clip": "match70_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.973,
+    "resid_px": 1.41,
+    "explained": 0.894,
+    "doubles": false
+   },
+   {
+    "clip": "match71_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 3
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.49,
+    "explained": 0.832,
+    "doubles": false
+   },
+   {
+    "clip": "match72_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.5,
+    "explained": 0.888,
+    "doubles": false
+   },
+   {
+    "clip": "match73_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.929,
+    "resid_px": 1.28,
+    "explained": 0.935,
+    "doubles": true
+   },
+   {
+    "clip": "match74_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.46,
+    "explained": 0.871,
+    "doubles": false
+   },
+   {
+    "clip": "match75_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match76_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.972,
+    "resid_px": 1.49,
+    "explained": 0.863,
+    "doubles": true
+   },
+   {
+    "clip": "match77_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.922,
+    "resid_px": 1.33,
+    "explained": 0.91,
+    "doubles": false
+   },
+   {
+    "clip": "match78_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.25,
+    "explained": 0.891,
+    "doubles": false
+   },
+   {
+    "clip": "match79_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.58)"
+   },
+   {
+    "clip": "match8_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.971,
+    "resid_px": 1.43,
+    "explained": 0.877,
+    "doubles": false
+   },
+   {
+    "clip": "match80_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.965,
+    "resid_px": 1.24,
+    "explained": 0.877,
+    "doubles": false
+   },
+   {
+    "clip": "match81_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.48,
+    "explained": 0.912,
+    "doubles": false
+   },
+   {
+    "clip": "match82_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.967,
+    "resid_px": 1.44,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match83_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.29,
+    "explained": 0.923,
+    "doubles": true
+   },
+   {
+    "clip": "match84_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.28,
+    "explained": 0.935,
+    "doubles": false
+   },
+   {
+    "clip": "match85_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.967,
+    "resid_px": 1.43,
+    "explained": 0.806,
+    "doubles": true
+   },
+   {
+    "clip": "match86_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.978,
+    "resid_px": 1.45,
+    "explained": 0.893,
+    "doubles": false
+   },
+   {
+    "clip": "match87_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.45,
+    "explained": 0.965,
+    "doubles": false
+   },
+   {
+    "clip": "match88_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.72)"
+   },
+   {
+    "clip": "match89_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.954,
+    "resid_px": 1.3,
+    "explained": 0.892,
+    "doubles": true
+   },
+   {
+    "clip": "match9_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.939,
+    "resid_px": 1.41,
+    "explained": 0.808,
+    "doubles": false
+   },
+   {
+    "clip": "match90_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.968,
+    "resid_px": 1.33,
+    "explained": 0.961,
+    "doubles": false
+   },
+   {
+    "clip": "match91_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.32,
+    "explained": 0.861,
+    "doubles": false
+   },
+   {
+    "clip": "match92_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.948,
+    "resid_px": 1.27,
+    "explained": 0.965,
+    "doubles": true
+   },
+   {
+    "clip": "match93_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.56,
+    "explained": 0.885,
+    "doubles": true
+   },
+   {
+    "clip": "match94_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2,
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.3,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match95_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.37,
+    "explained": 0.884,
+    "doubles": false
+   },
+   {
+    "clip": "match96_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.929,
+    "resid_px": 1.49,
+    "explained": 0.947,
+    "doubles": false
+   },
+   {
+    "clip": "match97_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.34,
+    "explained": 0.938,
+    "doubles": false
+   },
+   {
+    "clip": "match98_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.33,
+    "explained": 0.864,
+    "doubles": true
+   },
+   {
+    "clip": "match99_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.88)"
+   }
+  ]
+ },
+ "real_badminton_test": {
+  "clips": 87,
+  "clips_ok": 77,
+  "frames": 5,
+  "labels": {
+   "REVIEW": 2,
+   "IN": 1,
+   "OUT": 2
+  },
+  "drops": {
+   "near_player": 16,
+   "shown_ball_far_from_contact": 2,
+   "far_from_line": 6
+  },
+  "clip_status": {
+   "ok": 77,
+   "court_fit_failed": 10
+  },
+  "per_clip": [
+   {
+    "clip": "match140_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.942,
+    "resid_px": 1.34,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match141_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.38,
+    "explained": 0.803,
+    "doubles": false
+   },
+   {
+    "clip": "match142_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.983,
+    "resid_px": 1.22,
+    "explained": 0.937,
+    "doubles": false
+   },
+   {
+    "clip": "match143_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.41,
+    "explained": 0.879,
+    "doubles": false
+   },
+   {
+    "clip": "match144_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.56,
+    "explained": 0.943,
+    "doubles": false
+   },
+   {
+    "clip": "match145_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.42,
+    "explained": 0.907,
+    "doubles": false
+   },
+   {
+    "clip": "match146_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.952,
+    "resid_px": 1.33,
+    "explained": 0.884,
+    "doubles": false
+   },
+   {
+    "clip": "match147_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.971,
+    "resid_px": 1.26,
+    "explained": 0.936,
+    "doubles": false
+   },
+   {
+    "clip": "match148_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.967,
+    "resid_px": 1.44,
+    "explained": 0.881,
+    "doubles": false
+   },
+   {
+    "clip": "match149_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.44,
+    "explained": 0.892,
+    "doubles": false
+   },
+   {
+    "clip": "match15_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.951,
+    "resid_px": 1.37,
+    "explained": 0.958,
+    "doubles": false
+   },
+   {
+    "clip": "match150_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.42,
+    "explained": 0.901,
+    "doubles": false
+   },
+   {
+    "clip": "match151_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.992,
+    "resid_px": 1.22,
+    "explained": 0.981,
+    "doubles": false
+   },
+   {
+    "clip": "match152_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.39,
+    "explained": 0.952,
+    "doubles": false
+   },
+   {
+    "clip": "match153_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.51,
+    "explained": 0.859,
+    "doubles": false
+   },
+   {
+    "clip": "match154_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.48,
+    "explained": 0.895,
+    "doubles": false
+   },
+   {
+    "clip": "match155_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.37,
+    "explained": 0.876,
+    "doubles": true
+   },
+   {
+    "clip": "match156_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.52,
+    "explained": 0.903,
+    "doubles": false
+   },
+   {
+    "clip": "match157_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.949,
+    "resid_px": 1.33,
+    "explained": 0.95,
+    "doubles": false
+   },
+   {
+    "clip": "match158_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.24,
+    "explained": 0.926,
+    "doubles": true
+   },
+   {
+    "clip": "match159_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.25,
+    "explained": 0.862,
+    "doubles": false
+   },
+   {
+    "clip": "match16_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.74)"
+   },
+   {
+    "clip": "match160_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.97,
+    "resid_px": 1.27,
+    "explained": 0.861,
+    "doubles": false
+   },
+   {
+    "clip": "match161_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.37,
+    "explained": 0.912,
+    "doubles": true
+   },
+   {
+    "clip": "match162_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.987,
+    "resid_px": 1.43,
+    "explained": 0.865,
+    "doubles": true
+   },
+   {
+    "clip": "match163_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.28)"
+   },
+   {
+    "clip": "match164_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.991,
+    "resid_px": 1.44,
+    "explained": 0.953,
+    "doubles": false
+   },
+   {
+    "clip": "match165_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.37,
+    "explained": 0.866,
+    "doubles": false
+   },
+   {
+    "clip": "match166_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.82)"
+   },
+   {
+    "clip": "match167_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.5,
+    "explained": 0.951,
+    "doubles": true
+   },
+   {
+    "clip": "match168_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.5,
+    "explained": 0.894,
+    "doubles": false
+   },
+   {
+    "clip": "match169_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.937,
+    "resid_px": 1.36,
+    "explained": 0.956,
+    "doubles": false
+   },
+   {
+    "clip": "match17_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.949,
+    "resid_px": 1.29,
+    "explained": 0.884,
+    "doubles": false
+   },
+   {
+    "clip": "match170_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.45,
+    "explained": 0.867,
+    "doubles": false
+   },
+   {
+    "clip": "match171_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.31,
+    "explained": 0.927,
+    "doubles": false
+   },
+   {
+    "clip": "match172_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.967,
+    "resid_px": 1.48,
+    "explained": 0.852,
+    "doubles": true
+   },
+   {
+    "clip": "match173_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.996,
+    "resid_px": 1.43,
+    "explained": 0.92,
+    "doubles": false
+   },
+   {
+    "clip": "match174_000",
+    "sport": "badminton",
+    "drops": {
+     "shown_ball_far_from_contact": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.983,
+    "resid_px": 1.43,
+    "explained": 0.868,
+    "doubles": false
+   },
+   {
+    "clip": "match175_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.974,
+    "resid_px": 1.23,
+    "explained": 0.958,
+    "doubles": false
+   },
+   {
+    "clip": "match176_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.41,
+    "explained": 0.929,
+    "doubles": true
+   },
+   {
+    "clip": "match177_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.54,
+    "explained": 0.922,
+    "doubles": false
+   },
+   {
+    "clip": "match1_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.993,
+    "resid_px": 1.47,
+    "explained": 0.88,
+    "doubles": false
+   },
+   {
+    "clip": "match10_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.988,
+    "resid_px": 1.22,
+    "explained": 0.953,
+    "doubles": false
+   },
+   {
+    "clip": "match100_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.82)"
+   },
+   {
+    "clip": "match101_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.954,
+    "resid_px": 1.37,
+    "explained": 0.859,
+    "doubles": false
+   },
+   {
+    "clip": "match102_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.28,
+    "explained": 0.939,
+    "doubles": true
+   },
+   {
+    "clip": "match103_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.966,
+    "resid_px": 1.4,
+    "explained": 0.947,
+    "doubles": false
+   },
+   {
+    "clip": "match104_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 2
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.962,
+    "resid_px": 1.46,
+    "explained": 0.891,
+    "doubles": true
+   },
+   {
+    "clip": "match105_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.944,
+    "resid_px": 1.45,
+    "explained": 0.969,
+    "doubles": true
+   },
+   {
+    "clip": "match106_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.46,
+    "explained": 0.93,
+    "doubles": false
+   },
+   {
+    "clip": "match107_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.985,
+    "resid_px": 1.56,
+    "explained": 0.88,
+    "doubles": false
+   },
+   {
+    "clip": "match108_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.989,
+    "resid_px": 1.27,
+    "explained": 0.959,
+    "doubles": true
+   },
+   {
+    "clip": "match109_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.4,
+    "explained": 0.836,
+    "doubles": true
+   },
+   {
+    "clip": "match11_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.87)"
+   },
+   {
+    "clip": "match110_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.35,
+    "explained": 0.837,
+    "doubles": false
+   },
+   {
+    "clip": "match111_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.956,
+    "resid_px": 1.43,
+    "explained": 0.787,
+    "doubles": false
+   },
+   {
+    "clip": "match112_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.8)"
+   },
+   {
+    "clip": "match113_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.961,
+    "resid_px": 1.41,
+    "explained": 0.972,
+    "doubles": true
+   },
+   {
+    "clip": "match114_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.923,
+    "resid_px": 1.32,
+    "explained": 0.968,
+    "doubles": false
+   },
+   {
+    "clip": "match115_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.999,
+    "resid_px": 1.33,
+    "explained": 0.682,
+    "doubles": false
+   },
+   {
+    "clip": "match116_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.965,
+    "resid_px": 1.36,
+    "explained": 0.785,
+    "doubles": false
+   },
+   {
+    "clip": "match117_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.94,
+    "resid_px": 1.47,
+    "explained": 0.967,
+    "doubles": false
+   },
+   {
+    "clip": "match118_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.24,
+    "explained": 0.945,
+    "doubles": false
+   },
+   {
+    "clip": "match119_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.927,
+    "resid_px": 1.27,
+    "explained": 0.924,
+    "doubles": false
+   },
+   {
+    "clip": "match12_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1,
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.56,
+    "explained": 0.919,
+    "doubles": false
+   },
+   {
+    "clip": "match120_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.53,
+    "explained": 0.793,
+    "doubles": false
+   },
+   {
+    "clip": "match121_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.956,
+    "resid_px": 1.4,
+    "explained": 0.82,
+    "doubles": false
+   },
+   {
+    "clip": "match122_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.998,
+    "resid_px": 1.37,
+    "explained": 0.935,
+    "doubles": false
+   },
+   {
+    "clip": "match123_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(None)"
+   },
+   {
+    "clip": "match124_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.957,
+    "resid_px": 1.22,
+    "explained": 0.919,
+    "doubles": false
+   },
+   {
+    "clip": "match125_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.967,
+    "resid_px": 1.32,
+    "explained": 0.892,
+    "doubles": true
+   },
+   {
+    "clip": "match126_000",
+    "sport": "badminton",
+    "drops": {
+     "far_from_line": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.995,
+    "resid_px": 1.41,
+    "explained": 0.953,
+    "doubles": false
+   },
+   {
+    "clip": "match127_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.976,
+    "resid_px": 1.4,
+    "explained": 0.872,
+    "doubles": true
+   },
+   {
+    "clip": "match128_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.85)"
+   },
+   {
+    "clip": "match129_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.34,
+    "explained": 0.905,
+    "doubles": true
+   },
+   {
+    "clip": "match13_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.86)"
+   },
+   {
+    "clip": "match130_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.5,
+    "explained": 0.88,
+    "doubles": true
+   },
+   {
+    "clip": "match131_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.48,
+    "explained": 0.875,
+    "doubles": false
+   },
+   {
+    "clip": "match132_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "court_fit_failed(0.88)"
+   },
+   {
+    "clip": "match133_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.2,
+    "explained": 0.92,
+    "doubles": true
+   },
+   {
+    "clip": "match134_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.57,
+    "explained": 0.911,
+    "doubles": true
+   },
+   {
+    "clip": "match135_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.955,
+    "resid_px": 1.35,
+    "explained": 0.923,
+    "doubles": true
+   },
+   {
+    "clip": "match136_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.49,
+    "explained": 0.955,
+    "doubles": false
+   },
+   {
+    "clip": "match137_000",
+    "sport": "badminton",
+    "drops": {
+     "near_player": 1
+    },
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 1.0,
+    "resid_px": 1.46,
+    "explained": 0.902,
+    "doubles": false
+   },
+   {
+    "clip": "match138_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.994,
+    "resid_px": 1.43,
+    "explained": 0.923,
+    "doubles": false
+   },
+   {
+    "clip": "match139_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.952,
+    "resid_px": 1.43,
+    "explained": 0.759,
+    "doubles": false
+   },
+   {
+    "clip": "match14_000",
+    "sport": "badminton",
+    "drops": {},
+    "status": "ok",
+    "windows": 1,
+    "fit_score": 0.997,
+    "resid_px": 1.49,
+    "explained": 0.908,
+    "doubles": false
+   }
+  ]
+ }
+}

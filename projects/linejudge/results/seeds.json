@@ -1,0 +1,358 @@
+{
+ "base": {
+  "eval": {
+   "frames": 300,
+   "reward": 0.004,
+   "balanced_accuracy": 0.5803,
+   "right_calls": 158,
+   "clear_frames": 225,
+   "wrong_calls": 94,
+   "reviews": 48,
+   "confusion": {
+    "IN": {
+     "IN": 104,
+     "OUT": 4,
+     "REVIEW": 12,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 42,
+     "OUT": 54,
+     "REVIEW": 9,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 31,
+     "OUT": 17,
+     "REVIEW": 27,
+     "INVALID": 0
+    }
+   }
+  },
+  "shift_eval": {
+   "frames": 300,
+   "reward": 0.1907,
+   "balanced_accuracy": 0.6038,
+   "right_calls": 156,
+   "clear_frames": 225,
+   "wrong_calls": 70,
+   "reviews": 74,
+   "confusion": {
+    "IN": {
+     "IN": 96,
+     "OUT": 5,
+     "REVIEW": 19,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 23,
+     "OUT": 60,
+     "REVIEW": 22,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 21,
+     "OUT": 21,
+     "REVIEW": 33,
+     "INVALID": 0
+    }
+   }
+  },
+  "real_holdout": {
+   "frames": 28,
+   "reward": 0.4,
+   "balanced_accuracy": 0.3556,
+   "right_calls": 1,
+   "clear_frames": 22,
+   "wrong_calls": 0,
+   "reviews": 27,
+   "confusion": {
+    "IN": {
+     "IN": 1,
+     "OUT": 0,
+     "REVIEW": 14,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 0,
+     "OUT": 0,
+     "REVIEW": 7,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 0,
+     "OUT": 0,
+     "REVIEW": 6,
+     "INVALID": 0
+    }
+   }
+  }
+ },
+ "seed 42": {
+  "eval": {
+   "frames": 300,
+   "reward": 0.954,
+   "balanced_accuracy": 0.9684,
+   "right_calls": 219,
+   "clear_frames": 225,
+   "wrong_calls": 3,
+   "reviews": 78,
+   "confusion": {
+    "IN": {
+     "IN": 118,
+     "OUT": 0,
+     "REVIEW": 2,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 0,
+     "OUT": 101,
+     "REVIEW": 4,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 2,
+     "OUT": 1,
+     "REVIEW": 72,
+     "INVALID": 0
+    }
+   }
+  },
+  "shift_eval": {
+   "frames": 300,
+   "reward": 0.884,
+   "balanced_accuracy": 0.9428,
+   "right_calls": 215,
+   "clear_frames": 225,
+   "wrong_calls": 10,
+   "reviews": 75,
+   "confusion": {
+    "IN": {
+     "IN": 117,
+     "OUT": 0,
+     "REVIEW": 3,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 4,
+     "OUT": 98,
+     "REVIEW": 3,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 4,
+     "OUT": 2,
+     "REVIEW": 69,
+     "INVALID": 0
+    }
+   }
+  },
+  "real_holdout": {
+   "frames": 28,
+   "reward": 0.5643,
+   "balanced_accuracy": 0.7016,
+   "right_calls": 17,
+   "clear_frames": 22,
+   "wrong_calls": 3,
+   "reviews": 8,
+   "confusion": {
+    "IN": {
+     "IN": 13,
+     "OUT": 0,
+     "REVIEW": 2,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 1,
+     "OUT": 4,
+     "REVIEW": 2,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 2,
+     "OUT": 0,
+     "REVIEW": 4,
+     "INVALID": 0
+    }
+   }
+  }
+ },
+ "seed 43": {
+  "eval": {
+   "frames": 300,
+   "reward": 0.904,
+   "balanced_accuracy": 0.9466,
+   "right_calls": 219,
+   "clear_frames": 225,
+   "wrong_calls": 8,
+   "reviews": 73,
+   "confusion": {
+    "IN": {
+     "IN": 117,
+     "OUT": 0,
+     "REVIEW": 3,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 0,
+     "OUT": 102,
+     "REVIEW": 3,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 5,
+     "OUT": 3,
+     "REVIEW": 67,
+     "INVALID": 0
+    }
+   }
+  },
+  "shift_eval": {
+   "frames": 300,
+   "reward": 0.8073,
+   "balanced_accuracy": 0.8962,
+   "right_calls": 202,
+   "clear_frames": 225,
+   "wrong_calls": 15,
+   "reviews": 83,
+   "confusion": {
+    "IN": {
+     "IN": 108,
+     "OUT": 0,
+     "REVIEW": 12,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 7,
+     "OUT": 94,
+     "REVIEW": 4,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 0,
+     "OUT": 8,
+     "REVIEW": 67,
+     "INVALID": 0
+    }
+   }
+  },
+  "real_holdout": {
+   "frames": 28,
+   "reward": 0.3714,
+   "balanced_accuracy": 0.6635,
+   "right_calls": 13,
+   "clear_frames": 22,
+   "wrong_calls": 4,
+   "reviews": 11,
+   "confusion": {
+    "IN": {
+     "IN": 7,
+     "OUT": 1,
+     "REVIEW": 7,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 1,
+     "OUT": 6,
+     "REVIEW": 0,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 1,
+     "OUT": 1,
+     "REVIEW": 4,
+     "INVALID": 0
+    }
+   }
+  }
+ },
+ "seed 44": {
+  "eval": {
+   "frames": 300,
+   "reward": 0.9207,
+   "balanced_accuracy": 0.946,
+   "right_calls": 214,
+   "clear_frames": 225,
+   "wrong_calls": 5,
+   "reviews": 81,
+   "confusion": {
+    "IN": {
+     "IN": 112,
+     "OUT": 0,
+     "REVIEW": 8,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 0,
+     "OUT": 102,
+     "REVIEW": 3,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 4,
+     "OUT": 1,
+     "REVIEW": 70,
+     "INVALID": 0
+    }
+   }
+  },
+  "shift_eval": {
+   "frames": 300,
+   "reward": 0.8633,
+   "balanced_accuracy": 0.9221,
+   "right_calls": 215,
+   "clear_frames": 225,
+   "wrong_calls": 11,
+   "reviews": 74,
+   "confusion": {
+    "IN": {
+     "IN": 113,
+     "OUT": 0,
+     "REVIEW": 7,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 0,
+     "OUT": 102,
+     "REVIEW": 3,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 4,
+     "OUT": 7,
+     "REVIEW": 64,
+     "INVALID": 0
+    }
+   }
+  },
+  "real_holdout": {
+   "frames": 28,
+   "reward": 0.05,
+   "balanced_accuracy": 0.5048,
+   "right_calls": 12,
+   "clear_frames": 22,
+   "wrong_calls": 7,
+   "reviews": 9,
+   "confusion": {
+    "IN": {
+     "IN": 7,
+     "OUT": 1,
+     "REVIEW": 7,
+     "INVALID": 0
+    },
+    "OUT": {
+     "IN": 2,
+     "OUT": 5,
+     "REVIEW": 0,
+     "INVALID": 0
+    },
+    "REVIEW": {
+     "IN": 3,
+     "OUT": 1,
+     "REVIEW": 2,
+     "INVALID": 0
+    }
+   }
+  }
+ }
+}

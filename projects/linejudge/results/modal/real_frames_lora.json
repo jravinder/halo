@@ -1,0 +1,309 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": "/mnt/halo/checkpoints/sft-muse-glimmer-30b-linejudge-lora/checkpoint-188",
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.7,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 75.726,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 10,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.7,
+          "clear_count": 9,
+          "clear_accuracy": 1.0,
+          "clear_wrong_rate": 0.0,
+          "clear_review_rate": 0.0,
+          "review_count": 1,
+          "escalation_precision": 0.0,
+          "escalation_recall": 0.0,
+          "escalation_f1": 0.0,
+          "margin_mae_cm": 75.726
+        },
+        "per_sport": {
+          "tennis": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.7,
+            "clear_count": 9,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 1,
+            "escalation_precision": 0.0,
+            "escalation_recall": 0.0,
+            "escalation_f1": 0.0,
+            "margin_mae_cm": 75.726
+          }
+        },
+        "per_camera": {
+          "broadcast_real": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.7,
+            "clear_count": 9,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 1,
+            "escalation_precision": 0.0,
+            "escalation_recall": 0.0,
+            "escalation_f1": 0.0,
+            "margin_mae_cm": 75.726
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 9,
+            "OUT": 0,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 1,
+            "OUT": 0,
+            "REVIEW": 0,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}<|eot|>",
+            "gen_tokens": 49
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the in-bounds side marked by the interior court line.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 7.5, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "real_test_00000",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00001",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00002",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00003",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the in-bounds side marked by the interior court line.\"}"
+          },
+          {
+            "id": "real_test_00004",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00005",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00006",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00007",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 7.5, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00008",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          },
+          {
+            "id": "real_test_00009",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 10,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.7,
+            "clear_count": 9,
+            "clear_accuracy": 1.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0,
+            "review_count": 1,
+            "escalation_precision": 0.0,
+            "escalation_recall": 0.0,
+            "escalation_f1": 0.0,
+            "margin_mae_cm": 75.726
+          },
+          "per_sport": {
+            "tennis": {
+              "count": 10,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.7,
+              "clear_count": 9,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 1,
+              "escalation_precision": 0.0,
+              "escalation_recall": 0.0,
+              "escalation_f1": 0.0,
+              "margin_mae_cm": 75.726
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 10,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.7,
+              "clear_count": 9,
+              "clear_accuracy": 1.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.0,
+              "review_count": 1,
+              "escalation_precision": 0.0,
+              "escalation_recall": 0.0,
+              "escalation_f1": 0.0,
+              "margin_mae_cm": 75.726
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 9,
+              "OUT": 0,
+              "REVIEW": 0,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 0,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 1,
+              "OUT": 0,
+              "REVIEW": 0,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}<|eot|>",
+              "gen_tokens": 49
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the in-bounds side marked by the interior court line.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+            "{\"call\": \"IN\", \"margin_cm\": 7.5, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00000",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00001",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the in-bounds side marked by the interior court line.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 7.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 6.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00006",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00007",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 7.5, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00008",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique sideline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            },
+            {
+              "id": "real_test_00009",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 8.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

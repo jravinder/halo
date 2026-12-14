@@ -1,21 +1,45 @@
 # SFT LoRA — Muse Glimmer 30B on Line Judge synthetic court frames (1x B200/B300).
-# Freezes the vision tower and projector; adapts the 52-layer language model's 7 projections.
+# LoRA freezes the whole base (vision tower and projector included); adapts the 52-layer language model's 7 projections.
+#
+# Local regeneration (inside Halo container, writes outside the repo tree):
+#   python3 projects/linejudge/generate_dataset.py --out /tmp/linejudge_raw --train-n 3000 --eval-n 300 --shift-n 300 --workers 8
+#   python3 -c '
+#     import json
+#     from pathlib import Path
+#     from datasets import Dataset, DatasetDict, Sequence, Image as HFImage
+#     raw = Path("/tmp/linejudge_raw")
+#     def split(name):
+#       rows = []
+#       for line in (raw / f"{name}.jsonl").read_text(encoding="utf-8").splitlines():
+#         rec = json.loads(line)
+#         rows.append({
+#           "id": rec["id"],
+#           "messages": [{"role": m["role"], "content": [{"type": "text", "text": m["content"]}] if isinstance(m["content"], str) else m["content"]} for m in rec["messages"]],
+#           "images": [str(raw / p) for p in rec["images"]],
+#           "reasoning_effort": "low", "sport": rec["sport"], "camera": rec["camera"],
+#           "ground_truth": rec["ground_truth"], "margin_cm": rec["margin_cm"], "threshold_cm": rec["threshold_cm"],
+#         })
+#       return Dataset.from_list(rows).cast_column("images", Sequence(HFImage()))
+#     DatasetDict({"train": split("train"), "test": split("eval"), "shift_eval": split("shift_eval")}).save_to_disk("/tmp/linejudge_hf")
+#   '
 # Launch inside Halo container:
 #   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py \
 #     projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora.yaml
+# On Modal, projects/linejudge/modal_train.py overrides --dataset and --output_dir to /mnt/halo.
 
 # --- Model ---
 model_name_or_path: meta-models/Muse-Glimmer-30B
 model_revision: 1297fd7dfeac4598948a5d15886968435c81c2b7
 use_liger_kernel: false
-freeze_vision_tower: true
 
 # --- Dataset ---
-# Local HF DatasetDict produced by modal_train.py::prepare_dataset (or a public HF dataset ID).
+# Local HF DatasetDict built by the regeneration command above (or pass --dataset=<path-or-hf-id>).
 dataset:
-  - /mnt/halo/datasets/linejudge_hf
+  - /tmp/linejudge_hf
 conversation_field: messages
 images_field: images
+# Train and eval at the same level; eval.py passes reasoning_effort=low.
+reasoning_effort_field: reasoning_effort
 train_on_completions_only: true
 
 # --- LoRA ---
@@ -42,7 +66,7 @@ max_length: 2048
 packing: false
 
 # --- Output ---
-output_dir: /mnt/halo/checkpoints/sft-muse-glimmer-30b-linejudge-lora
+output_dir: /tmp/linejudge_checkpoints/sft-muse-glimmer-30b-linejudge-lora
 eval_strategy: steps
 eval_steps: 50
 save_strategy: steps

@@ -1,0 +1,354 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": "/mnt/halo/checkpoints/sft-muse-glimmer-30b-linejudge-lora/checkpoint-188",
+  "seeds": [
+    42
+  ],
+  "splits": {
+    "eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.8987,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.9644,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.8933,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.8933,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.8933,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 1.2434,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 300,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.8987,
+          "clear_count": 225,
+          "clear_accuracy": 0.9644,
+          "clear_wrong_rate": 0.0,
+          "clear_review_rate": 0.0356,
+          "review_count": 75,
+          "escalation_precision": 0.8933,
+          "escalation_recall": 0.8933,
+          "escalation_f1": 0.8933,
+          "margin_mae_cm": 1.2434
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 100,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.894,
+            "clear_count": 75,
+            "clear_accuracy": 0.9733,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0267,
+            "review_count": 25,
+            "escalation_precision": 0.9167,
+            "escalation_recall": 0.88,
+            "escalation_f1": 0.898,
+            "margin_mae_cm": 1.2296
+          },
+          "pickleball": {
+            "count": 100,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.908,
+            "clear_count": 75,
+            "clear_accuracy": 0.9467,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0533,
+            "review_count": 25,
+            "escalation_precision": 0.8519,
+            "escalation_recall": 0.92,
+            "escalation_f1": 0.8846,
+            "margin_mae_cm": 1.2063
+          },
+          "tennis": {
+            "count": 100,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.894,
+            "clear_count": 75,
+            "clear_accuracy": 0.9733,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0267,
+            "review_count": 25,
+            "escalation_precision": 0.9167,
+            "escalation_recall": 0.88,
+            "escalation_f1": 0.898,
+            "margin_mae_cm": 1.2944
+          }
+        },
+        "per_camera": {
+          "oblique_baseline": {
+            "count": 75,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.9093,
+            "clear_count": 55,
+            "clear_accuracy": 0.9818,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0182,
+            "review_count": 20,
+            "escalation_precision": 0.9474,
+            "escalation_recall": 0.9,
+            "escalation_f1": 0.9231,
+            "margin_mae_cm": 1.0563
+          },
+          "oblique_corner": {
+            "count": 75,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.9493,
+            "clear_count": 50,
+            "clear_accuracy": 0.98,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.02,
+            "review_count": 25,
+            "escalation_precision": 0.96,
+            "escalation_recall": 0.96,
+            "escalation_f1": 0.96,
+            "margin_mae_cm": 1.2323
+          },
+          "oblique_sideline": {
+            "count": 75,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.8587,
+            "clear_count": 50,
+            "clear_accuracy": 0.96,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.04,
+            "review_count": 25,
+            "escalation_precision": 0.9167,
+            "escalation_recall": 0.88,
+            "escalation_f1": 0.898,
+            "margin_mae_cm": 1.1841
+          },
+          "top_down": {
+            "count": 75,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.8773,
+            "clear_count": 70,
+            "clear_accuracy": 0.9429,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.0571,
+            "review_count": 5,
+            "escalation_precision": 0.4286,
+            "escalation_recall": 0.6,
+            "escalation_f1": 0.5,
+            "margin_mae_cm": 1.5009
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 115,
+            "OUT": 0,
+            "REVIEW": 5,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 102,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 5,
+            "OUT": 3,
+            "REVIEW": 67,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}<|eot|>",
+            "gen_tokens": 52
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -2.0, \"reason\": \"From this top down view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": -0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this top down angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique baseline view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique baseline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this top down view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -3.0, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}"
+        ]
+      }
+    },
+    "shift_eval": {
+      "summary": {
+        "num_seeds": 1,
+        "mean_reward": {
+          "mean": 0.7693,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.8844,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.7711,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 0.8533,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.8101,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 2.811,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 300,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.7693,
+          "clear_count": 225,
+          "clear_accuracy": 0.8844,
+          "clear_wrong_rate": 0.0311,
+          "clear_review_rate": 0.0844,
+          "review_count": 75,
+          "escalation_precision": 0.7711,
+          "escalation_recall": 0.8533,
+          "escalation_f1": 0.8101,
+          "margin_mae_cm": 2.811
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 100,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.906,
+            "clear_count": 75,
+            "clear_accuracy": 0.8933,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.1067,
+            "review_count": 25,
+            "escalation_precision": 0.75,
+            "escalation_recall": 0.96,
+            "escalation_f1": 0.8421,
+            "margin_mae_cm": 2.5551
+          },
+          "pickleball": {
+            "count": 100,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.668,
+            "clear_count": 75,
+            "clear_accuracy": 0.9067,
+            "clear_wrong_rate": 0.04,
+            "clear_review_rate": 0.0533,
+            "review_count": 25,
+            "escalation_precision": 0.8182,
+            "escalation_recall": 0.72,
+            "escalation_f1": 0.766,
+            "margin_mae_cm": 2.9842
+          },
+          "tennis": {
+            "count": 100,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.734,
+            "clear_count": 75,
+            "clear_accuracy": 0.8533,
+            "clear_wrong_rate": 0.0533,
+            "clear_review_rate": 0.0933,
+            "review_count": 25,
+            "escalation_precision": 0.7586,
+            "escalation_recall": 0.88,
+            "escalation_f1": 0.8148,
+            "margin_mae_cm": 2.8938
+          }
+        },
+        "per_camera": {
+          "oblique_low_wide": {
+            "count": 300,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.7693,
+            "clear_count": 225,
+            "clear_accuracy": 0.8844,
+            "clear_wrong_rate": 0.0311,
+            "clear_review_rate": 0.0844,
+            "review_count": 75,
+            "escalation_precision": 0.7711,
+            "escalation_recall": 0.8533,
+            "escalation_f1": 0.8101,
+            "margin_mae_cm": 2.811
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 104,
+            "OUT": 0,
+            "REVIEW": 16,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 7,
+            "OUT": 95,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 3,
+            "OUT": 8,
+            "REVIEW": 64,
+            "INVALID": 0
+          }
+        },
+        "seed": 42,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 3.5, \"reason\": \"From this top down view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}<|eot|>",
+            "gen_tokens": 52
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"IN\", \"margin_cm\": 3.0, \"reason\": \"From this oblique corner view, the ball contact patch clearly touches the boundary line on the in-bounds side marked by the interior court line.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -3.5, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The shuttlecock sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0.2, \"reason\": \"The ball sits right on the outer edge of the line from this oblique sideline angle, and the frame lacks the resolution to separate a line touch from a narrow miss.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 10.0, \"reason\": \"From this oblique corner view, the ball lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"IN\", \"margin_cm\": 9.0, \"reason\": \"From this oblique corner view, the shuttlecock lands clearly inside the playing court past the boundary line on the interior-line side.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -9.0, \"reason\": \"From this oblique corner view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}",
+          "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"From this oblique sideline view, a clear gap of apron surface separates the ball contact patch from the outer edge of the boundary line.\"}"
+        ]
+      }
+    }
+  }
+}

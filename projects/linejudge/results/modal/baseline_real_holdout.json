@@ -1,0 +1,1079 @@
+{
+  "backend": "hf",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": null,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "splits": {
+    "real_holdout": {
+      "summary": {
+        "num_seeds": 3,
+        "mean_reward": {
+          "mean": 0.4,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.3556,
+          "std": 0.0
+        },
+        "recall_IN": {
+          "mean": 0.0667,
+          "std": 0.0
+        },
+        "recall_OUT": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_REVIEW": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clear_accuracy": {
+          "mean": 0.0455,
+          "std": 0.0
+        },
+        "escalation_precision": {
+          "mean": 0.2222,
+          "std": 0.0
+        },
+        "escalation_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "escalation_f1": {
+          "mean": 0.3636,
+          "std": 0.0
+        },
+        "margin_mae_cm": {
+          "mean": 62.6871,
+          "std": 0.0
+        }
+      },
+      "last_seed_detail": {
+        "overall": {
+          "count": 28,
+          "valid_json_rate": 1.0,
+          "mean_reward": 0.4,
+          "balanced_accuracy": 0.3556,
+          "recall_IN": 0.0667,
+          "recall_OUT": 0.0,
+          "recall_REVIEW": 1.0,
+          "per_class_recall": {
+            "IN": 0.0667,
+            "OUT": 0.0,
+            "REVIEW": 1.0
+          },
+          "clear_count": 22,
+          "clear_accuracy": 0.0455,
+          "clear_wrong_rate": 0.0,
+          "clear_review_rate": 0.9545,
+          "review_count": 6,
+          "escalation_precision": 0.2222,
+          "escalation_recall": 1.0,
+          "escalation_f1": 0.3636,
+          "margin_mae_cm": 62.6871
+        },
+        "per_sport": {
+          "badminton": {
+            "count": 12,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.3333,
+            "balanced_accuracy": 0.3333,
+            "recall_IN": 0.0,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 0.0,
+              "OUT": 0.0,
+              "REVIEW": 1.0
+            },
+            "clear_count": 10,
+            "clear_accuracy": 0.0,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 1.0,
+            "review_count": 2,
+            "escalation_precision": 0.1667,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.2857,
+            "margin_mae_cm": 60.4817
+          },
+          "tennis": {
+            "count": 16,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.45,
+            "balanced_accuracy": 0.3636,
+            "recall_IN": 0.0909,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 0.0909,
+              "OUT": 0.0,
+              "REVIEW": 1.0
+            },
+            "clear_count": 12,
+            "clear_accuracy": 0.0833,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.9167,
+            "review_count": 4,
+            "escalation_precision": 0.2667,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.4211,
+            "margin_mae_cm": 64.3413
+          }
+        },
+        "per_camera": {
+          "broadcast_real": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.4,
+            "balanced_accuracy": 0.3556,
+            "recall_IN": 0.0667,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 0.0667,
+              "OUT": 0.0,
+              "REVIEW": 1.0
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.0455,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.9545,
+            "review_count": 6,
+            "escalation_precision": 0.2222,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.3636,
+            "margin_mae_cm": 62.6871
+          }
+        },
+        "confusion": {
+          "IN": {
+            "IN": 1,
+            "OUT": 0,
+            "REVIEW": 14,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 7,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 6,
+            "INVALID": 0
+          }
+        },
+        "seed": 44,
+        "debug": [
+          {
+            "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+            "exists": true
+          },
+          {
+            "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+            "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on court, near service line? Looks like ball is in the service box? Actually ball is on the blue court, maybe near service line? The ball is yellow, appears above the court surface? Wait ball is in air? The player is hitting? Ball is in the air over the service line? The boundary line is the service line? The ball is above the court, maybe landing? Hard to tell. The ball is in the air, not touching ground. So can't call in/out. Need REVIEW.\n\nThe ball is airborne, contact with ground not visible. So REVIEW.\n\nReturn JSON with call REVIEW, margin_cm maybe null? Need number. Probably 0? Might give 0. But margin_cm required number. Could give 0. Reason: ball is airborne, no ground contact visible.\n\nReturn {\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not touching the court surface so its in/out status cannot be determined from this frame.\"}\n\nLet's output.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}<|eot|>",
+            "gen_tokens": 307
+          }
+        ],
+        "sample_outputs": [
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}",
+          "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+        ],
+        "frame_outputs": [
+          {
+            "id": "real_test_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_test_00003",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+          },
+          {
+            "id": "real_test_00004",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+          },
+          {
+            "id": "real_test_00005",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+          },
+          {
+            "id": "real_train_00000",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+          },
+          {
+            "id": "real_train_00001",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}"
+          },
+          {
+            "id": "real_train_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}"
+          },
+          {
+            "id": "real_train_00006",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+          },
+          {
+            "id": "real_train_00007",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant and near the net with limited pixel resolution and perspective foreshortening, making the contact edge with the service line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_train_00008",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and distant to resolve against the line with confidence in this single frame.\"}"
+          },
+          {
+            "id": "real_train_00009",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame so the contact point with the boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_train_00010",
+            "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The yellow ball is clearly above the white baseline with a visible gap between the ball and the line, indicating it landed well inside the court.\"}"
+          },
+          {
+            "id": "real_train_00012",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/perspective make the exact relation to the baseline line unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_train_00013",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is very small in the frame and its position relative to the service line is not resolvable with sufficient pixel resolution to determine in/out contact.\"}"
+          },
+          {
+            "id": "real_train_00024",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame and the player is in motion, so the contact point with the court cannot be resolved.\"}"
+          },
+          {
+            "id": "real_train_00025",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame and the contact point cannot be resolved.\"}"
+          },
+          {
+            "id": "real_badminton_test_00000",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+          },
+          {
+            "id": "real_badminton_test_00001",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small and the contact point with the court lines is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_badminton_test_00002",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, low-resolution and its contact point with the court lines is not clearly resolvable in this single frame due to viewing angle and motion blur.\"}"
+          },
+          {
+            "id": "real_badminton_test_00003",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne over the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+          },
+          {
+            "id": "real_badminton_test_00004",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is still in the air above the court and has not yet made contact with the surface, so the landing point cannot be resolved from this single frame.\"}"
+          },
+          {
+            "id": "real_badminton_train_00000",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is near the net with limited perspective and resolution, making the exact contact point with the court boundary unresolvable from this single frame.\"}"
+          },
+          {
+            "id": "real_badminton_train_00003",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the sideline is obscured by perspective, motion and limited pixel resolution, making the contact edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_badminton_train_00004",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is captured mid-flight with motion blur and an oblique viewing angle that makes the contact point with the court surface and the boundary line edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_badminton_train_00005",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible or its contact with the court boundary cannot be resolved in this single frame due to viewing angle and resolution.\"}"
+          },
+          {
+            "id": "real_badminton_train_00007",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the net and court lines is ambiguous from this single, foreshortened frame with limited resolution, making the contact edge unresolvable.\"}"
+          },
+          {
+            "id": "real_badminton_train_00012",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court/net is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+          },
+          {
+            "id": "real_badminton_train_00015",
+            "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and not in contact with the surface, so in/out cannot be determined from this single frame.\"}"
+          }
+        ]
+      },
+      "seed_reports": [
+        {
+          "overall": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.4,
+            "balanced_accuracy": 0.3556,
+            "recall_IN": 0.0667,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 0.0667,
+              "OUT": 0.0,
+              "REVIEW": 1.0
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.0455,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.9545,
+            "review_count": 6,
+            "escalation_precision": 0.2222,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.3636,
+            "margin_mae_cm": 62.6871
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3333,
+              "balanced_accuracy": 0.3333,
+              "recall_IN": 0.0,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 10,
+              "clear_accuracy": 0.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 1.0,
+              "review_count": 2,
+              "escalation_precision": 0.1667,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.2857,
+              "margin_mae_cm": 60.4817
+            },
+            "tennis": {
+              "count": 16,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.45,
+              "balanced_accuracy": 0.3636,
+              "recall_IN": 0.0909,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0909,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 12,
+              "clear_accuracy": 0.0833,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.9167,
+              "review_count": 4,
+              "escalation_precision": 0.2667,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.4211,
+              "margin_mae_cm": 64.3413
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 28,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.4,
+              "balanced_accuracy": 0.3556,
+              "recall_IN": 0.0667,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0667,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 22,
+              "clear_accuracy": 0.0455,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.9545,
+              "review_count": 6,
+              "escalation_precision": 0.2222,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.3636,
+              "margin_mae_cm": 62.6871
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 1,
+              "OUT": 0,
+              "REVIEW": 14,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 7,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 6,
+              "INVALID": 0
+            }
+          },
+          "seed": 42,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on court, near service line? Looks like ball is in the service box? Actually ball is on the blue court, maybe near service line? The ball is yellow, appears above the court surface? Wait ball is in air? The player is hitting? Ball is in the air over the service line? The boundary line is the service line? The ball is above the court, maybe landing? Hard to tell. The ball is in the air, not touching ground. So can't call in/out. Need REVIEW.\n\nThe ball is airborne, contact with ground not visible. So REVIEW.\n\nReturn JSON with call REVIEW, margin_cm maybe null? Need number. Probably 0? Might give 0. But margin_cm required number. Could give 0. Reason: ball is airborne, no ground contact visible.\n\nReturn {\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not touching the court surface so its in/out status cannot be determined from this frame.\"}\n\nLet's output.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}<|eot|>",
+              "gen_tokens": 307
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+            },
+            {
+              "id": "real_train_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}"
+            },
+            {
+              "id": "real_train_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}"
+            },
+            {
+              "id": "real_train_00006",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+            },
+            {
+              "id": "real_train_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant and near the net with limited pixel resolution and perspective foreshortening, making the contact edge with the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00008",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and distant to resolve against the line with confidence in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00009",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame so the contact point with the boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_train_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The yellow ball is clearly above the white baseline with a visible gap between the ball and the line, indicating it landed well inside the court.\"}"
+            },
+            {
+              "id": "real_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/perspective make the exact relation to the baseline line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00013",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is very small in the frame and its position relative to the service line is not resolvable with sufficient pixel resolution to determine in/out contact.\"}"
+            },
+            {
+              "id": "real_train_00024",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame and the player is in motion, so the contact point with the court cannot be resolved.\"}"
+            },
+            {
+              "id": "real_train_00025",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame and the contact point cannot be resolved.\"}"
+            },
+            {
+              "id": "real_badminton_test_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_badminton_test_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small and the contact point with the court lines is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, low-resolution and its contact point with the court lines is not clearly resolvable in this single frame due to viewing angle and motion blur.\"}"
+            },
+            {
+              "id": "real_badminton_test_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne over the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_test_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is still in the air above the court and has not yet made contact with the surface, so the landing point cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is near the net with limited perspective and resolution, making the exact contact point with the court boundary unresolvable from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the sideline is obscured by perspective, motion and limited pixel resolution, making the contact edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is captured mid-flight with motion blur and an oblique viewing angle that makes the contact point with the court surface and the boundary line edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible or its contact with the court boundary cannot be resolved in this single frame due to viewing angle and resolution.\"}"
+            },
+            {
+              "id": "real_badminton_train_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the net and court lines is ambiguous from this single, foreshortened frame with limited resolution, making the contact edge unresolvable.\"}"
+            },
+            {
+              "id": "real_badminton_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court/net is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and not in contact with the surface, so in/out cannot be determined from this single frame.\"}"
+            }
+          ]
+        },
+        {
+          "overall": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.4,
+            "balanced_accuracy": 0.3556,
+            "recall_IN": 0.0667,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 0.0667,
+              "OUT": 0.0,
+              "REVIEW": 1.0
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.0455,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.9545,
+            "review_count": 6,
+            "escalation_precision": 0.2222,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.3636,
+            "margin_mae_cm": 62.6871
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3333,
+              "balanced_accuracy": 0.3333,
+              "recall_IN": 0.0,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 10,
+              "clear_accuracy": 0.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 1.0,
+              "review_count": 2,
+              "escalation_precision": 0.1667,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.2857,
+              "margin_mae_cm": 60.4817
+            },
+            "tennis": {
+              "count": 16,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.45,
+              "balanced_accuracy": 0.3636,
+              "recall_IN": 0.0909,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0909,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 12,
+              "clear_accuracy": 0.0833,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.9167,
+              "review_count": 4,
+              "escalation_precision": 0.2667,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.4211,
+              "margin_mae_cm": 64.3413
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 28,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.4,
+              "balanced_accuracy": 0.3556,
+              "recall_IN": 0.0667,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0667,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 22,
+              "clear_accuracy": 0.0455,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.9545,
+              "review_count": 6,
+              "escalation_precision": 0.2222,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.3636,
+              "margin_mae_cm": 62.6871
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 1,
+              "OUT": 0,
+              "REVIEW": 14,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 7,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 6,
+              "INVALID": 0
+            }
+          },
+          "seed": 43,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on court, near service line? Looks like ball is in the service box? Actually ball is on the blue court, maybe near service line? The ball is yellow, appears above the court surface? Wait ball is in air? The player is hitting? Ball is in the air over the service line? The boundary line is the service line? The ball is above the court, maybe landing? Hard to tell. The ball is in the air, not touching ground. So can't call in/out. Need REVIEW.\n\nThe ball is airborne, contact with ground not visible. So REVIEW.\n\nReturn JSON with call REVIEW, margin_cm maybe null? Need number. Probably 0? Might give 0. But margin_cm required number. Could give 0. Reason: ball is airborne, no ground contact visible.\n\nReturn {\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not touching the court surface so its in/out status cannot be determined from this frame.\"}\n\nLet's output.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}<|eot|>",
+              "gen_tokens": 307
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+            },
+            {
+              "id": "real_train_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}"
+            },
+            {
+              "id": "real_train_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}"
+            },
+            {
+              "id": "real_train_00006",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+            },
+            {
+              "id": "real_train_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant and near the net with limited pixel resolution and perspective foreshortening, making the contact edge with the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00008",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and distant to resolve against the line with confidence in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00009",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame so the contact point with the boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_train_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The yellow ball is clearly above the white baseline with a visible gap between the ball and the line, indicating it landed well inside the court.\"}"
+            },
+            {
+              "id": "real_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/perspective make the exact relation to the baseline line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00013",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is very small in the frame and its position relative to the service line is not resolvable with sufficient pixel resolution to determine in/out contact.\"}"
+            },
+            {
+              "id": "real_train_00024",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame and the player is in motion, so the contact point with the court cannot be resolved.\"}"
+            },
+            {
+              "id": "real_train_00025",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame and the contact point cannot be resolved.\"}"
+            },
+            {
+              "id": "real_badminton_test_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_badminton_test_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small and the contact point with the court lines is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, low-resolution and its contact point with the court lines is not clearly resolvable in this single frame due to viewing angle and motion blur.\"}"
+            },
+            {
+              "id": "real_badminton_test_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne over the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_test_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is still in the air above the court and has not yet made contact with the surface, so the landing point cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is near the net with limited perspective and resolution, making the exact contact point with the court boundary unresolvable from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the sideline is obscured by perspective, motion and limited pixel resolution, making the contact edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is captured mid-flight with motion blur and an oblique viewing angle that makes the contact point with the court surface and the boundary line edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible or its contact with the court boundary cannot be resolved in this single frame due to viewing angle and resolution.\"}"
+            },
+            {
+              "id": "real_badminton_train_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the net and court lines is ambiguous from this single, foreshortened frame with limited resolution, making the contact edge unresolvable.\"}"
+            },
+            {
+              "id": "real_badminton_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court/net is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and not in contact with the surface, so in/out cannot be determined from this single frame.\"}"
+            }
+          ]
+        },
+        {
+          "overall": {
+            "count": 28,
+            "valid_json_rate": 1.0,
+            "mean_reward": 0.4,
+            "balanced_accuracy": 0.3556,
+            "recall_IN": 0.0667,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 1.0,
+            "per_class_recall": {
+              "IN": 0.0667,
+              "OUT": 0.0,
+              "REVIEW": 1.0
+            },
+            "clear_count": 22,
+            "clear_accuracy": 0.0455,
+            "clear_wrong_rate": 0.0,
+            "clear_review_rate": 0.9545,
+            "review_count": 6,
+            "escalation_precision": 0.2222,
+            "escalation_recall": 1.0,
+            "escalation_f1": 0.3636,
+            "margin_mae_cm": 62.6871
+          },
+          "per_sport": {
+            "badminton": {
+              "count": 12,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.3333,
+              "balanced_accuracy": 0.3333,
+              "recall_IN": 0.0,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 10,
+              "clear_accuracy": 0.0,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 1.0,
+              "review_count": 2,
+              "escalation_precision": 0.1667,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.2857,
+              "margin_mae_cm": 60.4817
+            },
+            "tennis": {
+              "count": 16,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.45,
+              "balanced_accuracy": 0.3636,
+              "recall_IN": 0.0909,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0909,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 12,
+              "clear_accuracy": 0.0833,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.9167,
+              "review_count": 4,
+              "escalation_precision": 0.2667,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.4211,
+              "margin_mae_cm": 64.3413
+            }
+          },
+          "per_camera": {
+            "broadcast_real": {
+              "count": 28,
+              "valid_json_rate": 1.0,
+              "mean_reward": 0.4,
+              "balanced_accuracy": 0.3556,
+              "recall_IN": 0.0667,
+              "recall_OUT": 0.0,
+              "recall_REVIEW": 1.0,
+              "per_class_recall": {
+                "IN": 0.0667,
+                "OUT": 0.0,
+                "REVIEW": 1.0
+              },
+              "clear_count": 22,
+              "clear_accuracy": 0.0455,
+              "clear_wrong_rate": 0.0,
+              "clear_review_rate": 0.9545,
+              "review_count": 6,
+              "escalation_precision": 0.2222,
+              "escalation_recall": 1.0,
+              "escalation_f1": 0.3636,
+              "margin_mae_cm": 62.6871
+            }
+          },
+          "confusion": {
+            "IN": {
+              "IN": 1,
+              "OUT": 0,
+              "REVIEW": 14,
+              "INVALID": 0
+            },
+            "OUT": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 7,
+              "INVALID": 0
+            },
+            "REVIEW": {
+              "IN": 0,
+              "OUT": 0,
+              "REVIEW": 6,
+              "INVALID": 0
+            }
+          },
+          "seed": 44,
+          "debug": [
+            {
+              "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+              "exists": true
+            },
+            {
+              "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+              "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on court, near service line? Looks like ball is in the service box? Actually ball is on the blue court, maybe near service line? The ball is yellow, appears above the court surface? Wait ball is in air? The player is hitting? Ball is in the air over the service line? The boundary line is the service line? The ball is above the court, maybe landing? Hard to tell. The ball is in the air, not touching ground. So can't call in/out. Need REVIEW.\n\nThe ball is airborne, contact with ground not visible. So REVIEW.\n\nReturn JSON with call REVIEW, margin_cm maybe null? Need number. Probably 0? Might give 0. But margin_cm required number. Could give 0. Reason: ball is airborne, no ground contact visible.\n\nReturn {\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not touching the court surface so its in/out status cannot be determined from this frame.\"}\n\nLet's output.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}<|eot|>",
+              "gen_tokens": 307
+            }
+          ],
+          "sample_outputs": [
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}",
+            "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+          ],
+          "frame_outputs": [
+            {
+              "id": "real_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is airborne and not in contact with the court surface, so its in/out status cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_test_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s edge relative to the service line is not resolvable in this single low-resolution frame with perspective foreshortening.\"}"
+            },
+            {
+              "id": "real_test_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s position relative to the service line is not resolvable in this single frame due to distance, perspective and limited pixel resolution.\"}"
+            },
+            {
+              "id": "real_test_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the service line is not resolvable due to low pixel resolution, motion blur and perspective distortion in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point relative to the baseline is not resolvable in this single low-resolution frame with perspective distortion and motion blur.\"}"
+            },
+            {
+              "id": "real_train_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball\u2019s contact point with the service line cannot be resolved with confidence from this single low-resolution, perspective-distorted frame.\"}"
+            },
+            {
+              "id": "real_train_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the frame and the contact point cannot be resolved, so a line call cannot be made from this single image.\"}"
+            },
+            {
+              "id": "real_train_00006",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court surface is not resolvable in this single low-resolution frame with motion blur and viewing angle, making an accurate in/out determination impossible.\"}"
+            },
+            {
+              "id": "real_train_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is small, distant and near the net with limited pixel resolution and perspective foreshortening, making the contact edge with the service line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00008",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and distant to resolve against the line with confidence in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00009",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame so the contact point with the boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_train_00010",
+              "answer": "{\"call\": \"IN\", \"margin_cm\": 120, \"reason\": \"The yellow ball is clearly above the white baseline with a visible gap between the ball and the line, indicating it landed well inside the court.\"}"
+            },
+            {
+              "id": "real_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball's contact point with the court is too small and the viewing angle/perspective make the exact relation to the baseline line unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_train_00013",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is very small in the frame and its position relative to the service line is not resolvable with sufficient pixel resolution to determine in/out contact.\"}"
+            },
+            {
+              "id": "real_train_00024",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in the single frame and the player is in motion, so the contact point with the court cannot be resolved.\"}"
+            },
+            {
+              "id": "real_train_00025",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is not visible in this single frame and the contact point cannot be resolved.\"}"
+            },
+            {
+              "id": "real_badminton_test_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"No shuttlecock is visible in the frame so the contact point with the court boundary cannot be resolved.\"}"
+            },
+            {
+              "id": "real_badminton_test_00001",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small and the contact point with the court lines is obscured by resolution and perspective, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_test_00002",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is small, low-resolution and its contact point with the court lines is not clearly resolvable in this single frame due to viewing angle and motion blur.\"}"
+            },
+            {
+              "id": "real_badminton_test_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne over the net and not in contact with the court surface, so in/out cannot be determined from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_test_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is still in the air above the court and has not yet made contact with the surface, so the landing point cannot be resolved from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00000",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is near the net with limited perspective and resolution, making the exact contact point with the court boundary unresolvable from this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00003",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the sideline is obscured by perspective, motion and limited pixel resolution, making the contact edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00004",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is captured mid-flight with motion blur and an oblique viewing angle that makes the contact point with the court surface and the boundary line edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00005",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is not clearly visible or its contact with the court boundary cannot be resolved in this single frame due to viewing angle and resolution.\"}"
+            },
+            {
+              "id": "real_badminton_train_00007",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s position relative to the net and court lines is ambiguous from this single, foreshortened frame with limited resolution, making the contact edge unresolvable.\"}"
+            },
+            {
+              "id": "real_badminton_train_00012",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock\u2019s contact point with the court/net is obscured by motion blur and viewing angle, making the edge unresolvable in this single frame.\"}"
+            },
+            {
+              "id": "real_badminton_train_00015",
+              "answer": "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is airborne above the court and not in contact with the surface, so in/out cannot be determined from this single frame.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

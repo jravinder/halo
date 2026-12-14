@@ -1,0 +1,354 @@
+{
+ "backend": "hf",
+ "model": "meta-models/Muse-Glimmer-30B",
+ "adapter": null,
+ "seeds": [
+  42
+ ],
+ "splits": {
+  "eval": {
+   "summary": {
+    "num_seeds": 1,
+    "mean_reward": {
+     "mean": 0.004,
+     "std": 0.0
+    },
+    "valid_json_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clear_accuracy": {
+     "mean": 0.7022,
+     "std": 0.0
+    },
+    "escalation_precision": {
+     "mean": 0.5625,
+     "std": 0.0
+    },
+    "escalation_recall": {
+     "mean": 0.36,
+     "std": 0.0
+    },
+    "escalation_f1": {
+     "mean": 0.439,
+     "std": 0.0
+    },
+    "margin_mae_cm": {
+     "mean": 7.588,
+     "std": 0.0
+    }
+   },
+   "last_seed_detail": {
+    "overall": {
+     "count": 300,
+     "valid_json_rate": 1.0,
+     "mean_reward": 0.004,
+     "clear_count": 225,
+     "clear_accuracy": 0.7022,
+     "clear_wrong_rate": 0.2044,
+     "clear_review_rate": 0.0933,
+     "review_count": 75,
+     "escalation_precision": 0.5625,
+     "escalation_recall": 0.36,
+     "escalation_f1": 0.439,
+     "margin_mae_cm": 7.588
+    },
+    "per_sport": {
+     "badminton": {
+      "count": 100,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.156,
+      "clear_count": 75,
+      "clear_accuracy": 0.7333,
+      "clear_wrong_rate": 0.16,
+      "clear_review_rate": 0.1067,
+      "review_count": 25,
+      "escalation_precision": 0.5789,
+      "escalation_recall": 0.44,
+      "escalation_f1": 0.5,
+      "margin_mae_cm": 7.7056
+     },
+     "pickleball": {
+      "count": 100,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.09,
+      "clear_count": 75,
+      "clear_accuracy": 0.72,
+      "clear_wrong_rate": 0.2133,
+      "clear_review_rate": 0.0667,
+      "review_count": 25,
+      "escalation_precision": 0.7059,
+      "escalation_recall": 0.48,
+      "escalation_f1": 0.5714,
+      "margin_mae_cm": 6.7851
+     },
+     "tennis": {
+      "count": 100,
+      "valid_json_rate": 1.0,
+      "mean_reward": -0.234,
+      "clear_count": 75,
+      "clear_accuracy": 0.6533,
+      "clear_wrong_rate": 0.24,
+      "clear_review_rate": 0.1067,
+      "review_count": 25,
+      "escalation_precision": 0.3333,
+      "escalation_recall": 0.16,
+      "escalation_f1": 0.2162,
+      "margin_mae_cm": 8.2733
+     }
+    },
+    "per_camera": {
+     "oblique_baseline": {
+      "count": 75,
+      "valid_json_rate": 1.0,
+      "mean_reward": -0.1627,
+      "clear_count": 55,
+      "clear_accuracy": 0.7091,
+      "clear_wrong_rate": 0.2182,
+      "clear_review_rate": 0.0727,
+      "review_count": 20,
+      "escalation_precision": 0.5,
+      "escalation_recall": 0.2,
+      "escalation_f1": 0.2857,
+      "margin_mae_cm": 8.1998
+     },
+     "oblique_corner": {
+      "count": 75,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.048,
+      "clear_count": 50,
+      "clear_accuracy": 0.74,
+      "clear_wrong_rate": 0.2,
+      "clear_review_rate": 0.06,
+      "review_count": 25,
+      "escalation_precision": 0.8,
+      "escalation_recall": 0.48,
+      "escalation_f1": 0.6,
+      "margin_mae_cm": 5.9534
+     },
+     "oblique_sideline": {
+      "count": 75,
+      "valid_json_rate": 1.0,
+      "mean_reward": -0.1333,
+      "clear_count": 50,
+      "clear_accuracy": 0.68,
+      "clear_wrong_rate": 0.22,
+      "clear_review_rate": 0.1,
+      "review_count": 25,
+      "escalation_precision": 0.6429,
+      "escalation_recall": 0.36,
+      "escalation_f1": 0.4615,
+      "margin_mae_cm": 5.717
+     },
+     "top_down": {
+      "count": 75,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.264,
+      "clear_count": 70,
+      "clear_accuracy": 0.6857,
+      "clear_wrong_rate": 0.1857,
+      "clear_review_rate": 0.1286,
+      "review_count": 5,
+      "escalation_precision": 0.1818,
+      "escalation_recall": 0.4,
+      "escalation_f1": 0.25,
+      "margin_mae_cm": 10.4819
+     }
+    },
+    "confusion": {
+     "IN": {
+      "IN": 104,
+      "OUT": 4,
+      "REVIEW": 12,
+      "INVALID": 0
+     },
+     "OUT": {
+      "IN": 42,
+      "OUT": 54,
+      "REVIEW": 9,
+      "INVALID": 0
+     },
+     "REVIEW": {
+      "IN": 31,
+      "OUT": 17,
+      "REVIEW": 27,
+      "INVALID": 0
+     }
+    },
+    "seed": 42,
+    "debug": [
+     {
+      "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+      "exists": true
+     },
+     {
+      "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+      "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on white line? The ball is sitting on the line? Appears ball is on the line, maybe slightly over? The line is white, ball is yellow. Ball appears to be mostly on the green side? The line is diagonal. Ball is straddling? Looks like ball is on the line, maybe touching. The perpendicular interior court line extends only into the IN-bounds side. Need determine which side is in. The line is a boundary. The ball is on the line, maybe slightly over the line towards the lower part? Hard to tell. The ball is mostly above the line? The line is white, ball is sitting on it. Might be IN because touching line. Margin maybe ~0 cm. Could be REVIEW due to resolution.\n\nProbably call IN, margin ~0 cm. Reason: ball appears to be touching the line.\n\nReturn JSON.\n\n<|eom|><|start|>assistant to=user<|message|>{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}<|eot|>",
+      "gen_tokens": 277
+     }
+    ],
+    "sample_outputs": [
+     "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary line with its lower edge appearing to contact the line, so it is in by the touching-the-line rule.\"}",
+     "{\"call\": \"OUT\", \"margin_cm\": -2.5, \"reason\": \"The pickleball is resting on the gray out-of-bounds surface with its bottom edge just above the white boundary line, placing it clearly outside the blue in-bounds court.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The shuttlecock is sitting on or essentially touching the yellow boundary line, and a line touch is in.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 1.5, \"reason\": \"The tennis ball is on the blue court side and appears to be in contact with or just inside the white boundary line, so it is in.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 35, \"reason\": \"The ball rests well on the dark gray court surface away from the white boundary line with a clear gap between the ball and the line.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock\u2019s skirt is clearly to the right of the yellow center/service line on the in-bounds side with a small but visible interior clearance.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 0.5, \"reason\": \"The ball is essentially sitting on the white boundary line with its lowest point touching or just over the line, which counts as in.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball appears to be sitting on or essentially touching the white boundary line, which is considered in bounds.\"}"
+    ]
+   }
+  },
+  "shift_eval": {
+   "summary": {
+    "num_seeds": 1,
+    "mean_reward": {
+     "mean": 0.1907,
+     "std": 0.0
+    },
+    "valid_json_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clear_accuracy": {
+     "mean": 0.6933,
+     "std": 0.0
+    },
+    "escalation_precision": {
+     "mean": 0.4459,
+     "std": 0.0
+    },
+    "escalation_recall": {
+     "mean": 0.44,
+     "std": 0.0
+    },
+    "escalation_f1": {
+     "mean": 0.443,
+     "std": 0.0
+    },
+    "margin_mae_cm": {
+     "mean": 6.1197,
+     "std": 0.0
+    }
+   },
+   "last_seed_detail": {
+    "overall": {
+     "count": 300,
+     "valid_json_rate": 1.0,
+     "mean_reward": 0.1907,
+     "clear_count": 225,
+     "clear_accuracy": 0.6933,
+     "clear_wrong_rate": 0.1244,
+     "clear_review_rate": 0.1822,
+     "review_count": 75,
+     "escalation_precision": 0.4459,
+     "escalation_recall": 0.44,
+     "escalation_f1": 0.443,
+     "margin_mae_cm": 6.1197
+    },
+    "per_sport": {
+     "badminton": {
+      "count": 100,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.3,
+      "clear_count": 75,
+      "clear_accuracy": 0.6267,
+      "clear_wrong_rate": 0.1067,
+      "clear_review_rate": 0.2667,
+      "review_count": 25,
+      "escalation_precision": 0.4286,
+      "escalation_recall": 0.6,
+      "escalation_f1": 0.5,
+      "margin_mae_cm": 5.2016
+     },
+     "pickleball": {
+      "count": 100,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.224,
+      "clear_count": 75,
+      "clear_accuracy": 0.8,
+      "clear_wrong_rate": 0.1067,
+      "clear_review_rate": 0.0933,
+      "review_count": 25,
+      "escalation_precision": 0.5625,
+      "escalation_recall": 0.36,
+      "escalation_f1": 0.439,
+      "margin_mae_cm": 6.226
+     },
+     "tennis": {
+      "count": 100,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.048,
+      "clear_count": 75,
+      "clear_accuracy": 0.6533,
+      "clear_wrong_rate": 0.16,
+      "clear_review_rate": 0.1867,
+      "review_count": 25,
+      "escalation_precision": 0.3913,
+      "escalation_recall": 0.36,
+      "escalation_f1": 0.375,
+      "margin_mae_cm": 6.9314
+     }
+    },
+    "per_camera": {
+     "oblique_low_wide": {
+      "count": 300,
+      "valid_json_rate": 1.0,
+      "mean_reward": 0.1907,
+      "clear_count": 225,
+      "clear_accuracy": 0.6933,
+      "clear_wrong_rate": 0.1244,
+      "clear_review_rate": 0.1822,
+      "review_count": 75,
+      "escalation_precision": 0.4459,
+      "escalation_recall": 0.44,
+      "escalation_f1": 0.443,
+      "margin_mae_cm": 6.1197
+     }
+    },
+    "confusion": {
+     "IN": {
+      "IN": 96,
+      "OUT": 5,
+      "REVIEW": 19,
+      "INVALID": 0
+     },
+     "OUT": {
+      "IN": 23,
+      "OUT": 60,
+      "REVIEW": 22,
+      "INVALID": 0
+     },
+     "REVIEW": {
+      "IN": 21,
+      "OUT": 21,
+      "REVIEW": 33,
+      "INVALID": 0
+     }
+    },
+    "seed": 42,
+    "debug": [
+     {
+      "template_path": "/workspace/jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja",
+      "exists": true
+     },
+     {
+      "prompt": "<|begin_of_text|><|start|>system<|message|>You are a calibrated line judge for court sports (tennis, pickleball, badminton). A ball or shuttlecock touching any part of the boundary line is IN. The perpendicular interior court line extends only into the IN-bounds side. Respond ONLY with valid JSON: {\"call\": \"IN|OUT|REVIEW\", \"margin_cm\": <number>, \"reason\": \"<one sentence>\"}. Positive margin_cm means inside or touching the line; negative means outside. Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable.\n\nReasoning strength: low.\n\n# Valid recipients: \"self\", \"user\".<|eot|><|start|>user<|message|><|patch|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.<|eot|><|start|>assistant",
+      "raw": " to=self<|message|>Sport: tennis. Call whether the ball is IN, OUT, or REVIEW from this single frame, estimate signed margin_cm from the outer edge of the boundary line, and give a one-sentence reason in JSON.\n\nBall is on white line? The ball is on the line intersection? Looks like ball is on the white line, maybe slightly on the brown side? The line is boundary between teal and brown. Ball appears sitting on line, maybe touching line. The perpendicular interior court line extends only into the IN-bounds side. Need determine which side is in. The court is brown? Typically tennis court is... The line is white. Ball is on the line, maybe just on the brown side? The ball is mostly on brown? Actually ball is straddling line, appears mostly on teal? Wait ball is on the line, green ball on white line, with teal behind. The ball seems to be on the line, maybe slightly over the brown? Hard to tell. Might be REVIEW due to resolution.\n\nProbably call IN because touching line. Margin ~0 cm. Might be a few cm inside? Estimate margin_cm positive means inside or touching. If ball is on line, margin ~0 to +? Let's say margin_cm 0.5? Could be REVIEW due to pixel resolution.\n\nGiven instruction: Return REVIEW whenever motion blur, viewing angle, or pixel resolution makes the contact edge unresolvable. The ball is at intersection, perspective maybe ambiguous. I'd say REVIEW.\n\nOutput JSON: {\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball contacts the line at the intersection and the contact edge is not resolvable at this resolution and angle.\"}\n\nLet's output.<|eom|><|start|>assistant to=user<|message|>{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary at the line intersection and the contact edge is not resolvable from this single low-resolution perspective.\"}<|eot|>",
+      "gen_tokens": 404
+     }
+    ],
+    "sample_outputs": [
+     "{\"call\": \"REVIEW\", \"margin_cm\": 0, \"reason\": \"The ball is sitting on the white boundary at the line intersection and the contact edge is not resolvable from this single low-resolution perspective.\"}",
+     "{\"call\": \"OUT\", \"margin_cm\": -20, \"reason\": \"The ball is clearly on the green out-of-bounds area above the white boundary line with a visible gap between its lowest point and the line.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 1, \"reason\": \"The shuttlecock\u2019s base appears to be on or just inside the yellow boundary line on the blue court surface.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The ball appears to be in contact with the white boundary line, which counts as in, with no clear overhang beyond the line in this view.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 8, \"reason\": \"The ball rests on the blue court surface clearly on the in-bounds side of the white boundary line with a small positive clearance.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 4, \"reason\": \"The shuttlecock rests on the blue court surface clearly on the in-bounds side of the yellow boundary line with a small positive clearance.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 45, \"reason\": \"The ball is clearly on the green in-bounds side of the white boundary line with a visible gap between the ball and the line.\"}",
+     "{\"call\": \"IN\", \"margin_cm\": 0, \"reason\": \"The pickleball is sitting on the white boundary line with its lower edge in contact with the line, so it is touching the line and therefore in.\"}"
+    ]
+   }
+  }
+ }
+}

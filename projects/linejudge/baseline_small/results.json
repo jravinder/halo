@@ -1,0 +1,1176 @@
+{
+  "model": "torchvision mobilenet_v3_small, ImageNet1K_V1 init, 3-class head",
+  "train_data": "/mnt/halo/datasets/linejudge_raw/train_mix25.jsonl on Modal volume halo-linejudge-runs (exact LoRA rows, 3000 synth + 1000 real); 10% held out by image for early stopping",
+  "metric_code": "verifier.score_predictions (same as eval.py); margin_cm is a 0.0 placeholder so margin MAE is not meaningful",
+  "runs": [
+    {
+      "seed": 42,
+      "gpu": "NVIDIA L4",
+      "modal_gpu": "L4",
+      "input_px": 640,
+      "params": 1520931,
+      "train_rows": 3589,
+      "val_rows": 411,
+      "best_epoch": 5,
+      "epochs_run": 12,
+      "best_val_reward": 0.9825,
+      "ms_per_frame_batch1": {
+        "fp32": 6.272,
+        "fp16": 6.887
+      },
+      "train_sec": 219.9,
+      "wall_sec": 231.0
+    },
+    {
+      "seed": 43,
+      "gpu": "NVIDIA L4",
+      "modal_gpu": "L4",
+      "input_px": 640,
+      "params": 1520931,
+      "train_rows": 3590,
+      "val_rows": 410,
+      "best_epoch": 14,
+      "epochs_run": 21,
+      "best_val_reward": 0.9741,
+      "ms_per_frame_batch1": {
+        "fp32": 6.537,
+        "fp16": 6.515
+      },
+      "train_sec": 363.8,
+      "wall_sec": 374.9
+    },
+    {
+      "seed": 44,
+      "gpu": "NVIDIA L4",
+      "modal_gpu": "L4",
+      "input_px": 640,
+      "params": 1520931,
+      "train_rows": 3593,
+      "val_rows": 407,
+      "best_epoch": 20,
+      "epochs_run": 25,
+      "best_val_reward": 0.9902,
+      "ms_per_frame_batch1": {
+        "fp32": 6.278,
+        "fp16": 6.331
+      },
+      "train_sec": 399.0,
+      "wall_sec": 409.7
+    }
+  ],
+  "modal": {
+    "gpu": "L4",
+    "parallel_seeds": 3,
+    "gpu_seconds_total": 1015.6,
+    "client_wall_sec": 457.9,
+    "est_cost_usd": 0.23,
+    "price_assumption_usd_per_gpu_hr": 0.8
+  },
+  "small_mean": {
+    "eval": {
+      "reward": {
+        "mean": 0.9747,
+        "std": 0.0131,
+        "per_seed": [
+          0.9607,
+          0.9767,
+          0.9867
+        ]
+      },
+      "wrong_in_out_rate": {
+        "mean": 0.0022,
+        "std": 0.0019,
+        "per_seed": [
+          0.0033,
+          0.0033,
+          0.0
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.9674,
+        "std": 0.0143,
+        "per_seed": [
+          0.9511,
+          0.9733,
+          0.9778
+        ]
+      },
+      "review_recall": {
+        "mean": 0.9956,
+        "std": 0.0077,
+        "per_seed": [
+          0.9867,
+          1.0,
+          1.0
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.9769,
+        "std": 0.0115,
+        "per_seed": [
+          0.9638,
+          0.9821,
+          0.9849
+        ]
+      }
+    },
+    "shift_eval": {
+      "reward": {
+        "mean": 0.3094,
+        "std": 0.0833,
+        "per_seed": [
+          0.4047,
+          0.2727,
+          0.2507
+        ]
+      },
+      "wrong_in_out_rate": {
+        "mean": 0.2045,
+        "std": 0.043,
+        "per_seed": [
+          0.1567,
+          0.2167,
+          0.24
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.7007,
+        "std": 0.0552,
+        "per_seed": [
+          0.6711,
+          0.6667,
+          0.7644
+        ]
+      },
+      "review_recall": {
+        "mean": 0.6933,
+        "std": 0.0811,
+        "per_seed": [
+          0.7333,
+          0.7467,
+          0.6
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.6894,
+        "std": 0.0103,
+        "per_seed": [
+          0.6869,
+          0.6806,
+          0.7008
+        ]
+      }
+    },
+    "real_holdout": {
+      "reward": {
+        "mean": -0.1,
+        "std": 0.24,
+        "per_seed": [
+          0.1286,
+          -0.35,
+          -0.0786
+        ]
+      },
+      "wrong_in_out_rate": {
+        "mean": 0.3095,
+        "std": 0.0899,
+        "per_seed": [
+          0.2143,
+          0.3929,
+          0.3214
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.5758,
+        "std": 0.0946,
+        "per_seed": [
+          0.5455,
+          0.5,
+          0.6818
+        ]
+      },
+      "review_recall": {
+        "mean": 0.1111,
+        "std": 0.1924,
+        "per_seed": [
+          0.3333,
+          0.0,
+          0.0
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.3862,
+        "std": 0.1229,
+        "per_seed": [
+          0.454,
+          0.2444,
+          0.4603
+        ]
+      }
+    },
+    "real_holdout_badminton": {
+      "reward": {
+        "mean": -0.35,
+        "std": 0.4193,
+        "per_seed": [
+          -0.0833,
+          -0.8333,
+          -0.1333
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.3667,
+        "std": 0.2517,
+        "per_seed": [
+          0.4,
+          0.1,
+          0.6
+        ]
+      },
+      "review_recall": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.2315,
+        "std": 0.1398,
+        "per_seed": [
+          0.25,
+          0.0833,
+          0.3611
+        ]
+      }
+    },
+    "real_holdout_tennis": {
+      "reward": {
+        "mean": 0.0875,
+        "std": 0.175,
+        "per_seed": [
+          0.2875,
+          0.0125,
+          -0.0375
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.75,
+        "std": 0.0833,
+        "per_seed": [
+          0.6667,
+          0.8333,
+          0.75
+        ]
+      },
+      "review_recall": {
+        "mean": 0.1667,
+        "std": 0.2887,
+        "per_seed": [
+          0.5,
+          0.0,
+          0.0
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.3283,
+        "std": 0.0716,
+        "per_seed": [
+          0.4091,
+          0.303,
+          0.2727
+        ]
+      }
+    }
+  },
+  "lora_mean": {
+    "eval": {
+      "reward": {
+        "mean": 0.9262,
+        "std": 0.0255,
+        "per_seed": [
+          0.954,
+          0.904,
+          0.9207
+        ]
+      },
+      "wrong_in_out_rate": {
+        "mean": 0.0178,
+        "std": 0.0084,
+        "per_seed": [
+          0.01,
+          0.0267,
+          0.0167
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.9659,
+        "std": 0.0128,
+        "per_seed": [
+          0.9733,
+          0.9733,
+          0.9511
+        ]
+      },
+      "review_recall": {
+        "mean": 0.9289,
+        "std": 0.0336,
+        "per_seed": [
+          0.96,
+          0.8933,
+          0.9333
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.9537,
+        "std": 0.0128,
+        "per_seed": [
+          0.9684,
+          0.9466,
+          0.946
+        ]
+      }
+    },
+    "shift_eval": {
+      "reward": {
+        "mean": 0.8515,
+        "std": 0.0397,
+        "per_seed": [
+          0.884,
+          0.8073,
+          0.8633
+        ]
+      },
+      "wrong_in_out_rate": {
+        "mean": 0.04,
+        "std": 0.0088,
+        "per_seed": [
+          0.0333,
+          0.05,
+          0.0367
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.9363,
+        "std": 0.0334,
+        "per_seed": [
+          0.9556,
+          0.8978,
+          0.9556
+        ]
+      },
+      "review_recall": {
+        "mean": 0.8889,
+        "std": 0.0336,
+        "per_seed": [
+          0.92,
+          0.8933,
+          0.8533
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.9204,
+        "std": 0.0233,
+        "per_seed": [
+          0.9428,
+          0.8962,
+          0.9221
+        ]
+      }
+    },
+    "real_holdout": {
+      "reward": {
+        "mean": 0.3286,
+        "std": 0.2598,
+        "per_seed": [
+          0.5643,
+          0.3714,
+          0.05
+        ]
+      },
+      "wrong_in_out_rate": {
+        "mean": 0.1667,
+        "std": 0.0744,
+        "per_seed": [
+          0.1071,
+          0.1429,
+          0.25
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.6364,
+        "std": 0.1202,
+        "per_seed": [
+          0.7727,
+          0.5909,
+          0.5455
+        ]
+      },
+      "review_recall": {
+        "mean": 0.5556,
+        "std": 0.1925,
+        "per_seed": [
+          0.6667,
+          0.6667,
+          0.3333
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.6233,
+        "std": 0.1044,
+        "per_seed": [
+          0.7016,
+          0.6635,
+          0.5048
+        ]
+      }
+    },
+    "real_holdout_badminton": {
+      "reward": {
+        "mean": 0.3222,
+        "std": 0.5337,
+        "per_seed": [
+          0.8667,
+          0.3,
+          -0.2
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.6333,
+        "std": 0.1528,
+        "per_seed": [
+          0.8,
+          0.6,
+          0.5
+        ]
+      },
+      "review_recall": {
+        "mean": 0.5,
+        "std": 0.5,
+        "per_seed": [
+          1.0,
+          0.5,
+          0.0
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.5556,
+        "std": 0.3093,
+        "per_seed": [
+          0.8889,
+          0.5,
+          0.2778
+        ]
+      }
+    },
+    "real_holdout_tennis": {
+      "reward": {
+        "mean": 0.3333,
+        "std": 0.0938,
+        "per_seed": [
+          0.3375,
+          0.425,
+          0.2375
+        ]
+      },
+      "clear_accuracy": {
+        "mean": 0.6389,
+        "std": 0.0962,
+        "per_seed": [
+          0.75,
+          0.5833,
+          0.5833
+        ]
+      },
+      "review_recall": {
+        "mean": 0.5833,
+        "std": 0.1443,
+        "per_seed": [
+          0.5,
+          0.75,
+          0.5
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.4268,
+        "std": 0.0431,
+        "per_seed": [
+          0.4394,
+          0.4621,
+          0.3788
+        ]
+      }
+    }
+  },
+  "base": {
+    "eval": {
+      "reward": 0.004,
+      "wrong_in_out_rate": 0.3133,
+      "clear_accuracy": 0.7022,
+      "review_recall": 0.36,
+      "balanced_accuracy": 0.5803,
+      "confusion": {
+        "IN": {
+          "IN": 104,
+          "OUT": 4,
+          "REVIEW": 12,
+          "INVALID": 0
+        },
+        "OUT": {
+          "IN": 42,
+          "OUT": 54,
+          "REVIEW": 9,
+          "INVALID": 0
+        },
+        "REVIEW": {
+          "IN": 31,
+          "OUT": 17,
+          "REVIEW": 27,
+          "INVALID": 0
+        }
+      }
+    },
+    "shift_eval": {
+      "reward": 0.1907,
+      "wrong_in_out_rate": 0.2333,
+      "clear_accuracy": 0.6933,
+      "review_recall": 0.44,
+      "balanced_accuracy": 0.6038,
+      "confusion": {
+        "IN": {
+          "IN": 96,
+          "OUT": 5,
+          "REVIEW": 19,
+          "INVALID": 0
+        },
+        "OUT": {
+          "IN": 23,
+          "OUT": 60,
+          "REVIEW": 22,
+          "INVALID": 0
+        },
+        "REVIEW": {
+          "IN": 21,
+          "OUT": 21,
+          "REVIEW": 33,
+          "INVALID": 0
+        }
+      }
+    },
+    "real_holdout": {
+      "reward": 0.4,
+      "wrong_in_out_rate": 0.0,
+      "clear_accuracy": 0.0455,
+      "review_recall": 1.0,
+      "balanced_accuracy": 0.3556,
+      "confusion": {
+        "IN": {
+          "IN": 1,
+          "OUT": 0,
+          "REVIEW": 14,
+          "INVALID": 0
+        },
+        "OUT": {
+          "IN": 0,
+          "OUT": 0,
+          "REVIEW": 7,
+          "INVALID": 0
+        },
+        "REVIEW": {
+          "IN": 0,
+          "OUT": 0,
+          "REVIEW": 6,
+          "INVALID": 0
+        }
+      }
+    },
+    "real_holdout_badminton": {
+      "reward": 0.3333,
+      "balanced_accuracy": 0.3333,
+      "clear_accuracy": 0.0,
+      "review_recall": 1.0
+    },
+    "real_holdout_tennis": {
+      "reward": 0.45,
+      "balanced_accuracy": 0.3636,
+      "clear_accuracy": 0.0833,
+      "review_recall": 1.0
+    }
+  },
+  "small_per_seed": {
+    "42": {
+      "eval": {
+        "reward": 0.9607,
+        "wrong_in_out_rate": 0.0033,
+        "clear_accuracy": 0.9511,
+        "review_recall": 0.9867,
+        "balanced_accuracy": 0.9638,
+        "confusion": {
+          "IN": {
+            "IN": 112,
+            "OUT": 0,
+            "REVIEW": 8,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 102,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 1,
+            "OUT": 0,
+            "REVIEW": 74,
+            "INVALID": 0
+          }
+        }
+      },
+      "shift_eval": {
+        "reward": 0.4047,
+        "wrong_in_out_rate": 0.1567,
+        "clear_accuracy": 0.6711,
+        "review_recall": 0.7333,
+        "balanced_accuracy": 0.6869,
+        "confusion": {
+          "IN": {
+            "IN": 93,
+            "OUT": 0,
+            "REVIEW": 27,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 27,
+            "OUT": 58,
+            "REVIEW": 20,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 20,
+            "OUT": 0,
+            "REVIEW": 55,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout": {
+        "reward": 0.1286,
+        "wrong_in_out_rate": 0.2143,
+        "clear_accuracy": 0.5455,
+        "review_recall": 0.3333,
+        "balanced_accuracy": 0.454,
+        "confusion": {
+          "IN": {
+            "IN": 9,
+            "OUT": 0,
+            "REVIEW": 6,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 2,
+            "OUT": 3,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 3,
+            "OUT": 1,
+            "REVIEW": 2,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout_badminton": {
+        "reward": -0.0833,
+        "balanced_accuracy": 0.25,
+        "clear_accuracy": 0.4,
+        "review_recall": 0.0
+      },
+      "real_holdout_tennis": {
+        "reward": 0.2875,
+        "balanced_accuracy": 0.4091,
+        "clear_accuracy": 0.6667,
+        "review_recall": 0.5
+      }
+    },
+    "43": {
+      "eval": {
+        "reward": 0.9767,
+        "wrong_in_out_rate": 0.0033,
+        "clear_accuracy": 0.9733,
+        "review_recall": 1.0,
+        "balanced_accuracy": 0.9821,
+        "confusion": {
+          "IN": {
+            "IN": 117,
+            "OUT": 0,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 1,
+            "OUT": 102,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 75,
+            "INVALID": 0
+          }
+        }
+      },
+      "shift_eval": {
+        "reward": 0.2727,
+        "wrong_in_out_rate": 0.2167,
+        "clear_accuracy": 0.6667,
+        "review_recall": 0.7467,
+        "balanced_accuracy": 0.6806,
+        "confusion": {
+          "IN": {
+            "IN": 112,
+            "OUT": 0,
+            "REVIEW": 8,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 46,
+            "OUT": 38,
+            "REVIEW": 21,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 19,
+            "OUT": 0,
+            "REVIEW": 56,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout": {
+        "reward": -0.35,
+        "wrong_in_out_rate": 0.3929,
+        "clear_accuracy": 0.5,
+        "review_recall": 0.0,
+        "balanced_accuracy": 0.2444,
+        "confusion": {
+          "IN": {
+            "IN": 11,
+            "OUT": 1,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 4,
+            "OUT": 0,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 5,
+            "OUT": 1,
+            "REVIEW": 0,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout_badminton": {
+        "reward": -0.8333,
+        "balanced_accuracy": 0.0833,
+        "clear_accuracy": 0.1,
+        "review_recall": 0.0
+      },
+      "real_holdout_tennis": {
+        "reward": 0.0125,
+        "balanced_accuracy": 0.303,
+        "clear_accuracy": 0.8333,
+        "review_recall": 0.0
+      }
+    },
+    "44": {
+      "eval": {
+        "reward": 0.9867,
+        "wrong_in_out_rate": 0.0,
+        "clear_accuracy": 0.9778,
+        "review_recall": 1.0,
+        "balanced_accuracy": 0.9849,
+        "confusion": {
+          "IN": {
+            "IN": 118,
+            "OUT": 0,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 102,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 0,
+            "OUT": 0,
+            "REVIEW": 75,
+            "INVALID": 0
+          }
+        }
+      },
+      "shift_eval": {
+        "reward": 0.2507,
+        "wrong_in_out_rate": 0.24,
+        "clear_accuracy": 0.7644,
+        "review_recall": 0.6,
+        "balanced_accuracy": 0.7008,
+        "confusion": {
+          "IN": {
+            "IN": 114,
+            "OUT": 0,
+            "REVIEW": 6,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 42,
+            "OUT": 58,
+            "REVIEW": 5,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 30,
+            "OUT": 0,
+            "REVIEW": 45,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout": {
+        "reward": -0.0786,
+        "wrong_in_out_rate": 0.3214,
+        "clear_accuracy": 0.6818,
+        "review_recall": 0.0,
+        "balanced_accuracy": 0.4603,
+        "confusion": {
+          "IN": {
+            "IN": 10,
+            "OUT": 2,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 1,
+            "OUT": 5,
+            "REVIEW": 1,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 4,
+            "OUT": 2,
+            "REVIEW": 0,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout_badminton": {
+        "reward": -0.1333,
+        "balanced_accuracy": 0.3611,
+        "clear_accuracy": 0.6,
+        "review_recall": 0.0
+      },
+      "real_holdout_tennis": {
+        "reward": -0.0375,
+        "balanced_accuracy": 0.2727,
+        "clear_accuracy": 0.75,
+        "review_recall": 0.0
+      }
+    }
+  },
+  "lora_per_seed": {
+    "42": {
+      "eval": {
+        "reward": 0.954,
+        "wrong_in_out_rate": 0.01,
+        "clear_accuracy": 0.9733,
+        "review_recall": 0.96,
+        "balanced_accuracy": 0.9684,
+        "confusion": {
+          "IN": {
+            "IN": 118,
+            "OUT": 0,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 101,
+            "REVIEW": 4,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 2,
+            "OUT": 1,
+            "REVIEW": 72,
+            "INVALID": 0
+          }
+        }
+      },
+      "shift_eval": {
+        "reward": 0.884,
+        "wrong_in_out_rate": 0.0333,
+        "clear_accuracy": 0.9556,
+        "review_recall": 0.92,
+        "balanced_accuracy": 0.9428,
+        "confusion": {
+          "IN": {
+            "IN": 117,
+            "OUT": 0,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 4,
+            "OUT": 98,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 4,
+            "OUT": 2,
+            "REVIEW": 69,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout": {
+        "reward": 0.5643,
+        "wrong_in_out_rate": 0.1071,
+        "clear_accuracy": 0.7727,
+        "review_recall": 0.6667,
+        "balanced_accuracy": 0.7016,
+        "confusion": {
+          "IN": {
+            "IN": 13,
+            "OUT": 0,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 1,
+            "OUT": 4,
+            "REVIEW": 2,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 2,
+            "OUT": 0,
+            "REVIEW": 4,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout_badminton": {
+        "reward": 0.8667,
+        "balanced_accuracy": 0.8889,
+        "clear_accuracy": 0.8,
+        "review_recall": 1.0
+      },
+      "real_holdout_tennis": {
+        "reward": 0.3375,
+        "balanced_accuracy": 0.4394,
+        "clear_accuracy": 0.75,
+        "review_recall": 0.5
+      }
+    },
+    "43": {
+      "eval": {
+        "reward": 0.904,
+        "wrong_in_out_rate": 0.0267,
+        "clear_accuracy": 0.9733,
+        "review_recall": 0.8933,
+        "balanced_accuracy": 0.9466,
+        "confusion": {
+          "IN": {
+            "IN": 117,
+            "OUT": 0,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 102,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 5,
+            "OUT": 3,
+            "REVIEW": 67,
+            "INVALID": 0
+          }
+        }
+      },
+      "shift_eval": {
+        "reward": 0.8073,
+        "wrong_in_out_rate": 0.05,
+        "clear_accuracy": 0.8978,
+        "review_recall": 0.8933,
+        "balanced_accuracy": 0.8962,
+        "confusion": {
+          "IN": {
+            "IN": 108,
+            "OUT": 0,
+            "REVIEW": 12,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 7,
+            "OUT": 94,
+            "REVIEW": 4,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 0,
+            "OUT": 8,
+            "REVIEW": 67,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout": {
+        "reward": 0.3714,
+        "wrong_in_out_rate": 0.1429,
+        "clear_accuracy": 0.5909,
+        "review_recall": 0.6667,
+        "balanced_accuracy": 0.6635,
+        "confusion": {
+          "IN": {
+            "IN": 7,
+            "OUT": 1,
+            "REVIEW": 7,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 1,
+            "OUT": 6,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 1,
+            "OUT": 1,
+            "REVIEW": 4,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout_badminton": {
+        "reward": 0.3,
+        "balanced_accuracy": 0.5,
+        "clear_accuracy": 0.6,
+        "review_recall": 0.5
+      },
+      "real_holdout_tennis": {
+        "reward": 0.425,
+        "balanced_accuracy": 0.4621,
+        "clear_accuracy": 0.5833,
+        "review_recall": 0.75
+      }
+    },
+    "44": {
+      "eval": {
+        "reward": 0.9207,
+        "wrong_in_out_rate": 0.0167,
+        "clear_accuracy": 0.9511,
+        "review_recall": 0.9333,
+        "balanced_accuracy": 0.946,
+        "confusion": {
+          "IN": {
+            "IN": 112,
+            "OUT": 0,
+            "REVIEW": 8,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 102,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 4,
+            "OUT": 1,
+            "REVIEW": 70,
+            "INVALID": 0
+          }
+        }
+      },
+      "shift_eval": {
+        "reward": 0.8633,
+        "wrong_in_out_rate": 0.0367,
+        "clear_accuracy": 0.9556,
+        "review_recall": 0.8533,
+        "balanced_accuracy": 0.9221,
+        "confusion": {
+          "IN": {
+            "IN": 113,
+            "OUT": 0,
+            "REVIEW": 7,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 0,
+            "OUT": 102,
+            "REVIEW": 3,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 4,
+            "OUT": 7,
+            "REVIEW": 64,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout": {
+        "reward": 0.05,
+        "wrong_in_out_rate": 0.25,
+        "clear_accuracy": 0.5455,
+        "review_recall": 0.3333,
+        "balanced_accuracy": 0.5048,
+        "confusion": {
+          "IN": {
+            "IN": 7,
+            "OUT": 1,
+            "REVIEW": 7,
+            "INVALID": 0
+          },
+          "OUT": {
+            "IN": 2,
+            "OUT": 5,
+            "REVIEW": 0,
+            "INVALID": 0
+          },
+          "REVIEW": {
+            "IN": 3,
+            "OUT": 1,
+            "REVIEW": 2,
+            "INVALID": 0
+          }
+        }
+      },
+      "real_holdout_badminton": {
+        "reward": -0.2,
+        "balanced_accuracy": 0.2778,
+        "clear_accuracy": 0.5,
+        "review_recall": 0.0
+      },
+      "real_holdout_tennis": {
+        "reward": 0.2375,
+        "balanced_accuracy": 0.3788,
+        "clear_accuracy": 0.5833,
+        "review_recall": 0.5
+      }
+    }
+  }
+}

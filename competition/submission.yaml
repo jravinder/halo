@@ -34,7 +34,7 @@ partner_tracks: ["modal"]
 title: "Line Judge: calibrated IN/OUT/REVIEW court line calling with Muse Glimmer 30B"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-trains meta-models/Muse-Glimmer-30B with Halo SFT LoRA (frozen vision tower) on 3,000 synthetic single-frame court bounces across tennis, pickleball, and badminton so the model calls IN or OUT when the frame resolves the contact edge and escalates to REVIEW when pixel scale or motion blur makes the call unresolvable. Evaluated deterministically with no LLM judge on held-out eval (300 frames) and distribution-shift eval (300 frames, unseen palettes and low oblique camera)."
+description: "Post-trains meta-models/Muse-Glimmer-30B with Halo SFT LoRA on 3,000 synthetic single-frame court bounces across tennis, pickleball, and badminton so the model calls IN or OUT when the frame resolves the contact edge and escalates to REVIEW when pixel scale or motion blur makes the call unresolvable. Evaluated deterministically with no LLM judge on held-out eval (300 frames) and distribution-shift eval (300 frames, unseen palettes and low oblique camera)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,17 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python3 projects/linejudge/eval.py --data projects/linejudge/data --split both --backend hf --model meta-models/Muse-Glimmer-30B --seeds 42,43,44"
-  config: "projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora.yaml"
+  # Timed check: loads the base model once, scores the first 5 frames of eval and of shift_eval, attaches the
+  # adapter, scores the same 10 frames again. Reproduces the recorded subset rewards (seed 42, greedy):
+  # base eval -0.20 / shift -0.36, adapter eval +1.00 / shift +0.40; all 20 calls matched on a B200, Dec 12
+  # (README, "Reproduce"). On base_commit (no projects/linejudge) it prints why and exits 0. Replace ADAPTER_REPO
+  # with the public adapter ID. The 600-frame result below comes from finetune.eval_command.
+  command: >-
+    bash -c 'set -eu; if [ ! -d projects/linejudge ]; then echo "linejudge: this checkout has no projects/linejudge (Halo base_commit); nothing to score. The base model is scored inside this command on the submission commit."; exit 0; fi; out="$(mktemp -d "${TMPDIR:-/tmp}/linejudge.XXXXXX")"; python3 projects/linejudge/scripts/rerun_check.py --adapter ADAPTER_REPO --n 5 --out-dir "$out"'
+  config: "projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora-mix25.yaml"
   gpus: 1
   hardware: "B200"
-  minutes: null
+  minutes: 3        # measured 167 s on one Modal B200, Dec 12, weights cached (load 24 s); README, "Reproduce"
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,12 +76,12 @@ run:
 result:
   metric: "deterministic line-call verifier mean reward"
   unit: "reward (-2.0 to +1.0)"
-  baseline: null    # TODO: fill after base Muse-Glimmer-30B 3-seed GPU eval
-  value: null       # TODO: fill after SFT LoRA Muse-Glimmer-30B 3-seed GPU eval
-  repeats: null     # TODO: 3 after GPU eval completes
+  baseline: 0.0974  # base model, mean of eval (+0.004) and shift_eval (+0.1907), 600 frames
+  value: 0.8889     # 25% real-mix SFT LoRA, mean over training seeds 42/43/44 of eval (+0.9262) and shift_eval (+0.8515), 600 frames
+  repeats: 3        # three training seeds; greedy decoding makes eval repeats identical
   seed: 42
-  conditions: "1x B200, meta-models/Muse-Glimmer-30B rev 1297fd7dfeac4598948a5d15886968435c81c2b7, eval (300 frames) + shift_eval (300 frames), 3 seeds (42,43,44), deterministic JSON verifier"
-  points: []        # TODO: populate eval and shift_eval points after GPU runs
+  conditions: "1x B200, meta-models/Muse-Glimmer-30B rev 1297fd7dfeac4598948a5d15886968435c81c2b7, eval (300 frames) + shift_eval (300 frames), adapters trained with seeds 42, 43 and 44 (greedy decoding at eval), reasoning level low, max 1024 new tokens, deterministic JSON verifier"
+  points: []        # no reference row; per-split numbers are under extra
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -98,13 +104,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # TODO: public HuggingFace adapter repo URL after training
-  recipe: "projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora.yaml"
-  command: "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora.yaml --seed=42 --report_to=none"
-  dataset: ""           # TODO: public HuggingFace dataset repo URL after upload
+  checkpoint: "https://huggingface.co/jravinderr/linejudge-muse-glimmer-30b-lora"
+  recipe: "projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora-mix25.yaml"
+  command: "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora-mix25.yaml --seed=42 --report_to=none"
+  dataset: "https://huggingface.co/datasets/jravinderr/linejudge-court-frames"
   dataset_code: "projects/linejudge/generate_dataset.py"
   generated_with: []    # 100% deterministic geometric renderer (render.py); no LLM-generated data
-  eval_command: "python3 projects/linejudge/eval.py --data projects/linejudge/data --split both --backend hf --model meta-models/Muse-Glimmer-30B --seeds 42,43,44"
+  # LINEJUDGE_ADAPTER_REPO defaults to unset. Set it to the published Hugging Face owner/repo ID.
+  # publish_hf.sh defaults the repo name to linejudge-muse-glimmer-30b-lora under the chosen owner.
+  eval_command: >-
+    bash -c 'set -eu; : "${LINEJUDGE_ADAPTER_REPO:?Set the public Hugging Face adapter ID}"; data_dir="$(mktemp -d "${TMPDIR:-/tmp}/linejudge.XXXXXX")"; python3 projects/linejudge/generate_dataset.py --out "$data_dir" --train-n 0 --eval-n 300 --shift-n 300 --workers 8 && python3 projects/linejudge/eval.py --data "$data_dir" --split both --backend hf --seeds 42 --max-new-tokens 1024 --adapter "$LINEJUDGE_ADAPTER_REPO"'
   eval_data: "projects/linejudge/generate_dataset.py"
   post: ""              # TODO: X post URL for final submission
 
@@ -114,7 +123,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: 1x B200 container running Halo blackwell-1.3.0 (projects/linejudge/modal_train.py) for synthetic dataset packaging, baseline 3-seed eval, SFT LoRA training, and post-trained 3-seed eval."
+  used: "Modal, Dec 8–9 CT: CPU dataset preparation (~1 min 20 sec and ~1 min 45 sec, $0.03 combined). One NVIDIA B200 per Halo Blackwell 1.3.0 GPU run: parallel base eval splits (79 and 36 min, $15.10 combined), SFT LoRA (35 min elapsed, 188 steps, $4.58), LoRA eval (46 min, $5.81), and per-frame base / LoRA evals (10 and 8 min, $2.58 combined). Modal billing: $50.58 in Line Judge app charges including smoke tests, retries, and a canceled run, of which $49.85 was B200. Dec 10–11 CT, one B200 per run: real-mix SFT LoRA trainings (15%, 25%, 40% mixes plus two more 25% seeds) and their evals; Modal billing: $111.50 across 31 app runs including smoke tests and retries, of which $110.24 was B200 (about 14.7 B200-hours at $7.49/hour; longest runs about 2.1 to 2.4 GPU-hours each)."
   url: ""
   video: ""
 
@@ -132,7 +141,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -143,8 +152,12 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+builds_on:
+  - "Meta Muse Glimmer 30B, revision 1297fd7dfeac4598948a5d15886968435c81c2b7 (https://huggingface.co/meta-models/Muse-Glimmer-30B)"
+  - "White Circle Halo Muse Glimmer SFT LoRA example (examples/sft/muse_glimmer/muse-glimmer-30b-ultrachat-lora.yaml)"
+  - "Hugging Face PEFT LoRA implementation (https://github.com/huggingface/peft)"
+  - "RacketVision, Dong et al., AAAI 2026, arXiv:2511.17045, MIT on the dataset card (https://huggingface.co/datasets/linfeng302/RacketVision)"
+writeup: "https://huggingface.co/spaces/jravinderr/linejudge"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -153,10 +166,23 @@ artifacts: []       # paths with logs, traces or profiles
 agents:
   - {name: "Antigravity", model: "Gemini"}
   - {name: "Claude Code", model: "Claude"}
-notes: "All synthetic data is generated deterministically from known 3D court geometry with zero overlap across train/eval/shift_eval. GPU baseline and SFT LoRA runs are pending Modal credit confirmation."
-limitations: "Trained and evaluated on synthetic single-frame court bounces (tennis, pickleball, badminton). Does not cover multi-frame ball bounce trajectories, real broadcast camera lens distortion, or player-foot occlusion directly covering the contact patch."
+notes: "Synthetic data is generated deterministically from known 3D court geometry with zero overlap across train/eval/shift_eval. Training adds 1,000 real tennis and badminton rows (25%) (570 tennis, 430 badminton; 507 distinct RacketVision images) from 34 matches (20 tennis, 14 badminton), labeled from geometry; 28 real frames (16 tennis, 12 badminton) from 20 other matches are held out. On those 28 frames, balanced accuracy rises from 0.356 to 0.623 (3-seed mean) because the base model answers REVIEW on 27 of 28; real-frame reward varies by seed (+0.564/+0.371/+0.050 vs base +0.400) because Line Judge still makes 3 to 7 wrong calls. On a larger held-out set of 131 frames (41 bounces, 31 unseen matches), balanced accuracy rises from 0.32 to 0.69/0.65/0.62 per seed, each bounce-level 95% range above the base; counted on its 98 clear frames, the base calls 4 right and answers REVIEW on 122 of 131, the seeds call 75/59/61 right with 9/7/12 wrong; reward ranges overlap, so no real reward gain is claimed. A 1.5M-parameter MobileNetV3-small baseline on the same rows wins on synthetic eval but fails under shift (20% wrong calls vs 4%). An oracle scores +1.0."
+limitations: "Badminton frames fail a strict landing check, so real-frame landing claims are tennis only. Real-frame test sets are 28 and 131 frames (16 tennis, 12 badminton) with geometry-derived labels, not human line calls. Pickleball is synthetic only. Single frame: no multi-frame ball trajectories, and no handling of contact hidden by a player."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
   model: "meta-models/Muse-Glimmer-30B"
+  eval_baseline: "0.004"
+  eval_value: "0.9262"
+  shift_eval_baseline: "0.1907"
+  shift_eval_value: "0.8515"
+  eval_clear_accuracy: "0.7022 -> 0.9659"
+  eval_value_per_seed: "0.954 / 0.904 / 0.9207"
+  shift_eval_value_per_seed: "0.884 / 0.8073 / 0.8633"
+  real_holdout_balanced_accuracy: "0.3556 -> 0.6233 (0.7016 / 0.6635 / 0.5048)"
+  real_holdout_reward: "0.40 -> 0.3286 (0.5643 / 0.3714 / 0.05)"
+  real_holdout_v2_balanced_accuracy: "0.3226 -> 0.6939 / 0.6519 / 0.6174 (131 frames, 41 bounces)"
+  real_holdout_v2_reward: "0.3237 -> 0.4107 / 0.4153 / 0.2290"
+  small_baseline_shift_eval_reward: "0.309 (Line Judge 0.8515)"
+  eval_escalation_recall: "0.36 -> 0.9289"

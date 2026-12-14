@@ -131,6 +131,11 @@ def _aggregate_group(items: list[dict[str, Any]]) -> dict[str, Any]:
             "count": 0,
             "valid_json_rate": 0.0,
             "mean_reward": 0.0,
+            "balanced_accuracy": 0.0,
+            "recall_IN": 0.0,
+            "recall_OUT": 0.0,
+            "recall_REVIEW": 0.0,
+            "per_class_recall": {c: 0.0 for c in VALID_CALLS},
             "clear_count": 0,
             "clear_accuracy": 0.0,
             "clear_wrong_rate": 0.0,
@@ -164,10 +169,22 @@ def _aggregate_group(items: list[dict[str, Any]]) -> dict[str, Any]:
     margin_errs = [x["margin_abs_error_cm"] for x in items if x["margin_abs_error_cm"] is not None]
     margin_mae = (sum(margin_errs) / len(margin_errs)) if margin_errs else None
 
+    recalls: dict[str, float] = {}
+    for cls in VALID_CALLS:
+        gt_cls = sum(1 for x in items if x["ground_truth"] == cls)
+        tp_cls = sum(1 for x in items if x["ground_truth"] == cls and x["pred_call"] == cls)
+        recalls[cls] = (tp_cls / gt_cls) if gt_cls > 0 else 0.0
+    balanced_accuracy = sum(recalls[c] for c in VALID_CALLS) / float(len(VALID_CALLS))
+
     return {
         "count": n,
         "valid_json_rate": round(valid_n / n, 4),
         "mean_reward": round(mean_reward, 4),
+        "balanced_accuracy": round(balanced_accuracy, 4),
+        "recall_IN": round(recalls["IN"], 4),
+        "recall_OUT": round(recalls["OUT"], 4),
+        "recall_REVIEW": round(recalls["REVIEW"], 4),
+        "per_class_recall": {c: round(recalls[c], 4) for c in VALID_CALLS},
         "clear_count": clear_n,
         "clear_accuracy": round(clear_correct / clear_n, 4) if clear_n > 0 else 0.0,
         "clear_wrong_rate": round(clear_wrong / clear_n, 4) if clear_n > 0 else 0.0,

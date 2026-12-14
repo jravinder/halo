@@ -109,19 +109,22 @@ Each frame varies camera perspective, court color palette, line width, ball/cont
 
 ## 7. How to Reproduce
 
+### Regenerate the training dataset
+
+Run these from the checkout with Modal configured. Preparation runs on CPU, renders 3,000 training, 300 evaluation and 300 shift frames, and saves the image-backed Hugging Face DatasetDict to `/mnt/halo/datasets/linejudge_hf` on the `halo-linejudge-runs` volume. The saved splits are `train`, `test` (the normal evaluation split) and `shift_eval`. The training stage mounts the same volume and uses the path in the checked-in recipe. These commands leave the artifacts on the Modal volume.
+
 ```bash
-# 1. Generate train (3000), eval (300), and shift_eval (300) splits on CPU
-python3 projects/linejudge/generate_dataset.py --out projects/linejudge/data
-
-# 2. Verify tests and zero-overlap
-pytest projects/linejudge/tests
-
-# 3. Train on Modal 1x B200 (Halo blackwell-1.3.0)
 modal run projects/linejudge/modal_train.py --stage prepare
-modal run projects/linejudge/modal_train.py --stage baseline
-modal run projects/linejudge/modal_train.py --stage train
-modal run projects/linejudge/modal_train.py --stage eval
+modal run projects/linejudge/modal_train.py --stage train --seed 42
 ```
+
+### Run the timed check
+
+Use one B200 in the Halo Blackwell 1.3.0 image. The manifest’s `run.command` checks the base model on six fixed frames per held-out split, using greedy decoding at seed 42 and a 1,024-new-token cap. The 30-minute budget applies to this check. Four passes at the estimated six minutes each with cached weights leave about six minutes for the initial download. Verify the cold-cache total on a B200 before submission.
+
+### Reproduce the full evaluation
+
+The manifest’s `finetune.eval_command` regenerates 300 `eval` and 300 `shift_eval` frames and scores the LoRA adapter on all 600. Set `LINEJUDGE_ADAPTER_REPO` to the published Hugging Face adapter ID. The command uses seed 42, greedy decoding and a 1,024-new-token cap. To score the base model on the same frames, run the full command with the adapter check and flag removed. The full evaluation is outside the 30-minute timed check.
 
 ---
 

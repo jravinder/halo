@@ -1,0 +1,138 @@
+{
+  "seed": 42,
+  "holdout_frac": 0.4,
+  "holdout_matches": [
+    "badminton:match127",
+    "badminton:match131",
+    "badminton:match135",
+    "badminton:match137",
+    "badminton:match158",
+    "badminton:match207",
+    "badminton:match225",
+    "badminton:match237",
+    "badminton:match291",
+    "badminton:match314",
+    "badminton:match37",
+    "tennis:match15",
+    "tennis:match157",
+    "tennis:match182",
+    "tennis:match211",
+    "tennis:match237",
+    "tennis:match257",
+    "tennis:match294",
+    "tennis:match337",
+    "tennis:match67"
+  ],
+  "train_matches": [
+    "badminton:match211",
+    "badminton:match288",
+    "badminton:match293",
+    "badminton:match3",
+    "badminton:match300",
+    "badminton:match33",
+    "badminton:match330",
+    "badminton:match384",
+    "badminton:match40",
+    "badminton:match41",
+    "badminton:match417",
+    "badminton:match420",
+    "badminton:match444",
+    "badminton:match91",
+    "tennis:match102",
+    "tennis:match114",
+    "tennis:match123",
+    "tennis:match14",
+    "tennis:match147",
+    "tennis:match167",
+    "tennis:match220",
+    "tennis:match221",
+    "tennis:match222",
+    "tennis:match331",
+    "tennis:match352",
+    "tennis:match367",
+    "tennis:match376",
+    "tennis:match383",
+    "tennis:match397",
+    "tennis:match405",
+    "tennis:match416",
+    "tennis:match423",
+    "tennis:match53",
+    "tennis:match80"
+  ],
+  "holdout_sha256": [
+    "0184b50cf7e164e80faa47f1c1722431fc36a606fa53236407f77183a0db14e7",
+    "0eccc242eb9ae44e9ef8781b52ba6165f6486f51823c194a3bb2c8bca270fe49",
+    "210faba6f6a5458901e5f7de74559d439c6d25d9651657be685dfcc86617e063",
+    "28a1b864297c55ebb021fffe22fcb3f58e393751908d2eb6de7641fd4ae755d1",
+    "30cab4249a9514b347ef8b8ab6a653da33693d2ce2b6e67a3401c335a821d043",
+    "30e16a50682ec842e9381dab54411af0c3c6115d7d0dd8292ab66ddd54ee2d06",
+    "321f3d243c3953aa83c74f32d3f51031c00fa859eaee7c8a83275d72aad8336a",
+    "3e52773fadd7b1d22ca5627aff4a0dea41fc6defa818a67a9c870837e67611c4",
+    "4005e49c474a916d11afc1b8c897eab83a63de9ac88413b23ccbd599ad950692",
+    "4946a16defe81eea46cc8e178b69521ca149ab39018291a7da17be73cca909f7",
+    "5589d1def45bbe6255e9f5623e19037a9ff88e60ae46edf5ddc4ba9c3bf525e3",
+    "5e012dcf4ee6d7cb614db9ba76b6bf40aa4dc84c108b2b7a92f2af13dd513c7e",
+    "65a09ffaff7e0d4558b33470c04a186b95496845b03189dadf715f19cf0a04dd",
+    "7d52139a922fb59b2fb55a83040f262e5e735e2213663156b8f9693a69262f7d",
+    "8aeca2cf233b5f2c544e460caa8d6f0c3afdc10a2f5966512c9913cc0c9cc311",
+    "941422ff8ecb0618ff2da04f2d8af1be03a558745e48d0fffffe940f2a83c72d",
+    "a2d18c16c887c4ae4718ee9b85813f86c325926e0067dc54a56a119db6776e9f",
+    "c3dc661aa5e6d2b4a84d54a5140cb4c43f78c5ec95941e8ccdc1fc5ac2ccbc8e",
+    "c4c1b3f30a55468c707f54e3897639cf06cd1c614be3bd4c35c338ce9bbecc84",
+    "c69811248ccc059c6b4f6d05fb640a1034635788a8d3a2384d849d4d4b2b3a14",
+    "caaf210fe5179cbe58ea2595434d470152959af60556b2ea2976919c88946dba",
+    "d9f818a66fba6c4fdf10edd5cf8f9d24a9131f5cd922ab502b3e2fde0db6e22d",
+    "e10111b4486e72329d0dfd5ed0defea2086f1bdcaee1e3ca91717047abeb31ad",
+    "e2b8f580dbdc9cd75d74728fb4f30aedf9fced779ad682b831e6348afa5963ee",
+    "ed3d2733881c9a007cbd966c966c6aa3266276d959a199a589fb9f73d5c5afb6",
+    "ee6c7806ff3d0cbc2e963afee9b0e51a9772a73e8880ede3149b5f2513d7f012",
+    "f3e6cd060fe27ab14d739dd9400844d564f0c5c6531df23244f79bb64934710f",
+    "ffbe9ddec8a8eb6dffbe6fbf3d86ea153ee875b1d65e5a8d4d85ed8103f5446d"
+  ],
+  "holdout_summary": {
+    "total": 28,
+    "matches": 20,
+    "labels": {
+      "IN": 15,
+      "OUT": 7,
+      "REVIEW": 6
+    },
+    "by_sport": {
+      "badminton": {
+        "total": 12,
+        "IN": 4,
+        "OUT": 6,
+        "REVIEW": 2
+      },
+      "tennis": {
+        "total": 16,
+        "IN": 11,
+        "OUT": 1,
+        "REVIEW": 4
+      }
+    }
+  },
+  "train_base_summary": {
+    "total": 38,
+    "matches": 34,
+    "labels": {
+      "IN": 21,
+      "OUT": 9,
+      "REVIEW": 8
+    },
+    "by_sport": {
+      "badminton": {
+        "total": 16,
+        "IN": 5,
+        "OUT": 8,
+        "REVIEW": 3
+      },
+      "tennis": {
+        "total": 22,
+        "IN": 16,
+        "OUT": 1,
+        "REVIEW": 5
+      }
+    }
+  }
+}

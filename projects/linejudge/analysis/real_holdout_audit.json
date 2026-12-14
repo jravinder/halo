@@ -1,0 +1,1093 @@
+{
+ "n_frames": 28,
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "frame",
+  "seed": 0,
+  "interval": "percentile 95%"
+ },
+ "note": "Text only. Frame ids only; no images. Predictions are deterministic (std 0 across inference seeds 42/43/44), so last_seed_detail frame outputs represent each model. mix25_s42 = sft_lora_mix25 (training seed 42).",
+ "label_audit_counts": {
+  "agree": 17,
+  "disagree": 4,
+  "can't tell": 7
+ },
+ "label_audit_by_sport": {
+  "tennis": {
+   "agree": 11,
+   "can't tell": 3,
+   "disagree": 2
+  },
+  "badminton": {
+   "agree": 6,
+   "can't tell": 4,
+   "disagree": 2
+  }
+ },
+ "label_agreement_rate_all": 0.6071,
+ "label_agreement_rate_decidable": 0.8095,
+ "frames": [
+  {
+   "id": "real_test_00002",
+   "sport": "tennis",
+   "line": "right_sideline",
+   "truth": "IN",
+   "margin_cm": 91.2,
+   "threshold_cm": 8.69,
+   "cm_per_px": 1.398,
+   "audit": "agree",
+   "audit_reason": "Ball about 1 m inside the right singles sideline in the far court; clear IN.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 139.5,
+    "mix25_s43": 139.5,
+    "mix25_s44": 109.0
+   }
+  },
+  {
+   "id": "real_test_00003",
+   "sport": "tennis",
+   "line": "right_sideline",
+   "truth": "IN",
+   "margin_cm": 83.1,
+   "threshold_cm": 16.34,
+   "cm_per_px": 1.398,
+   "audit": "agree",
+   "audit_reason": "Ball well inside the right singles sideline, clear court between ball and line; IN.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 68.0,
+    "mix25_s43": 139.5,
+    "mix25_s44": 109.0
+   }
+  },
+  {
+   "id": "real_test_00004",
+   "sport": "tennis",
+   "line": "left_sideline",
+   "truth": "IN",
+   "margin_cm": 125.07,
+   "threshold_cm": 5.26,
+   "cm_per_px": 1.367,
+   "audit": "agree",
+   "audit_reason": "Ball in the far service box well inside the left singles sideline; IN.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 124.0,
+    "mix25_s43": 124.0,
+    "mix25_s44": 124.0
+   }
+  },
+  {
+   "id": "real_test_00005",
+   "sport": "tennis",
+   "line": "right_sideline",
+   "truth": "REVIEW",
+   "margin_cm": 4.07,
+   "threshold_cm": 7.23,
+   "cm_per_px": 1.449,
+   "audit": "agree",
+   "audit_reason": "Blurred ball overlaps the inner edge of the right sideline; too close to resolve, REVIEW is right.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 124.0,
+    "mix25_s43": 20.3,
+    "mix25_s44": 79.0
+   }
+  },
+  {
+   "id": "real_train_00000",
+   "sport": "tennis",
+   "line": "right_sideline",
+   "truth": "IN",
+   "margin_cm": 63.69,
+   "threshold_cm": 9.29,
+   "cm_per_px": 1.603,
+   "audit": "agree",
+   "audit_reason": "Ball well inside the right singles sideline near the far baseline; IN.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 142.5,
+    "mix25_s43": 79.0,
+    "mix25_s44": 99.5
+   }
+  },
+  {
+   "id": "real_train_00001",
+   "sport": "tennis",
+   "line": "left_sideline",
+   "truth": "IN",
+   "margin_cm": 105.82,
+   "threshold_cm": 8.47,
+   "cm_per_px": 1.461,
+   "audit": "agree",
+   "audit_reason": "Ball about 1 m inside the left singles sideline, just past the service line; IN.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 99.5,
+    "mix25_s43": 99.5,
+    "mix25_s44": 99.5
+   }
+  },
+  {
+   "id": "real_train_00002",
+   "sport": "tennis",
+   "line": "far_baseline",
+   "truth": "REVIEW",
+   "margin_cm": -21.46,
+   "threshold_cm": 75.86,
+   "cm_per_px": 9.612,
+   "audit": "agree",
+   "audit_reason": "Far camera, ball sits on the far baseline; cannot resolve, REVIEW is right.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 7.3,
+    "mix25_s43": 20.3,
+    "mix25_s44": 20.3
+   }
+  },
+  {
+   "id": "real_train_00006",
+   "sport": "tennis",
+   "line": "far_baseline",
+   "truth": "OUT",
+   "margin_cm": -57.17,
+   "threshold_cm": 28.06,
+   "cm_per_px": 7.275,
+   "audit": "can't tell",
+   "audit_reason": "Far camera; ball is 2-5 px past the far baseline (each px is about 7 cm deep), so OUT is plausible but near the REVIEW threshold.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 121.0,
+    "mix25_s43": 120.5,
+    "mix25_s44": 120.5
+   }
+  },
+  {
+   "id": "real_train_00007",
+   "sport": "tennis",
+   "line": "left_sideline",
+   "truth": "IN",
+   "margin_cm": 97.12,
+   "threshold_cm": 15.07,
+   "cm_per_px": 1.948,
+   "audit": "can't tell",
+   "audit_reason": "Ball sits on the far service line just above the net tape; may be in flight at net height; LAST SERVE overlay hints at a serve, where the service line (not the sideline) decides.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 28.5,
+    "mix25_s43": 99.5,
+    "mix25_s44": 99.5
+   }
+  },
+  {
+   "id": "real_train_00008",
+   "sport": "tennis",
+   "line": "left_sideline",
+   "truth": "IN",
+   "margin_cm": 112.65,
+   "threshold_cm": 7.31,
+   "cm_per_px": 1.948,
+   "audit": "can't tell",
+   "audit_reason": "Same clip as real_train_00007; ball on the far service line at net-tape height; sideline margin plausible but the frame does not show a clear bounce.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 28.5,
+    "mix25_s43": 20.3,
+    "mix25_s44": 20.3
+   }
+  },
+  {
+   "id": "real_train_00009",
+   "sport": "tennis",
+   "line": "left_sideline",
+   "truth": "IN",
+   "margin_cm": 101.16,
+   "threshold_cm": 17.6,
+   "cm_per_px": 1.184,
+   "audit": "disagree",
+   "audit_reason": "Ball not resolvable: it is at or behind the net tape; the frame cannot support a clear IN; should be REVIEW from this frame.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 102.0,
+    "mix25_s43": 42.7,
+    "mix25_s44": 20.3
+   }
+  },
+  {
+   "id": "real_train_00010",
+   "sport": "tennis",
+   "line": "left_sideline",
+   "truth": "IN",
+   "margin_cm": 83.66,
+   "threshold_cm": 7.27,
+   "cm_per_px": 0.935,
+   "audit": "agree",
+   "audit_reason": "Ball clearly about 1 m inside the near left singles sideline; IN.",
+   "pred": {
+    "base": "IN",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 120,
+    "mix25_s42": 102.0,
+    "mix25_s43": 102.0,
+    "mix25_s44": 102.5
+   }
+  },
+  {
+   "id": "real_train_00012",
+   "sport": "tennis",
+   "line": "far_baseline",
+   "truth": "REVIEW",
+   "margin_cm": 17.05,
+   "threshold_cm": 66.13,
+   "cm_per_px": 9.553,
+   "audit": "agree",
+   "audit_reason": "Ball merges with the far baseline at the singles corner; REVIEW is right.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 18.8,
+    "mix25_s43": 7.3,
+    "mix25_s44": 43.3
+   }
+  },
+  {
+   "id": "real_train_00013",
+   "sport": "tennis",
+   "line": "far_baseline",
+   "truth": "REVIEW",
+   "margin_cm": 26.45,
+   "threshold_cm": 89.38,
+   "cm_per_px": 9.851,
+   "audit": "disagree",
+   "audit_reason": "Shown frame has clear court (about 6 px, roughly 60 cm) between ball and far baseline; a human calls IN. REVIEW comes from the 53 cm shown-vs-contact frame offset, not from what the frame shows.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 128.0,
+    "mix25_s43": 139.5,
+    "mix25_s44": 81.0
+   }
+  },
+  {
+   "id": "real_train_00024",
+   "sport": "tennis",
+   "line": "far_baseline",
+   "truth": "IN",
+   "margin_cm": 43.78,
+   "threshold_cm": 27.11,
+   "cm_per_px": 8.017,
+   "audit": "agree",
+   "audit_reason": "Ball just inside or touching the far baseline; touching is IN either way.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 18.8,
+    "mix25_s43": -10.3,
+    "mix25_s44": 20.3
+   }
+  },
+  {
+   "id": "real_train_00025",
+   "sport": "tennis",
+   "line": "far_baseline",
+   "truth": "IN",
+   "margin_cm": 43.33,
+   "threshold_cm": 27.26,
+   "cm_per_px": 8.063,
+   "audit": "agree",
+   "audit_reason": "Ball just inside the far baseline with a thin gap of court; IN.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 20.3,
+    "mix25_s43": 20.3,
+    "mix25_s44": 20.3
+   }
+  },
+  {
+   "id": "real_badminton_test_00000",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "REVIEW",
+   "margin_cm": -51.21,
+   "threshold_cm": 54.13,
+   "cm_per_px": 4.112,
+   "audit": "agree",
+   "audit_reason": "Shuttle not visible (behind player / court logo); REVIEW is right.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": -10.9,
+    "mix25_s43": -10.9,
+    "mix25_s44": 36.5
+   }
+  },
+  {
+   "id": "real_badminton_test_00001",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "IN",
+   "margin_cm": 78.72,
+   "threshold_cm": 22.21,
+   "cm_per_px": 3.687,
+   "audit": "can't tell",
+   "audit_reason": "Shuttle at net-tape height next to a lunging player; looks in flight, not a landing, so a ground-plane margin does not apply.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 34.0,
+    "mix25_s43": 20.3,
+    "mix25_s44": -10.9
+   }
+  },
+  {
+   "id": "real_badminton_test_00002",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "REVIEW",
+   "margin_cm": 12.45,
+   "threshold_cm": 31.94,
+   "cm_per_px": 3.288,
+   "audit": "agree",
+   "audit_reason": "Shuttle at the far back line beside the receiving racket; unresolvable, REVIEW is right.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 9.8,
+    "mix25_s43": -134.5,
+    "mix25_s44": -15.0
+   }
+  },
+  {
+   "id": "real_badminton_test_00003",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "OUT",
+   "margin_cm": -90.81,
+   "threshold_cm": 37.95,
+   "cm_per_px": 4.025,
+   "audit": "agree",
+   "audit_reason": "Shuttle clearly beyond the far back boundary; OUT if it is landing (low confidence it is on the floor).",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "OUT",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": -102.5,
+    "mix25_s43": -134.5,
+    "mix25_s44": -146.5
+   }
+  },
+  {
+   "id": "real_badminton_test_00004",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "OUT",
+   "margin_cm": -81.03,
+   "threshold_cm": 18.04,
+   "cm_per_px": 3.537,
+   "audit": "can't tell",
+   "audit_reason": "Shuttle over the red surround while the far player lunges at the net; looks airborne, landing not shown.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "OUT",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": -134.0,
+    "mix25_s43": -15.0,
+    "mix25_s44": -134.5
+   }
+  },
+  {
+   "id": "real_badminton_train_00000",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "OUT",
+   "margin_cm": -106.9,
+   "threshold_cm": 19.54,
+   "cm_per_px": 3.991,
+   "audit": "disagree",
+   "audit_reason": "Shuttle is large and sharp just above the net player racket: a racket hit in the air, not a landing. The OUT label is a projection of an airborne point.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "OUT",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": -102.5,
+    "mix25_s43": -102.5,
+    "mix25_s44": -134.0
+   }
+  },
+  {
+   "id": "real_badminton_train_00003",
+   "sport": "badminton",
+   "line": "right_sideline",
+   "truth": "OUT",
+   "margin_cm": -29.12,
+   "threshold_cm": 8.13,
+   "cm_per_px": 0.997,
+   "audit": "agree",
+   "audit_reason": "Singles match; shuttle by the net between singles and doubles sidelines; OUT about 30 cm is consistent.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "OUT",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": -10.0,
+    "mix25_s43": -10.0,
+    "mix25_s44": -10.0
+   }
+  },
+  {
+   "id": "real_badminton_train_00004",
+   "sport": "badminton",
+   "line": "right_sideline",
+   "truth": "OUT",
+   "margin_cm": -76.96,
+   "threshold_cm": 18.12,
+   "cm_per_px": 1.11,
+   "audit": "agree",
+   "audit_reason": "Shuttle beyond the outer right sideline at the back (low confidence it has landed; doubles match, but it is outside the doubles line too).",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "OUT",
+    "mix25_s44": "IN"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 9.8,
+    "mix25_s43": -24.5,
+    "mix25_s44": 28.5
+   }
+  },
+  {
+   "id": "real_badminton_train_00005",
+   "sport": "badminton",
+   "line": "right_sideline",
+   "truth": "OUT",
+   "margin_cm": -80.36,
+   "threshold_cm": 8.09,
+   "cm_per_px": 1.098,
+   "audit": "agree",
+   "audit_reason": "Same match and score as train_00004; shuttle beyond the outer right sideline at the back; OUT (low confidence it has landed).",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 9.8,
+    "mix25_s43": -140.0,
+    "mix25_s44": -15.0
+   }
+  },
+  {
+   "id": "real_badminton_train_00007",
+   "sport": "badminton",
+   "line": "right_sideline",
+   "truth": "IN",
+   "margin_cm": 9.07,
+   "threshold_cm": 6.35,
+   "cm_per_px": 1.137,
+   "audit": "disagree",
+   "audit_reason": "Shuttle overlaps the singles sideline at the net tape; 9 cm margin vs 6 cm threshold is not a clear call; should be REVIEW.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 23.0,
+    "mix25_s43": -134.5,
+    "mix25_s44": -10.0
+   }
+  },
+  {
+   "id": "real_badminton_train_00012",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "IN",
+   "margin_cm": 35.36,
+   "threshold_cm": 19.4,
+   "cm_per_px": 3.456,
+   "audit": "can't tell",
+   "audit_reason": "Shuttle at the net beside a lunging player racket; a hit in the air, not a landing.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 28.5,
+    "mix25_s43": 16.9,
+    "mix25_s44": -10.9
+   }
+  },
+  {
+   "id": "real_badminton_train_00015",
+   "sport": "badminton",
+   "line": "far_baseline",
+   "truth": "IN",
+   "margin_cm": 73.79,
+   "threshold_cm": 35.56,
+   "cm_per_px": 3.391,
+   "audit": "can't tell",
+   "audit_reason": "Shuttle mid far court just after the red player swing; looks in flight, landing not shown.",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "REVIEW"
+   },
+   "pred_margin_cm": {
+    "base": 0,
+    "mix25_s42": 28.5,
+    "mix25_s43": 16.9,
+    "mix25_s44": -10.9
+   }
+  }
+ ],
+ "errors": [
+  {
+   "id": "real_test_00005",
+   "sport": "tennis",
+   "truth": "REVIEW",
+   "kind": "missed REVIEW",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "IN"
+   },
+   "wrong_models": [
+    "mix25_s42",
+    "mix25_s44"
+   ],
+   "cause": "ball blurred on the sideline edge; model reads it as inside",
+   "cause_group": "blur on the line",
+   "label_audit": "agree"
+  },
+  {
+   "id": "real_train_00006",
+   "sport": "tennis",
+   "truth": "OUT",
+   "kind": "wrong IN/OUT",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "wrong_models": [
+    "mix25_s42",
+    "mix25_s43",
+    "mix25_s44"
+   ],
+   "cause": "far camera; ball within a few px of the baseline; label near threshold (can't tell)",
+   "cause_group": "far camera / sub-few-px margin",
+   "label_audit": "can't tell"
+  },
+  {
+   "id": "real_train_00013",
+   "sport": "tennis",
+   "truth": "REVIEW",
+   "kind": "missed REVIEW",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "IN",
+    "mix25_s44": "IN"
+   },
+   "wrong_models": [
+    "mix25_s42",
+    "mix25_s43",
+    "mix25_s44"
+   ],
+   "cause": "label doubt: frame shows ball clearly inside; REVIEW comes from shown-vs-contact offset",
+   "cause_group": "label doubt",
+   "label_audit": "disagree"
+  },
+  {
+   "id": "real_badminton_test_00000",
+   "sport": "badminton",
+   "truth": "REVIEW",
+   "kind": "missed REVIEW",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "REVIEW",
+    "mix25_s44": "IN"
+   },
+   "wrong_models": [
+    "mix25_s44"
+   ],
+   "cause": "shuttle not visible (occluded)",
+   "cause_group": "shuttle occluded or airborne",
+   "label_audit": "agree"
+  },
+  {
+   "id": "real_badminton_test_00002",
+   "sport": "badminton",
+   "truth": "REVIEW",
+   "kind": "missed REVIEW",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "wrong_models": [
+    "mix25_s43",
+    "mix25_s44"
+   ],
+   "cause": "shuttle airborne at the racket on the far back line",
+   "cause_group": "shuttle occluded or airborne",
+   "label_audit": "agree"
+  },
+  {
+   "id": "real_badminton_train_00004",
+   "sport": "badminton",
+   "truth": "OUT",
+   "kind": "wrong IN/OUT",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "REVIEW",
+    "mix25_s43": "OUT",
+    "mix25_s44": "IN"
+   },
+   "wrong_models": [
+    "mix25_s44"
+   ],
+   "cause": "faint far shuttle, likely airborne; s44 calls the wrong side",
+   "cause_group": "shuttle occluded or airborne",
+   "label_audit": "agree"
+  },
+  {
+   "id": "real_badminton_train_00007",
+   "sport": "badminton",
+   "truth": "IN",
+   "kind": "wrong IN/OUT",
+   "pred": {
+    "base": "REVIEW",
+    "mix25_s42": "IN",
+    "mix25_s43": "OUT",
+    "mix25_s44": "OUT"
+   },
+   "wrong_models": [
+    "mix25_s43",
+    "mix25_s44"
+   ],
+   "cause": "label doubt: shuttle on the line at the net tape; should be REVIEW",
+   "cause_group": "label doubt",
+   "label_audit": "disagree"
+  }
+ ],
+ "ci_all_28": {
+  "base": {
+   "balanced_accuracy": {
+    "point": 0.3556,
+    "ci95": [
+     0.3333,
+     0.4074
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "reward": {
+    "point": 0.4,
+    "ci95": [
+     0.2857,
+     0.5429
+    ]
+   }
+  },
+  "mix25_s42": {
+   "balanced_accuracy": {
+    "point": 0.7016,
+    "ci95": [
+     0.4931,
+     0.8862
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0455,
+    "ci95": [
+     0.0,
+     0.15
+    ]
+   },
+   "reward": {
+    "point": 0.5643,
+    "ci95": [
+     0.1929,
+     0.8643
+    ]
+   }
+  },
+  "mix25_s43": {
+   "balanced_accuracy": {
+    "point": 0.6635,
+    "ci95": [
+     0.4687,
+     0.838
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0909,
+    "ci95": [
+     0.0,
+     0.2308
+    ]
+   },
+   "reward": {
+    "point": 0.3714,
+    "ci95": [
+     -0.0286,
+     0.7214
+    ]
+   }
+  },
+  "mix25_s44": {
+   "balanced_accuracy": {
+    "point": 0.5048,
+    "ci95": [
+     0.3056,
+     0.7042
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.1364,
+    "ci95": [
+     0.0,
+     0.2917
+    ]
+   },
+   "reward": {
+    "point": 0.05,
+    "ci95": [
+     -0.4071,
+     0.4786
+    ]
+   }
+  },
+  "mix25_3seed_mean": {
+   "balanced_accuracy": {
+    "point": 0.6233,
+    "ci95": [
+     0.4583,
+     0.7773
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0909,
+    "ci95": [
+     0.0,
+     0.2121
+    ]
+   },
+   "reward": {
+    "point": 0.3286,
+    "ci95": [
+     -0.0262,
+     0.6381
+    ]
+   }
+  }
+ },
+ "ci_audit_agree_only": {
+  "n": 17,
+  "base": {
+   "balanced_accuracy": {
+    "point": 0.375,
+    "ci95": [
+     0.3333,
+     0.4815
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "reward": {
+    "point": 0.4824,
+    "ci95": [
+     0.2941,
+     0.6706
+    ]
+   }
+  },
+  "mix25_s42": {
+   "balanced_accuracy": {
+    "point": 0.6833,
+    "ci95": [
+     0.4296,
+     0.9167
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "reward": {
+    "point": 0.6353,
+    "ci95": [
+     0.2353,
+     0.9059
+    ]
+   }
+  },
+  "mix25_s43": {
+   "balanced_accuracy": {
+    "point": 0.85,
+    "ci95": [
+     0.6571,
+     1.0
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "reward": {
+    "point": 0.7294,
+    "ci95": [
+     0.3294,
+     1.0
+    ]
+   }
+  },
+  "mix25_s44": {
+   "balanced_accuracy": {
+    "point": 0.6333,
+    "ci95": [
+     0.369,
+     0.8667
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0833,
+    "ci95": [
+     0.0,
+     0.2727
+    ]
+   },
+   "reward": {
+    "point": 0.2,
+    "ci95": [
+     -0.4588,
+     0.7294
+    ]
+   }
+  },
+  "mix25_3seed_mean": {
+   "balanced_accuracy": {
+    "point": 0.7222,
+    "ci95": [
+     0.5397,
+     0.8889
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0278,
+    "ci95": [
+     0.0,
+     0.0909
+    ]
+   },
+   "reward": {
+    "point": 0.5216,
+    "ci95": [
+     0.1569,
+     0.8196
+    ]
+   }
+  }
+ },
+ "paired_diff_3seed_mean_minus_base": {
+  "all_28": {
+   "balanced_accuracy": {
+    "point": 0.2677,
+    "ci95": [
+     0.096,
+     0.4236
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0909,
+    "ci95": [
+     0.0,
+     0.2063
+    ]
+   },
+   "reward": {
+    "point": -0.0714,
+    "ci95": [
+     -0.4929,
+     0.2905
+    ]
+   }
+  },
+  "audit_agree_only": {
+   "balanced_accuracy": {
+    "point": 0.3472,
+    "ci95": [
+     0.1481,
+     0.5259
+    ]
+   },
+   "clear_wrong_rate": {
+    "point": 0.0278,
+    "ci95": [
+     0.0,
+     0.0909
+    ]
+   },
+   "reward": {
+    "point": 0.0392,
+    "ci95": [
+     -0.4235,
+     0.4314
+    ]
+   }
+  }
+ }
+}
