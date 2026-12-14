@@ -4,83 +4,320 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Line Judge | Halo Competition</title>
+  <link rel="stylesheet" href="palette.css">
   <style>
-    :root { color-scheme: light; --paper:#f7f5ef; --ink:#222a2b; --muted:#596366; --line:#d9dcd7; --surface:#fffefa; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui, sans-serif; }
-    main { max-width:1000px; margin:auto; padding:40px 24px 80px; }
-    h1,h2 { line-height:1.15; letter-spacing:-.035em; }
-    h1 { font-size:clamp(2.4rem,6vw,4rem); margin:.3em 0; }
-    h2 { font-size:1.65rem; margin:2rem 0 .7rem; }
-    p { max-width:72ch; }
-    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.77rem; color:var(--muted); }
-    .lede { font-size:1.2rem; color:var(--muted); }
-    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:30px 0; }
-    .tile { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px; }
-    .tile strong { display:block; font-size:1.7rem; line-height:1.2; margin:8px 0 4px; }
-    .tile span { color:var(--muted); font-size:.85rem; }
-    table { width:100%; border-collapse:collapse; background:var(--surface); }
-    th,td { text-align:left; border-bottom:1px solid var(--line); padding:12px; }
-    th { font-size:.85rem; color:var(--muted); }
-    .figure { width:100%; max-width:900px; height:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
-    code,pre { font: .9rem/1.5 ui-monospace,monospace; }
-    pre { overflow:auto; white-space:pre-wrap; word-break:break-all; background:#e9ebe6; padding:16px; border-radius:8px; }
-    a { color:#245d58; }
-    @media(max-width:700px) { .grid {grid-template-columns:repeat(2,1fr)} main {padding:24px 16px 60px} table {font-size:.85rem} th,td {padding:8px} }
+    body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+    /* the two literals below are the page's existing link color and code-block fill */
+    main { --accent:#245d58; --well:#e9ebe6; max-width:1160px; margin:auto; padding:44px 32px 96px; }
+    h1,h2,h3 { line-height:1.1; letter-spacing:-.035em; margin:0; }
+    h1 { font-size:clamp(2.6rem,6vw,4rem); }
+    h2 { font-size:clamp(1.55rem,3.2vw,2rem); margin-bottom:18px; }
+    h3 { font-size:1.12rem; letter-spacing:-.015em; }
+    p { margin:0 0 .9em; }
+    a { color:var(--accent); text-underline-offset:2px; }
+    code,pre { font:.86rem/1.5 ui-monospace,monospace; }
+    code { overflow-wrap:anywhere; }
+    pre { overflow:auto; white-space:pre; background:var(--well); padding:18px; border-radius:8px; margin:0 0 1em; }
+    .eyebrow, .kick { text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; color:var(--muted); font-weight:600; }
+    .kick { display:block; margin-bottom:10px; color:var(--accent); }
+    .muted { color:var(--muted); }
+    .small { font-size:.9rem; }
+    .panel { border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:26px 28px; }
+    section { margin-top:80px; }
+
+    /* top */
+    .top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:start; margin-top:14px; }
+    .lede { font-size:1.12rem; line-height:1.55; margin:.8em 0 1em; }
+    .links { font-size:.92rem; margin:0; padding-top:14px; border-top:1px solid var(--line); }
+    .links div { display:grid; grid-template-columns:64px minmax(0,1fr); gap:10px; padding:3px 0; }
+    .links span { color:var(--muted); }
+    .links.side { margin-top:28px; }
+    .links a { overflow-wrap:anywhere; }
+    .lead-by { font-size:.92rem; color:var(--muted); margin:0 0 14px; }
+    .task3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .tp { margin:0; }
+    .tp svg { display:block; width:100%; height:auto; aspect-ratio:160/110; border-radius:8px; border:1px solid var(--line); }
+    .tp figcaption { margin-top:8px; line-height:1.3; }
+    .tp b { display:block; font-size:1.02rem; letter-spacing:.02em; }
+    .tp span { font-size:.86rem; color:var(--muted); }
+    .fignote { font-size:.82rem; color:var(--muted); margin:10px 0 0; }
+    .court { fill:var(--accent); } .apron { fill:var(--muted); } .ln { fill:var(--surface); }
+    .ball { fill:var(--paper); stroke:var(--ink); stroke-width:1.5; }
+    .t { font:9px system-ui,sans-serif; fill:var(--surface); letter-spacing:.06em; text-transform:uppercase; }
+
+    /* question + answer */
+    .question { font-size:clamp(1.5rem,3.2vw,2.15rem); line-height:1.22; letter-spacing:-.025em; font-weight:650; margin:72px 0 24px; max-width:30em; }
+    .answer { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .answer .panel { display:flex; flex-direction:column; }
+    .answer .tag { display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:600; margin-bottom:14px; }
+    .answer .lab { display:block; font-size:.95rem; }
+    .answer strong { display:block; font-size:clamp(2.3rem,3.9vw,3.1rem); line-height:1.05; letter-spacing:-.045em; margin:12px 0 10px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .answer strong .to { color:var(--accent); }
+    .answer .sub { font-size:.88rem; color:var(--muted); display:block; margin-bottom:18px; }
+    .more, .seedrew { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); font-size:.93rem; }
+    .more b { white-space:nowrap; }
+    .seedrew { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:4px 10px; font-variant-numeric:tabular-nums; }
+    .seedrew span { display:block; font-size:.72rem; color:var(--muted); }
+
+    /* unit chart */
+    .lead { margin-top:20px; padding:30px 32px 26px; }
+    .lead h2 { margin-bottom:8px; }
+    .legend { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:.9rem; margin:16px 0 8px; align-items:center; }
+    .legend .d { width:14px; height:14px; display:inline-block; margin-right:7px; vertical-align:-2px; }
+    .d { display:block; aspect-ratio:1; border-radius:50%; }
+    .d.r { background:var(--accent); } .d.w { background:var(--ink); border-radius:2px; } .d.v { background:var(--surface); border:1.5px solid var(--muted); }
+    .urow { display:grid; grid-template-columns:170px minmax(0,1fr) 210px; gap:8px 28px; align-items:center; padding:20px 0; border-top:1px solid var(--line); }
+    .urow .who { font-weight:650; font-size:1.02rem; line-height:1.3; }
+    .dots { display:grid; grid-template-columns:repeat(33,minmax(0,1fr)); gap:4px; }
+    .urow .nums { grid-column:2; display:flex; flex-wrap:wrap; gap:2px 16px; color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums; }
+    .urow .nums b { color:var(--ink); }
+    .urow .nums .rl { flex-basis:100%; font-size:.85rem; }
+    .stat { display:grid; grid-template-columns:1fr auto; gap:12px; text-align:right; font-variant-numeric:tabular-nums; }
+    .stat span { display:block; font-size:.72rem; color:var(--muted); }
+    .stat b { display:block; font-size:1.6rem; line-height:1.15; letter-spacing:-.03em; }
+    .stat b.sm { font-size:1.1rem; font-weight:600; padding-top:7px; }
+    .stat em { display:block; font-style:normal; font-size:.75rem; color:var(--muted); }
+    .urow:not(.base) .stat > div:first-child b { color:var(--accent); }
+    .lead .after { margin:6px 0 0; padding-top:18px; border-top:1px solid var(--line); max-width:62em; }
+
+    /* synthetic panels */
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .pair .big { font-size:clamp(1.9rem,3.4vw,2.5rem); font-weight:700; letter-spacing:-.04em; line-height:1.1; margin:12px 0 4px; }
+    .pair .rng { color:var(--muted); font-size:.9rem; margin-bottom:16px; }
+    .srow { display:grid; grid-template-columns:80px minmax(0,1fr) 82px 64px; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
+    .srow.base .who { font-weight:650; }
+    .srow .cnt { font-size:.9rem; color:var(--muted); }
+    .srow .rew { text-align:right; }
+    .track { height:12px; border-radius:3px; background:var(--well); overflow:hidden; }
+    .track i { display:block; height:100%; min-width:2px; background:var(--ink); }
+    .colhead { display:grid; grid-template-columns:80px minmax(0,1fr) 82px 64px; gap:12px; font-size:.72rem; color:var(--muted); padding-bottom:6px; }
+    .colhead span:last-child { text-align:right; }
+    .cap { font-size:.86rem; color:var(--muted); margin:14px 0 0; }
+
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px 56px; }
+    ul.facts { margin:0; padding:0; list-style:none; }
+    ul.facts li { padding:10px 0; border-top:1px solid var(--line); }
+    ul.facts li:first-child { border-top:0; padding-top:0; }
+    .vs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:6px 0 14px; }
+    .vs .panel { padding:20px 22px; }
+    .vs b { display:block; font-size:1.7rem; letter-spacing:-.035em; line-height:1.15; margin:6px 0 2px; }
+    .vs span { font-size:.86rem; color:var(--muted); }
+
+    /* method flow */
+    .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; counter-reset:s; }
+    .step { counter-increment:s; padding:0 24px 0 0; position:relative; }
+    .step::before { content:counter(s); display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--ink); color:var(--surface); font-weight:700; position:relative; z-index:1; }
+    .step::after { content:""; position:absolute; top:17px; left:34px; right:0; height:1px; background:var(--muted); }
+    .step:last-child::after { display:none; }
+    .step h3 { margin:14px 0 8px; }
+    .step p { font-size:.92rem; margin-bottom:.6em; }
+
+    dl { margin:0; }
+    dl > div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:4px 16px; padding:10px 0; border-top:1px solid var(--line); }
+    dl > div:first-child { border-top:0; padding-top:0; }
+    dt { font-weight:650; font-size:.92rem; }
+    dd { margin:0; font-size:.94rem; }
+
+    table { width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; font-size:.92rem; }
+    th,td { text-align:left; vertical-align:top; border-bottom:1px solid var(--line); padding:12px 16px; }
+    tr:last-child td { border-bottom:0; }
+    th { font-size:.75rem; color:var(--muted); font-weight:600; white-space:nowrap; text-transform:uppercase; letter-spacing:.08em; }
+    td:nth-child(2) { white-space:nowrap; }
+    td.cost b { white-space:nowrap; }
+
+    @media(max-width:820px) {
+      body { font-size:16px; }
+      main { padding:24px 16px 64px; }
+      section { margin-top:56px; }
+      .top, .answer, .pair, .two, .flow, .vs { grid-template-columns:minmax(0,1fr); }
+      .top { gap:26px; }
+      .task3 { gap:8px; }
+      .tp b { font-size:.92rem; } .tp span { font-size:.76rem; }
+      .question { margin-top:44px; }
+      .panel, .lead { padding:20px 18px; }
+      .urow { grid-template-columns:minmax(0,1fr); gap:10px; padding:18px 0; }
+      .urow .nums { grid-column:1; }
+      .stat { grid-row:2; text-align:left; grid-template-columns:auto auto; justify-content:start; gap:24px; }
+      .stat b { font-size:1.35rem; }
+      .stat b.sm { padding-top:4px; }
+      .dots { grid-template-columns:repeat(14,minmax(0,1fr)); gap:5px; }
+      .srow, .colhead { grid-template-columns:62px minmax(0,1fr) 70px 56px; gap:8px; }
+      .step { padding:0 0 18px 50px; }
+      .step::before { position:absolute; left:0; top:0; }
+      .step::after { top:34px; bottom:0; left:17px; right:auto; width:1px; height:auto; }
+      .step h3 { margin-top:6px; }
+      dl > div { grid-template-columns:minmax(0,1fr); }
+      pre { font-size:.74rem; padding:14px; }
+      table, tbody, tr, td { display:block; }
+      thead { display:none; }
+      table { border:0; background:none; }
+      tr { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+      td { border:0; padding:2px 0; white-space:normal !important; }
+      td:first-child { font-weight:650; padding-bottom:6px; }
+      td[data-l]:not(:empty)::before { content:attr(data-l) ": "; color:var(--muted); font-size:.8rem; }
+      td:empty { display:none; }
+    }
   </style>
 </head>
 <body><main>
   <div class="eyebrow">White Circle Halo Competition · ft-meta</div>
-  <h1>Line Judge</h1>
-  <p class="lede">Muse Glimmer 30B, fine-tuned with Halo to call IN, OUT or REVIEW from one tennis or badminton frame. The test set has 131 real frames from 31 matches that are not in the training data. On the 98 clear frames, the base model makes 4 correct calls and the fine-tuned model makes 59 to 75 (3 training seeds). The base model answers REVIEW on 122 of the 131 frames.</p>
-  <p>Team lead: @jravinder</p>
-  <p>Model: <a href="https://huggingface.co/jravinderr/linejudge-muse-glimmer-30b-lora">jravinderr/linejudge-muse-glimmer-30b-lora</a> · Dataset: <a href="https://huggingface.co/datasets/jravinderr/linejudge-court-frames">jravinderr/linejudge-court-frames</a> · Code: <a href="https://github.com/jravinder/halo/tree/work/projects/linejudge">github.com/jravinder/halo</a></p>
-
-  <div class="grid" aria-label="Measured results">
-    <div class="tile"><span>Real clear frames called right</span><strong>4 &rarr; 59&ndash;75</strong><span>of 98 clear frames, 31 unseen matches, 3 seeds</span></div>
-    <div class="tile"><span>Real-frame balanced accuracy</span><strong>0.32 &rarr; 0.62&ndash;0.69</strong><span>131 frames from 31 unseen matches, 3 seeds</span></div>
-    <div class="tile"><span>Wrong IN/OUT calls, synthetic eval</span><strong>31% &rarr; 1.8%</strong><span>Base vs Line Judge, mean of 3 training seeds</span></div>
-    <div class="tile"><span>Synthetic verifier reward</span><strong>+0.10 &rarr; +0.89</strong><span>600 frames, eval + shifted camera (not accuracy)</span></div>
+  <div class="top">
+    <div>
+      <h1>Line Judge</h1>
+      <p class="lede">Muse Glimmer 30B, fine-tuned with Halo to call IN, OUT or REVIEW from one tennis or badminton frame. The test set has 131 real frames from 31 matches that are not in the training data. On the 98 clear frames, the base model makes 4 correct calls and the fine-tuned model makes 59 to 75 (3 training seeds). The base model answers REVIEW on 122 of the 131 frames.</p>
+      <p class="lead-by">Team lead: @jravinder</p>
+    </div>
+    <div>
+      <div class="task3"><figure class="tp"><svg viewBox="0 0 160 110" role="img" aria-hidden="true"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6 5"/></filter></defs><rect width="160" height="110" class="apron"/><rect width="90" height="110" class="court"/><rect x="0" y="84" width="90" height="5" class="ln"/><rect x="88" y="0" width="12" height="110" class="ln"/><text x="8" y="16" class="t">court</text><text x="130" y="16" class="t">out</text><circle cx="84" cy="52" r="11" class="ball"/></svg><figcaption><b>IN</b><span>Clear line touch</span></figcaption></figure><figure class="tp"><svg viewBox="0 0 160 110" role="img" aria-hidden="true"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6 5"/></filter></defs><rect width="160" height="110" class="apron"/><rect width="90" height="110" class="court"/><rect x="0" y="84" width="90" height="5" class="ln"/><rect x="88" y="0" width="12" height="110" class="ln"/><circle cx="128" cy="52" r="11" class="ball"/></svg><figcaption><b>OUT</b><span>Clear miss</span></figcaption></figure><figure class="tp"><svg viewBox="0 0 160 110" role="img" aria-hidden="true"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6 5"/></filter></defs><rect width="160" height="110" class="apron"/><rect width="90" height="110" class="court"/><rect x="0" y="84" width="90" height="5" class="ln"/><rect x="88" y="0" width="12" height="110" class="ln"/><g filter="url(#blur)"><ellipse cx="107" cy="52" rx="11" ry="19" class="ball"/></g></svg><figcaption><b>REVIEW</b><span>Contact edge unresolved</span></figcaption></figure></div><p class="fignote">Diagram, not a photo.</p>
+      <div class="links side">
+        <div><span>Model</span><a href="https://huggingface.co/jravinderr/linejudge-muse-glimmer-30b-lora">jravinderr/linejudge-muse-glimmer-30b-lora</a></div>
+        <div><span>Dataset</span><a href="https://huggingface.co/datasets/jravinderr/linejudge-court-frames">jravinderr/linejudge-court-frames</a></div>
+        <div><span>Code</span><a href="https://github.com/jravinder/halo/tree/work/projects/linejudge">github.com/jravinder/halo</a></div>
+      </div>
+    </div>
   </div>
 
-  <h2>Why train it</h2>
-  <p>A single frame sometimes shows a clear line touch or miss. A low viewing angle, motion blur or coarse pixels can leave the contact edge unresolved. The task rewards a correct call and a justified REVIEW, while a wrong IN or OUT costs twice as much as a correct call earns.</p>
+  <p class="question">On 131 real frames from unseen matches, the base model answers REVIEW 122 times. Does Line Judge make the call?</p>
 
-  <h2>Method</h2>
-  <p>We generated 3,000 training frames, 300 held-out eval frames and 300 shift-eval frames from deterministic 3D court geometry for tennis, pickleball and badminton. The shift split uses unseen palettes and a low oblique camera. Image hashes and scene parameters do not overlap across splits. A first adapter trained only on synthetic frames did not carry to real broadcast frames, so the final adapter mixes in real tennis and badminton frames: 1,000 of its 4,000 training rows (570 tennis, 430 badminton) are built, with near-bounce neighbor frames and light crop augmentation, from 507 distinct images in 34 matches of the public <a href="https://huggingface.co/datasets/linfeng302/RacketVision">RacketVision</a> dataset, labeled from court geometry by <code>real_labels.py</code>. 28 real frames from 20 other matches are held out for testing, and a larger set of 131 frames from 31 other matches; no match appears in both training and testing. Halo SFT LoRA adapts the language tower of <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer 30B</a>, revision 1297fd7dfeac4598948a5d15886968435c81c2b7. A JSON verifier scores IN, OUT and REVIEW against the geometry; no model grades the answers.</p>
+  <div class="answer" aria-label="Measured results">
+    <div class="panel"><span class="tag">Real frames</span><span class="lab">Clear frames called right</span><strong>4 <span class="to">&rarr; 59&ndash;75</span></strong><span class="sub">of 98 clear frames, 31 unseen matches, 3 seeds</span>
+      <div class="more">Balanced accuracy: <b>0.32 &rarr; 0.62&ndash;0.69</b> <span class="muted">131 frames, 3 seeds</span></div></div>
+    <div class="panel"><span class="tag">Synthetic frames</span><span class="lab">Wrong IN/OUT calls, synthetic eval</span><strong>31% <span class="to">&rarr; 1.8%</span></strong><span class="sub">Base vs Line Judge, mean of 3 training seeds</span>
+      <div class="more">Synthetic verifier reward: <b>+0.10 &rarr; +0.89</b> <span class="muted">600 frames, eval + shifted camera (not accuracy)</span></div></div>
+    <div class="panel"><span class="tag">Where it is wrong</span><span class="lab">Wrong IN/OUT calls on clear real frames</span><strong>2% &rarr; 7&ndash;12%</strong><span class="sub">Reward ranges overlap, so we do not claim a real-frame reward gain.</span>
+      <div class="seedrew"><div><span>Base reward</span>+0.324</div><div><span>Seed 42</span>+0.411</div><div><span>Seed 43</span>+0.415</div><div><span>Seed 44</span>+0.229</div></div>
+    </div>
+  </div>
 
-  <h2>Results</h2>
-  <table><thead><tr><th>Split</th><th>Frames</th><th>Base reward</th><th>Line Judge reward (seeds 42 / 43 / 44)</th><th>Wrong IN/OUT calls, base &rarr; Line Judge</th></tr></thead><tbody>
-    <tr><td>Synthetic eval</td><td>300</td><td>+0.004</td><td>+0.954 / +0.904 / +0.921</td><td>31.3% &rarr; 1.0 to 2.7%</td></tr>
-    <tr><td>Shifted camera and colors</td><td>300</td><td>+0.191</td><td>+0.884 / +0.807 / +0.863</td><td>23.3% &rarr; 3.3 to 5.0%</td></tr>
-    <tr><td>Held-out real frames</td><td>28</td><td>+0.400</td><td>+0.564 / +0.371 / +0.050</td><td>0% &rarr; 11 to 25%</td></tr>
-  </tbody></table>
-  <p>We trained the adapter three times with seeds 42, 43 and 44. Each evaluation ran on one B200 with greedy decoding, low reasoning effort and at most 1,024 new tokens. An oracle using the hidden geometry scores +1.0.</p>
-  <p>On real frames the base model answers REVIEW on 27 of 28 frames. It is never wrong, but it does not judge. Line Judge calls 12 to 17 of the 22 clear frames right and lifts balanced accuracy from 0.36 to 0.62 (mean of 3 seeds). It also makes 3 to 7 wrong calls, and the verifier charges &minus;2 for each, so the real-frame reward depends on the seed: it beats the base model with seed 42 and falls below it with seeds 43 and 44. Fewer confident mistakes on real frames is the next problem to solve.</p>
-  <p>To check that this holds beyond 28 frames, we built a second held-out set from every usable bounce left in RacketVision: 131 frames (41 bounces: the bounce frame and two frames either side) from 31 matches that share no match and no image with training. Brackets give 95% bootstrap ranges that resample whole bounces. Balanced accuracy rises from 0.32 [0.28, 0.37] for the base model to 0.69 [0.57, 0.81], 0.65 [0.53, 0.77] and 0.62 [0.50, 0.73] for the three seeds, so every seed's range sits above the base. Counted directly: the base model answers REVIEW on 122 of the 131 frames and calls 4 of the 98 clear frames right; the seeds call 75, 59 and 61 right, with 9, 7 and 12 wrong. Wrong IN/OUT calls on clear frames rise from 2% to 7 to 12%, and reward ranges overlap (base 0.32; seeds 0.41, 0.42, 0.23), so we do not claim a real-frame reward gain. A stricter landing check, kept as a separate flag, passes 56 of 79 tennis frames and none of the 52 badminton frames: the shuttle is often still moving after a racket hit. Real-frame landing claims are therefore tennis only.</p>
-  <p>Is a 30B model needed? We trained a 1.5M-parameter MobileNetV3-small classifier on the same 4,000 rows (3 seeds, Modal L4). It wins in distribution (synthetic eval reward +0.98, 0.2% wrong calls) but breaks under shift (+0.31, 20% wrong calls, against Line Judge's +0.85 and 4%) and on real frames it almost never answers REVIEW (balanced accuracy 0.39, reward &minus;0.10). The large model earns its cost on transfer and on knowing when not to call. Code and per-frame results: <code>projects/linejudge/baseline_small/</code>.</p>
-  <figure style="margin:20px 0"><img src="seeds.png" alt="Left: wrong IN/OUT calls on synthetic frames fall from 31% to 1.8% on eval and from 23% to 4.0% on the shifted split. Right: on 28 real frames the base model makes 1 right call and 27 REVIEW answers; Line Judge seeds make 17, 13 and 12 right calls with 3, 4 and 7 wrong calls." style="width:100%;height:auto;border:1px solid #e3e3de;border-radius:10px;background:#fff"><figcaption style="color:#5f6b72;font-size:14px;margin-top:8px">All three training seeds, no selection. Built by make_seed_results.py from the saved evaluation JSON.</figcaption></figure>
+  <div class="panel lead">
+    <span class="kick">Held-out real frames</span>
+    <h2>What each model answered on the 98 clear frames</h2>
+    <p class="muted" style="margin:0">131 frames from 31 unseen matches: 98 clear (68 IN, 30 OUT) and 33 labeled REVIEW. One mark per clear frame, grouped by answer, not in frame order.</p>
+    <div class="legend"><span><i class="d r"></i>Right IN/OUT call</span><span><i class="d v"></i>REVIEW answer</span><span><i class="d w"></i>Wrong IN/OUT call</span></div>
+<div class="urow base"><div class="who">Base model</div><div class="dots" role="img" aria-label="4 right, 92 REVIEW, 2 wrong on 98 clear frames"><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d w"></i><i class="d w"></i></div><div class="stat"><div><span>Balanced accuracy</span><b>0.32</b><em>[0.28, 0.37]</em></div><div><span>Reward</span><b class="sm">+0.324</b></div></div><div class="nums"><span><b>4</b> right</span><span><b>92</b> REVIEW</span><span><b>2</b> wrong</span><span class="rl">REVIEW-labeled frames: <b>30</b> of 33 answered REVIEW, 3 made a call</span></div></div>
+<div class="urow"><div class="who">Line Judge, seed 42</div><div class="dots" role="img" aria-label="75 right, 14 REVIEW, 9 wrong on 98 clear frames"><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i></div><div class="stat"><div><span>Balanced accuracy</span><b>0.69</b><em>[0.57, 0.81]</em></div><div><span>Reward</span><b class="sm">+0.411</b></div></div><div class="nums"><span><b>75</b> right</span><span><b>14</b> REVIEW</span><span><b>9</b> wrong</span><span class="rl">REVIEW-labeled frames: <b>20</b> of 33 answered REVIEW, 13 made a call</span></div></div>
+<div class="urow"><div class="who">Line Judge, seed 43</div><div class="dots" role="img" aria-label="59 right, 32 REVIEW, 7 wrong on 98 clear frames"><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i></div><div class="stat"><div><span>Balanced accuracy</span><b>0.65</b><em>[0.53, 0.77]</em></div><div><span>Reward</span><b class="sm">+0.415</b></div></div><div class="nums"><span><b>59</b> right</span><span><b>32</b> REVIEW</span><span><b>7</b> wrong</span><span class="rl">REVIEW-labeled frames: <b>23</b> of 33 answered REVIEW, 10 made a call</span></div></div>
+<div class="urow"><div class="who">Line Judge, seed 44</div><div class="dots" role="img" aria-label="61 right, 25 REVIEW, 12 wrong on 98 clear frames"><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d r"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d v"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i><i class="d w"></i></div><div class="stat"><div><span>Balanced accuracy</span><b>0.62</b><em>[0.50, 0.73]</em></div><div><span>Reward</span><b class="sm">+0.229</b></div></div><div class="nums"><span><b>61</b> right</span><span><b>25</b> REVIEW</span><span><b>12</b> wrong</span><span class="rl">REVIEW-labeled frames: <b>18</b> of 33 answered REVIEW, 15 made a call</span></div></div>
+    <p class="after">The held-out set uses every usable bounce left in RacketVision: 131 frames (41 bounces: the bounce frame and two frames either side) from 31 matches that share no match and no image with training. Brackets give 95% bootstrap ranges that resample whole bounces; every seed's range sits above the base. Wrong IN/OUT calls on clear frames rise from 2% to 7 to 12%, and reward ranges overlap, so we do not claim a real-frame reward gain. A stricter landing check, kept as a separate flag, passes 56 of 79 tennis frames and none of the 52 badminton frames: the shuttle is often still moving after a racket hit. Real-frame landing claims are therefore tennis only.</p>
+  </div>
 
-  <h2>Reproduce</h2>
-  <p>Use the Halo Blackwell 1.3.0 image on one B200, with the public model and dataset. The model adapter and dataset Hub addresses will be added before publication.</p>
-  <pre>python3 projects/linejudge/generate_dataset.py --out /tmp/linejudge_data --train-n 0 --eval-n 300 --shift-n 300 --workers 8
-python3 projects/linejudge/eval.py --data /tmp/linejudge_data --split both --backend hf --model meta-models/Muse-Glimmer-30B --seeds 42 --max-new-tokens 1024</pre>
-  <p>Pass <code>--adapter &lt;public adapter Hub ID&gt;</code> to the second command to score the trained model. The Halo SFT recipe is <code>projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora-mix25.yaml</code>. <code>real_labels.py</code> and <code>prepare_mix.py</code> rebuild the real-frame mix from the public RacketVision release; the frames themselves are not redistributed here.</p>
+  <section>
+    <span class="kick">Synthetic frames</span>
+    <h2>Synthetic results</h2>
+    <div class="pair">
+      <div class="panel">
+        <h3>Synthetic eval, 300 frames</h3>
+        <div class="big">31% &rarr; 1.8%</div>
+        <div class="rng">Wrong IN/OUT calls, mean of 3 seeds. Range: 31.3% &rarr; 1.0 to 2.7%</div>
+        <div class="colhead"><span></span><span>Wrong IN/OUT calls out of 300</span><span></span><span>Reward</span></div>
+<div class="srow base"><div class="who">Base</div><div class="track"><i style="width:calc(100% * 94 / 300)"></i></div><div class="cnt">94 wrong</div><div class="rew">+0.004</div></div>
+<div class="srow"><div class="who">Seed 42</div><div class="track"><i style="width:calc(100% * 3 / 300)"></i></div><div class="cnt">3 wrong</div><div class="rew">+0.954</div></div>
+<div class="srow"><div class="who">Seed 43</div><div class="track"><i style="width:calc(100% * 8 / 300)"></i></div><div class="cnt">8 wrong</div><div class="rew">+0.904</div></div>
+<div class="srow"><div class="who">Seed 44</div><div class="track"><i style="width:calc(100% * 5 / 300)"></i></div><div class="cnt">5 wrong</div><div class="rew">+0.921</div></div>
+      </div>
+      <div class="panel">
+        <h3>Shifted camera and colors, 300 frames</h3>
+        <div class="big">23% &rarr; 4.0%</div>
+        <div class="rng">Wrong IN/OUT calls, mean of 3 seeds. Range: 23.3% &rarr; 3.3 to 5.0%</div>
+        <div class="colhead"><span></span><span>Wrong IN/OUT calls out of 300</span><span></span><span>Reward</span></div>
+<div class="srow base"><div class="who">Base</div><div class="track"><i style="width:calc(100% * 70 / 300)"></i></div><div class="cnt">70 wrong</div><div class="rew">+0.191</div></div>
+<div class="srow"><div class="who">Seed 42</div><div class="track"><i style="width:calc(100% * 10 / 300)"></i></div><div class="cnt">10 wrong</div><div class="rew">+0.884</div></div>
+<div class="srow"><div class="who">Seed 43</div><div class="track"><i style="width:calc(100% * 15 / 300)"></i></div><div class="cnt">15 wrong</div><div class="rew">+0.807</div></div>
+<div class="srow"><div class="who">Seed 44</div><div class="track"><i style="width:calc(100% * 11 / 300)"></i></div><div class="cnt">11 wrong</div><div class="rew">+0.863</div></div>
+      </div>
+    </div>
+    <p class="cap">All three training seeds, no selection. We trained the adapter three times with seeds 42, 43 and 44. An oracle using the hidden geometry scores +1.0.</p>
+  </section>
 
-  <h2>Third-party materials</h2>
-  <p>The base model is Meta's Muse Glimmer 30B at the revision above. The training recipe follows Halo's Muse Glimmer SFT LoRA example. The synthetic renderer in this repository generates the synthetic frames. Real tennis and badminton frames come from RacketVision (Dong et al., AAAI 2026), released under the MIT license on its dataset card; we use its clips and ball positions, add our own geometry-derived labels, and do not republish its images. Library versions are pinned by the Halo 1.3.0 Blackwell image.</p>
+  <section>
+    <span class="kick">Baseline</span>
+    <h2>Is a 30B model needed?</h2>
+    <p style="max-width:62em">We trained a 1.5M-parameter MobileNetV3-small classifier on the same 4,000 rows (3 seeds, Modal L4). It wins in distribution but breaks under shift, and on real frames it almost never answers REVIEW. The large model earns its cost on transfer and on knowing when not to call. Code and per-frame results: <code>projects/linejudge/baseline_small/</code>.</p>
+    <div class="vs">
+      <div class="panel"><span>Synthetic eval, small classifier</span><b>+0.98</b><span>reward, 0.2% wrong calls</span></div>
+      <div class="panel"><span>Shifted camera, small vs Line Judge</span><b>+0.31 vs +0.85</b><span>reward; 20% vs 4% wrong calls</span></div>
+      <div class="panel"><span>Real frames, small classifier</span><b>0.39</b><span>balanced accuracy, reward &minus;0.10</span></div>
+    </div>
+  </section>
 
-  <h2>Platforms used</h2>
-  <p>Modal generated and packaged the synthetic dataset on CPU. Two successful preparation runs took about 1 min 20 sec and 1 min 45 sec and cost $0.03 combined. Training and evaluation each used one NVIDIA B200 with Halo Blackwell 1.3.0.</p>
-  <ul>
-    <li>Base evaluation on Dec 8 ran the two splits in parallel. <code>eval</code> took 1 hr 19 min and <code>shift_eval</code> took 36 min. Combined cost was $15.10.</li>
-    <li>SFT LoRA training on Dec 8 took 35 min including setup (34 min for 188 training steps) and cost $4.58.</li>
-    <li>LoRA evaluation on both splits on Dec 8 took 46 min and cost $5.81.</li>
-    <li>Real-mix runs on Dec 10 and 11: dataset preparation on CPU, five SFT LoRA trainings (15%, 25% and 40% real mixes, plus two more seeds of the 25% mix) and their evaluations, each on one B200. Modal billing recorded $111.50 in Line Judge app charges for Dec 10–11 CT across 31 app runs, including smoke tests and retries; $110.24 of that was B200, about 14.7 B200-hours at $7.49 per hour. The three longest runs used about 2.1 to 2.4 GPU-hours each, and every other run used under 75 GPU-minutes.</li>
-    <li>Per-frame comparison runs on Dec 9 used 40 frames per split. The base and LoRA runs took about 10 min and 8 min, respectively, and cost $2.58 combined.</li>
-  </ul>
-  <p>Elapsed times come from the Modal run logs. The Modal billing report recorded $50.58 in Line Judge app charges for Dec 8–9 Central Time, including smoke tests, retries, and the canceled baseline run. B200 charges accounted for $49.85.</p>
+  <section class="two">
+    <div>
+      <h2>Why train it</h2>
+      <p>A single frame sometimes shows a clear line touch or miss. A low viewing angle, motion blur or coarse pixels can leave the contact edge unresolved. The task rewards a correct call and a justified REVIEW, while a wrong IN or OUT costs twice as much as a correct call earns.</p>
+    </div>
+    <div>
+      <h2>Limits</h2>
+      <ul class="facts">
+        <li>Real labels come from court geometry and ball tracks, not official calls or human line judges.</li>
+        <li>Badminton frames fail a strict landing check, so real-frame landing claims are tennis only.</li>
+        <li>All tennis OUT frames in the 131-frame set come from one bounce.</li>
+        <li>Pickleball is synthetic only.</li>
+        <li>The model reads one frame and does not use ball motion across frames or handle contact fully hidden by a player.</li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>Limits</h2>
-  <p>Real labels come from court geometry, not official calls, and badminton frames fail a strict landing check, so real-frame landing claims are tennis only. All tennis OUT frames in the 131-frame set come from one bounce. The first real test uses 28 frames (16 tennis, 12 badminton), so one frame moves balanced accuracy by about 4 points. Most of the seed-to-seed spread is in badminton (balanced accuracy 0.89, 0.50, 0.28); tennis is steadier (0.44, 0.46, 0.38). Real labels come from court geometry and ball tracks, not from human line judges. Pickleball is synthetic only. The model reads one frame and does not use ball motion across frames or handle contact fully hidden by a player.</p>
+  <section>
+    <h2>Method</h2>
+    <div class="flow">
+      <div class="step"><h3>Synthetic frames</h3>
+        <p>We generated 3,000 training frames, 300 held-out eval frames and 300 shift-eval frames from deterministic 3D court geometry for tennis, pickleball and badminton.</p>
+        <p>The shift split uses unseen palettes and a low oblique camera. Image hashes and scene parameters do not overlap across splits.</p></div>
+      <div class="step"><h3>Real mix</h3>
+        <p>A first adapter trained only on synthetic frames did not carry to real broadcast frames, so the final adapter mixes in real tennis and badminton frames: 1,000 of its 4,000 training rows (570 tennis, 430 badminton) are built, with near-bounce neighbor frames and light crop augmentation, from 507 distinct images in 34 matches of the public <a href="https://huggingface.co/datasets/linfeng302/RacketVision">RacketVision</a> dataset, labeled from court geometry by <code>real_labels.py</code>.</p>
+        <p>131 real frames from 31 other matches are held out for testing; no match appears in both training and testing.</p></div>
+      <div class="step"><h3>SFT LoRA training</h3>
+        <p>Halo SFT LoRA adapts the language tower of <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">Muse Glimmer 30B</a>, revision <code>1297fd7dfeac4598948a5d15886968435c81c2b7</code>.</p>
+        <p>We trained the adapter three times with seeds 42, 43 and 44.</p></div>
+      <div class="step"><h3>Verifier scoring</h3>
+        <p>A JSON verifier scores IN, OUT and REVIEW against the geometry; no model grades the answers.</p>
+        <p>Each evaluation ran on one B200 with greedy decoding, low reasoning effort and at most 1,024 new tokens.</p></div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Reproduce</h2>
+      <p>Use the Halo Blackwell 1.3.0 image on one B200, with the public model and dataset. The model adapter and dataset Hub addresses will be added before publication.</p>
+<pre>python3 projects/linejudge/generate_dataset.py \
+  --out /tmp/linejudge_data \
+  --train-n 0 --eval-n 300 --shift-n 300 \
+  --workers 8
+
+python3 projects/linejudge/eval.py \
+  --data /tmp/linejudge_data --split both \
+  --backend hf \
+  --model meta-models/Muse-Glimmer-30B \
+  --seeds 42 --max-new-tokens 1024</pre>
+      <p class="small">Pass <code>--adapter &lt;public adapter Hub ID&gt;</code> to the second command to score the trained model. The Halo SFT recipe is <code>projects/linejudge/configs/sft-muse-glimmer-30b-linejudge-lora-mix25.yaml</code>. <code>real_labels.py</code> and <code>prepare_mix.py</code> rebuild the real-frame mix from the public RacketVision release; the frames themselves are not redistributed here.</p>
+    </div>
+    <div>
+      <h2>Third-party materials</h2>
+      <dl>
+        <div><dt>Base model</dt><dd>The base model is Meta's Muse Glimmer 30B at the revision above.</dd></div>
+        <div><dt>Recipe</dt><dd>The training recipe follows Halo's Muse Glimmer SFT LoRA example.</dd></div>
+        <div><dt>Synthetic data</dt><dd>The synthetic renderer in this repository generates the synthetic frames.</dd></div>
+        <div><dt>Real data</dt><dd>Real tennis and badminton frames come from RacketVision (Dong et al., AAAI 2026), released under the MIT license on its dataset card; we use its clips and ball positions, add our own geometry-derived labels, and do not republish its images.</dd></div>
+        <div><dt>Libraries</dt><dd>Library versions are pinned by the Halo 1.3.0 Blackwell image.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Platforms used</h2>
+    <p>Modal generated and packaged the synthetic dataset on CPU. Training and evaluation each used one NVIDIA B200 with Halo Blackwell 1.3.0.</p>
+    <table>
+      <thead><tr><th>Run</th><th>Date</th><th>Time</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Synthetic dataset preparation on CPU, two successful runs</td><td data-l="Date"></td><td data-l="Time">about 1 min 20 sec and 1 min 45 sec</td><td class="cost" data-l="Cost"><b>$0.03</b> combined</td></tr>
+        <tr><td>Base evaluation, the two splits in parallel</td><td data-l="Date">Dec 8</td><td data-l="Time"><code>eval</code> took 1 hr 19 min and <code>shift_eval</code> took 36 min</td><td class="cost" data-l="Cost"><b>$15.10</b> combined</td></tr>
+        <tr><td>SFT LoRA training</td><td data-l="Date">Dec 8</td><td data-l="Time">35 min including setup (34 min for 188 training steps)</td><td class="cost" data-l="Cost"><b>$4.58</b></td></tr>
+        <tr><td>LoRA evaluation on both splits</td><td data-l="Date">Dec 8</td><td data-l="Time">46 min</td><td class="cost" data-l="Cost"><b>$5.81</b></td></tr>
+        <tr><td>Per-frame comparison runs, 40 frames per split, base and LoRA</td><td data-l="Date">Dec 9</td><td data-l="Time">about 10 min and 8 min, respectively</td><td class="cost" data-l="Cost"><b>$2.58</b> combined</td></tr>
+        <tr><td>Real-mix runs: dataset preparation on CPU, five SFT LoRA trainings (15%, 25% and 40% real mixes, plus two more seeds of the 25% mix) and their evaluations, each on one B200</td><td data-l="Date">Dec 10 and 11</td><td data-l="Time">about 14.7 B200-hours. The three longest runs used about 2.1 to 2.4 GPU-hours each, and every other run used under 75 GPU-minutes.</td><td class="cost" data-l="Cost"><b>$111.50</b> in Line Judge app charges for Dec 10&ndash;11 CT across 31 app runs, including smoke tests and retries; <b>$110.24</b> of that was B200, at $7.49 per hour</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:14px">Elapsed times come from the Modal run logs. The Modal billing report recorded $50.58 in Line Judge app charges for Dec 8&ndash;9 Central Time, including smoke tests, retries, and the canceled baseline run. B200 charges accounted for $49.85.</p>
+  </section>
 </main></body></html>
