@@ -115,7 +115,7 @@ finetune:
   eval_command: >-
     bash -c 'set -eu; : "${LINEJUDGE_ADAPTER_REPO:?Set the public Hugging Face adapter ID}"; data_dir="$(mktemp -d "${TMPDIR:-/tmp}/linejudge.XXXXXX")"; python3 projects/linejudge/generate_dataset.py --out "$data_dir" --train-n 0 --eval-n 300 --shift-n 300 --workers 8 && python3 projects/linejudge/eval.py --data "$data_dir" --split both --backend hf --seeds 42 --max-new-tokens 1024 --adapter "$LINEJUDGE_ADAPTER_REPO"'
   eval_data: "projects/linejudge/generate_dataset.py"
-  post: ""              # TODO: X post URL for final submission
+  post: "https://x.com/jravinder/status/2132375236641480856"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
